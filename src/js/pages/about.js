@@ -25,7 +25,15 @@
           </div>
           <div class="greeting__letter doc reveal">
             <h2 class="section-title">${esc(A.greeting.h)}</h2>
+            ${A.greeting.key ? `<div class="greeting__key">
+              <p class="greeting__hello">${esc(A.greeting.key.hello)}</p>
+              <blockquote class="greeting__quote">${esc(A.greeting.key.quote)}</blockquote>
+              <ol class="greeting__points">${A.greeting.key.points.map(([h, x]) => `<li><strong>${esc(h)}</strong><span>${esc(x)}</span></li>`).join("")}</ol>
+              <p class="greeting__close">${esc(A.greeting.key.close)}</p>
+            </div>` : ""}
+            <details class="greeting__full" open><summary>인사말 전문 보기</summary>
             ${A.greeting.letter.map(UI.docBlock).join("")}
+            </details>
             <p class="sig-line sig-line--about"><span class="greeting__sign">${t(A.greeting.sign)}</span>${window.sigSVG(P.role + " " + P.name + " 서명")}</p>
           </div>
         </div>
@@ -47,5 +55,10 @@
   const BB = window.BRANCHES;
   document.getElementById("consult-calls").innerHTML = Object.keys(BB).map((id) => UI.calls(BB[id].phones, BB[id].name)).join("") + UI.kakao(null, "call") + UI.replyNote();
   if (window.Consult) window.Consult.init(document.getElementById("consult-form"), {});
+  /* 휴대폰: 인사말은 핵심 문구만 보이고 전문은 접어 둠 / PC: 전문 펼침 */
+  const fullG = document.querySelector(".greeting__full");
+  const mqG = window.matchMedia("(max-width: 760px)");
+  const syncG = () => { if (fullG) fullG.open = !mqG.matches; };
+  syncG(); if (mqG.addEventListener) mqG.addEventListener("change", syncG);
   if (window.observeReveal) window.observeReveal(main);
 })();
