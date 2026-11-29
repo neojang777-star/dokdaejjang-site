@@ -1710,3 +1710,39 @@ html[data-branch] .b-proof__stats strong.pen-o, .lp-key__grid strong.pen-o { dis
 /* 휴대폰 실적 숫자 '100'이 '1CC'처럼 눌려 보이던 문제: 숫자 칸이 옆 설명에 밀려 줄어들지 않게 */
 .odo__num, .odo__digit, .odo__plus { flex: none; }
 .odo__digit { min-width: 0.6em; }
+
+/* ---------- 2026-11-29 원장님: PC에서 내용이 작다 → 양옆 여백 줄이고 내용 넓게 ---------- */
+@media (min-width: 1100px) {
+  :root { --container: max(1180px, min(1440px, calc(100vw - 160px))); }   /* 기존(1180px)보다 좁아지지 않게, 큰 화면일수록 넓게 */
+}
+@media (min-width: 1280px) {
+  html { font-size: 106.25%; }   /* 글자 · 칸 전체를 약 6% 키움 (16px → 17px 기준) */
+}
+/* 글 위주 페이지(학원 소개 등) 본문 상자도 넓게: 52rem(약 880px) → 최대 1120px */
+@media (min-width: 1100px) { .doc-layout--wide { grid-template-columns: minmax(0, min(1120px, 100%)); } }
+
+/* ---------- 2026-11-29 원장님: 휴대폰 첫 화면 슬라이드를 '한 화면'에 다 보이게 ---------- */
+@media (max-width: 600px) {
+  /* 모든 슬라이드 높이 = 휴대폰 화면 높이 - 아래 전화 띠(64px). 가장 긴 슬라이드에 맞춰 빈 공간이 생기던 문제 해결 */
+  #top .hero__slide, #top .hero__slide.hero-brand { min-height: 0 !important; height: calc(100svh - 64px); max-height: 760px; padding-top: calc(var(--header-h) + 1.2rem) !important; padding-bottom: 4.8rem !important; align-items: flex-start; overflow: hidden; }
+  #top.is-single .hero__slide { height: auto; max-height: none; padding-bottom: 2.4rem !important; }
+  /* 홍보 슬라이드: 장식 그림은 휴대폰에서 숨기고, 안내(일정 · 시간 · 대상)는 한 줄씩 촘촘하게 */
+  .promo__visual { display: none !important; }
+  .promo__grid { display: block; }
+  .promo__title { font-size: clamp(1.55rem, 7.2vw, 2rem); line-height: 1.25; }
+  .promo__sub { margin-top: 0.6rem; font-size: 0.95rem; }
+  .promo__chips { margin-top: 0.8rem; gap: 0.35rem; }
+  .promo__facts { grid-template-columns: 1fr; max-width: none; margin-top: 1rem; }
+  .promo__fact { display: flex; gap: 0.8rem; align-items: baseline; padding: 0.45rem 0; border-left: 0 !important; }
+  .promo__fact + .promo__fact { border-top: 1px solid currentColor; border-top-color: color-mix(in srgb, currentColor 18%, transparent); }
+  .promo__fact dt { flex: none; min-width: 3.2em; font-size: 0.78rem; margin: 0; }
+  .promo__fact dd { font-size: 0.92rem; margin: 0; line-height: 1.45; }
+  .promo__cta { margin-top: 1rem; }
+}
+/* 2026-11-29 원장님: 휴대폰에서는 슬라이드 점 · 멈춤 · 화살표 숨김 (손가락으로 밀어 넘기기는 그대로) */
+@media (max-width: 600px) {
+  #top .hero-ctrl { display: none !important; }
+  #top .hero__slide, #top .hero__slide.hero-brand { padding-bottom: 1.6rem !important; }
+}
+/* 2026-11-29 원장님: 명지점 홍보 슬라이드(주황+파랑 섞임) → 검은색 */
+html[data-branch="myeongji"] .hero__slide--orange { background: #231815 !important; color: #fff; }
