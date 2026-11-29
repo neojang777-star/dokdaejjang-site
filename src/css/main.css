@@ -1,0 +1,36 @@
+/* =========================================================
+   스타일 진입 파일: 모든 페이지가 이 파일 하나만 불러옵니다.
+   순서가 곧 우선순위입니다(아래일수록 우선). 공개용 빌드는 이 목록을 한 파일로 합칩니다.
+     base/        색·글꼴 토큰, 기본 스타일
+     layout/      헤더 · 푸터 · 모바일 하단 바 (모든 페이지 공통 틀)
+     components/  여러 곳에서 쓰는 부품 (버튼, 사진 자리, 질문, 슬라이드, 인트로)
+     sections/    메인·지점 페이지의 섹션별 스타일
+     pages/       특정 페이지 전용 (지점, 하위 페이지, 소개, 강사)
+   ========================================================= */
+@import url("base/tokens.css");
+@import url("base/base.css");
+@import url("components/intro.css");
+@import url("components/intro-effects.css");
+@import url("components/button.css");
+@import url("components/slot-image.css");
+@import url("layout/header.css");
+@import url("sections/hero-brand.css");
+@import url("sections/branch-cards.css");
+@import url("sections/courses.css");
+@import url("sections/schools.css");
+@import url("sections/principal.css");
+@import url("sections/space.css");
+@import url("sections/news-blog.css");
+@import url("components/faq.css");
+@import url("sections/consult.css");
+@import url("pages/teacher.css");
+@import url("layout/footer.css");
+@import url("layout/mobile-bar.css");
+@import url("components/notes.css");
+@import url("pages/subpage.css");
+@import url("pages/about.css");
+@import url("components/hero-slider.css");
+@import url("sections/results.css");
+@import url("pages/branch.css");
+@import url("pages/landing.css");
+@import url("base/accent2.css");   /* 두 번째 포인트 색 — 항상 맨 마지막 */

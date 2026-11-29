@@ -1,0 +1,25 @@
+/* 자주 묻는 질문 — css/components/faq.css */
+/* ---------- 자주 묻는 질문 ---------- */
+.faq-top { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; margin-bottom: 2rem; }
+.faq-top__card { text-align: left; padding: 1.3rem; border-radius: var(--radius); background: var(--surface); border: 1px solid var(--line); transition: border-color 0.2s, transform 0.2s var(--ease); }
+.faq-top__card:hover { border-color: var(--brand); transform: translateY(-2px); }
+.faq-top__q { font-weight: 800; }
+.faq-top__a { margin-top: 0.5rem; color: var(--accent-text); font-weight: 700; font-size: var(--fs-sm); }
+.faq-tools { display: flex; flex-wrap: wrap; gap: 0.75rem 1rem; align-items: center; justify-content: space-between; margin-bottom: 1rem; }
+.pills { display: flex; gap: 0.4rem; overflow-x: auto; scrollbar-width: none; }
+.pill { flex: none; min-height: 40px; padding: 0 1rem; border-radius: 999px; font-size: var(--fs-sm); font-weight: 700; color: var(--ink-2); border: 1px solid var(--line); }
+.pill[aria-pressed="true"] { background: var(--brand-btn); border-color: var(--brand-btn); color: #fff; }
+.faq-list { border-top: 2px solid var(--ink); }
+.faq-item { border-bottom: 1px solid var(--line); }
+.faq-item__q { width: 100%; display: flex; align-items: center; gap: 1rem; padding: 1.15rem 0.25rem; text-align: left; font-weight: 800; }
+.faq-item__q::before { content: "Q"; flex: none; font-family: var(--font-serif); color: var(--brand); font-size: var(--fs-lg); }
+.faq-item__text { flex: 1; }
+.faq-item__icon { flex: none; width: 28px; height: 28px; border-radius: 50%; border: 1px solid var(--line); display: grid; place-items: center; transition: transform 0.3s var(--ease); }
+.faq-item__q[aria-expanded="true"] .faq-item__icon { transform: rotate(45deg); background: var(--ink); color: var(--bg); border-color: var(--ink); }
+.faq-item__a { display: grid; grid-template-rows: 0fr; transition: grid-template-rows 0.35s var(--ease); }
+.faq-item__a > div { overflow: hidden; }
+.faq-item.is-open .faq-item__a { grid-template-rows: 1fr; }
+.faq-item__short { padding: 0 0.25rem 0 2.3rem; font-weight: 800; color: var(--accent-text); }
+.faq-item__long { padding: 0.3rem 0.25rem 1.3rem 2.3rem; color: var(--ink-2); font-size: var(--fs-sm); }
+mark { background: color-mix(in srgb, var(--brand) 25%, transparent); color: inherit; border-radius: 2px; }
+@media (max-width: 860px) { .faq-top { grid-template-columns: 1fr; } }

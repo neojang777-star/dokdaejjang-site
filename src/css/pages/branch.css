@@ -1,0 +1,99 @@
+/* =========================================================
+   지점 홈페이지 전용 (sajik.html · myeongji.html)
+   ========================================================= */
+
+/* 첫 화면: 지점 이름을 크게 */
+.b-hero { align-items: center; }
+.b-hero__area {
+  position: absolute; right: max(3vw, calc((100vw - var(--container)) / 2)); top: 50%; transform: translateY(-50%);
+  font-family: var(--font-serif); font-weight: 700; line-height: 0.85; letter-spacing: -0.04em;
+  font-size: clamp(9rem, 4rem + 18vw, 22rem);
+  color: transparent; -webkit-text-stroke: 2px var(--brand); opacity: 0.5; pointer-events: none;
+}
+.b-hero__home { display: flex; width: fit-content; margin-bottom: 1.5rem; font-size: var(--fs-sm); font-weight: 700; color: var(--hero-ink-2); }
+.b-hero__home:hover { color: var(--accent-text); }
+.b-hero__title { font-family: var(--font-serif); font-size: var(--fs-3xl); line-height: 1.15; }
+.b-hero__title em { font-style: normal; color: var(--brand); }
+.b-hero .hero__cta .btn--primary svg { width: 16px; height: 16px; }
+@media (max-width: 760px) { .b-hero__area { right: -4%; top: 30%; font-size: 9rem; opacity: 0.28; } }
+
+/* 지점 한눈에 보기 띠 */
+.b-info { background: var(--surface); border-block: 1px solid var(--line); }
+.b-info__grid { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1.25fr) minmax(0, 0.9fr) minmax(0, 0.9fr) minmax(0, 1.5fr) minmax(0, 0.8fr); }
+.b-info__grid > div { padding: 1.2rem 1rem; border-left: 1px solid var(--line); }
+.b-info__grid > div:first-child { border-left: 0; padding-left: 0; }
+.b-info__grid dt { font-size: var(--fs-xs); font-weight: 800; color: var(--accent-text); }
+.b-info__grid dd { margin-top: 0.2rem; font-size: var(--fs-sm); font-weight: 700; }
+@media (max-width: 1000px) { .b-info__grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } .b-info__grid > div:nth-child(4) { border-left: 0; padding-left: 0; } .b-info__grid > div:first-child { grid-column: span 3; } }
+@media (max-width: 560px) { .b-info__grid { grid-template-columns: 1fr 1fr; } .b-info__grid > div { border-left: 0; padding: 0.8rem 0; border-top: 1px solid var(--line); } .b-info__grid > div:first-child { grid-column: span 2; border-top: 0; } }
+
+/* 학년별 과정 탭 */
+.division__tabs { margin-bottom: 1.25rem; }
+.division__panel { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 1.25rem; }
+.division__panel[hidden] { display: none; }
+.division__main { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: 1.5rem; padding: 1.5rem; border-radius: var(--radius); background: var(--surface); border: 1px solid var(--line); }
+.division__media { aspect-ratio: 4 / 5; }
+.division__title { margin-top: 0.4rem; font-family: var(--font-serif); font-size: var(--fs-2xl); }
+.division__main .course__text { margin-top: 0.6rem; }
+.division__main .course__points { margin-top: 1rem; }
+.division__side { padding: 1.5rem; border-radius: var(--radius); background: var(--surface); border: 1px solid var(--line); }
+.division__side .call { background: var(--surface-2); border-color: var(--line); }
+.division__side .call small { color: var(--ink-3); }
+@media (max-width: 960px) { .division__panel { grid-template-columns: 1fr; } }
+@media (max-width: 600px) { .division__main { grid-template-columns: 1fr; } .division__media { aspect-ratio: 16 / 9; } }
+
+/* 오시는 길 */
+.b-loc { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 1.5rem; align-items: stretch; }
+.b-loc__map { min-height: 340px; border-radius: var(--radius); }
+.b-loc__info { padding: 1.6rem; border-radius: var(--radius); background: var(--surface); border: 1px solid var(--line); }
+.b-loc__info h3 { font-family: var(--font-serif); font-size: var(--fs-xl); }
+.b-loc__addr { margin: 0.5rem 0 1rem; color: var(--ink-2); }
+.b-loc__info .btn svg { width: 16px; height: 16px; }
+@media (max-width: 860px) { .b-loc { grid-template-columns: 1fr; } .b-loc__map { min-height: 220px; } }
+.section-head__more { display: inline-block; margin-top: 0.6rem; }
+
+/* 지점 홈 = 지점만의 랜딩 페이지 */
+.btn--lg { min-height: 54px; padding: 0 1.6rem; font-size: var(--fs-md); }
+.b-facts { display: flex; flex-wrap: wrap; gap: 0.2rem 0; margin-top: 1rem; font-size: var(--fs-xs); font-weight: 700; color: var(--hero-ink-2); }
+.b-facts li + li::before { content: "·"; margin: 0 0.6rem; color: var(--brand); }
+.b-cta-band { padding-block: clamp(1.8rem, 4vw, 2.6rem); background: var(--band); color: var(--band-ink); }
+.b-cta-band__inner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem 2rem; }
+.b-cta-band__title { display: block; font-family: var(--font-serif); font-size: var(--fs-xl); line-height: 1.35; word-break: keep-all; }
+.b-cta-band p { margin-top: 0.35rem; color: var(--band-ink-2); font-size: var(--fs-sm); }
+.b-cta-band__actions { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.b-cta-band .btn--ghost { color: var(--band-ink); border-color: var(--band-line); }
+
+/* 지점 첫 화면 사진 */
+.b-hero__photo { margin: 0; overflow: hidden; border-radius: var(--radius); box-shadow: var(--shadow); background: var(--surface-2); }
+.b-hero__photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+@media (min-width: 961px) {
+  /* 사진이 있으면 첫 화면을 2단(왼쪽 글 · 오른쪽 사진)으로 */
+  .b-hero.has-photo .hero__inner { display: grid; grid-template-columns: minmax(0, 1fr) min(34vw, 500px); column-gap: clamp(2rem, 4vw, 3.5rem); align-content: center; }
+  .b-hero.has-photo .hero__inner > * { grid-column: 1; }
+  .b-hero__photo { grid-column: 2 !important; grid-row: 1 / span 6; align-self: center; margin: 0; aspect-ratio: 4 / 3; }
+}
+/* 사진이 있으면 큰 지점 이름 장식은 빼서 겹치지 않게 */
+.b-hero.has-photo .b-hero__area { display: none; }
+@media (max-width: 960px) {
+  .b-hero__photo { margin-top: 1.4rem; aspect-ratio: 16 / 10; }
+}
+
+/* 지점 홈 실적 띠: 대표원장 지도 이력 기준 */
+.b-proof { padding-block: clamp(1.8rem, 4vw, 2.8rem); background: var(--band); color: var(--band-ink); }
+.b-proof__inner { display: grid; gap: 1.1rem; }
+.b-proof__kicker { font-size: var(--fs-xs); font-weight: 800; color: var(--accent-text); }
+.b-proof__who { margin-top: 0.25rem; font-size: var(--fs-sm); color: var(--band-ink-2); }
+.b-proof__stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
+.b-proof__stats li { padding: 1rem 1.1rem; border-radius: var(--radius-sm); background: var(--band-card); border: 1px solid var(--band-line); }
+.b-proof__stats strong { display: block; font-family: var(--font-serif); font-size: clamp(2rem, 4vw, 2.8rem); line-height: 1; color: var(--accent-text); white-space: nowrap; }
+.b-proof__stats strong small { margin-left: 0.15rem; font-size: 0.45em; color: var(--band-ink); }
+.b-proof__stats span { display: block; margin-top: 0.45rem; font-size: var(--fs-sm); color: var(--band-ink-2); word-break: keep-all; }
+.b-proof__note { font-size: var(--fs-xs); color: var(--band-ink-2); }
+.b-proof__note a { margin-left: 0.4rem; color: var(--band-ink); font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+@media (max-width: 640px) { .b-proof__stats { grid-template-columns: 1fr; } .b-proof__stats li { display: flex; align-items: baseline; gap: 0.8rem; } .b-proof__stats strong { min-width: 6.2rem; } .b-proof__stats span { margin-top: 0; } }
+
+/* 사진·지도 없는 칸을 지운 뒤 배치 (2026-11-29) */
+.b-loc { grid-template-columns: minmax(0, 1fr); max-width: 760px; }
+.division__main:not(:has(.division__media)) { grid-template-columns: 1fr; }
+/* 사직점 외관 사진은 세로라서 간판이 보이게 위쪽 기준으로 자름 */
+.b-hero__photo img[src*="sajik-exterior"], .branch-card__media img[src*="sajik-exterior"] { object-position: 50% 18%; }

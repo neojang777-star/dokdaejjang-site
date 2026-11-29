@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /jdd-admin/
+
+Sitemap: https://dokdaejjang.kr/sitemap.xml

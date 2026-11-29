@@ -1,0 +1,146 @@
+/* =========================================================
+   지점 콘텐츠 — 사직점 · 명지점
+   ---------------------------------------------------------
+   지점 홈페이지(sajik.html · myeongji.html)는 모두 이 파일 하나로 그려집니다.
+   지점을 새로 열면 같은 모양의 항목을 하나 더 만들고 tools/make-branch-pages.py 를 실행하세요.
+   출처: 현재 홈페이지 /sajik/ · /myeongji/ (2026-11-25 확인). 공개 전 재확인 필요.
+   ========================================================= */
+window.BRANCHES = {
+  sajik: {
+    id: "sajik",
+    name: "사직점",
+    area: "사직",
+    full: "장독대국어논술학원 사직점",
+    tagline: "사직동 국민시장 작은 교습소에서 시작한 장독대의 첫 지점",
+    lead: "부산 사직의 초·중·고 국어 전문 학원입니다. 초등 독서논술, 중등 국어 전 영역, 고등 수능과 학교별 내신을 자체 교재로 가르칩니다.",
+    address: "부산광역시 연제구 종합운동장로 26, 대운빌딩 2층·8층",
+    regNo: "제5621호",
+    place: "https://naver.me/x52o7zCa",
+    phones: [
+      { label: "중고등 상담", number: "051-504-3578", for: ["mid", "high"] },
+      { label: "초등 상담", number: "051-505-3578", for: ["elem"] },
+    ],
+    /* 부서(학년) 구분 — 지점 홈페이지의 '초등부 / 중등부 / 고등부' 탭 */
+    divisions: [
+      { id: "elem", name: "초등부", course: "elem", floor: "[확인 필요] 층" },
+      { id: "mid", name: "중등부", course: "mid", floor: "[확인 필요] 층" },
+      { id: "high", name: "고등부", course: "high", floor: "[확인 필요] 층" },
+    ],
+    /* 학교별 내신반 · 기출 분석 (url 이 있으면 '기출 분석' 링크가 붙습니다) */
+    schools: {
+      high: [
+        { name: "진여고", url: "https://dokdaejjang.kr/school/jinyeogo/" },
+        { name: "동래고", url: "https://dokdaejjang.kr/school/dongnaego/" },
+        { name: "양정고" },
+        { name: "동인고", url: "https://dokdaejjang.kr/school/dongingo/" },
+        { name: "사직고", url: "https://dokdaejjang.kr/school/sajikgo/" },
+        { name: "이사벨고", url: "https://dokdaejjang.kr/school/isabel/" },
+        { name: "중앙여고", url: "https://dokdaejjang.kr/school/jungangyeogo/" },
+        { name: "사직여고", url: "https://dokdaejjang.kr/school/sajikyeogo/" },
+      ],
+      mid: [
+        { name: "연일중" },
+        { name: "거성중", url: "https://dokdaejjang.kr/school/geoseong/" },
+        { name: "사직중", url: "https://dokdaejjang.kr/school/sajikjung/" },
+        { name: "사직여중", url: "https://dokdaejjang.kr/school/sajikyeojung/" },
+        { name: "온천중", url: "https://dokdaejjang.kr/school/oncheon/" },
+        { name: "만덕중" }, { name: "동의중" }, { name: "동래중" }, { name: "충렬중" },
+        { name: "유락여중", url: "https://dokdaejjang.kr/school/yurakyeojung/" },
+        { name: "내성중" }, { name: "연산중" },
+        { name: "거제여중", url: "https://dokdaejjang.kr/school/geojeyeojung/" },
+        { name: "이사벨중", url: "https://dokdaejjang.kr/school/isabeljung/" },
+        { name: "여명중", url: "https://dokdaejjang.kr/school/yeomyeong/" },
+        { name: "동해중", url: "https://dokdaejjang.kr/school/donghaejung/" },
+      ],
+    },
+    /* 학년별 시간표 — 칸에 "중2 · 사직중" 처럼 반 이름을 적으세요. 비어 있으면 '원장님 확인 필요' 자리로 보입니다. */
+    timetable: {
+      days: ["토", "일"],
+      times: ["10:00", "13:30", "16:30", "20:00"],
+      cells: {               // [예시] — 실제 반 배정으로 바꾸세요
+        "토 10:00": "[예시] 초4 · 초5", "토 13:30": "[예시] 중1", "토 16:30": "[예시] 중2", "토 20:00": "[예시] 고1",
+        "일 10:00": "[예시] 초6", "일 13:30": "[예시] 중3", "일 16:30": "[예시] 고2", "일 20:00": "[예시] 고3",
+      },
+    },
+    kakao: "",               // 지점 카카오톡 채널 주소 (비우면 본원 채널 사용)
+    hours: "평일 15:00부터, 주말 10:00부터",
+    heroImg: "assets/img/photos/sajik-exterior.webp",   // 지점 첫 화면 사진 (시안용)
+    photos: [
+      { caption: "사직점 건물 외관", img: "assets/img/photos/sajik-exterior.webp" },
+      { caption: "안내 데스크", img: "assets/img/photos/sajik-desk.webp" },
+      { caption: "강의실 복도", img: "assets/img/photos/sajik-corridor.webp" },
+    ],
+    faq: [
+      { q: "사직점은 어디에 있나요?", a: "부산광역시 연제구 종합운동장로 26, 대운빌딩 2층·8층에 있습니다. 중고등 상담 051-504-3578, 초등 상담 051-505-3578입니다." },
+      { q: "사직점에는 어느 학교 내신반이 있나요?", a: "고등부는 진여고, 동래고, 양정고, 동인고, 사직고, 이사벨고, 중앙여고, 사직여고, 중등부는 연일중 등 16개 학교 내신반을 시험 기간에 별도 시간표로 운영합니다." },
+    ],
+  },
+
+  myeongji: {
+    id: "myeongji",
+    name: "명지점",
+    area: "명지",
+    full: "장독대국어논술학원 명지점",
+    tagline: "명지국제신도시의 초·중·고 국어 전문 학원",
+    lead: "부산 명지의 초·중·고 국어 전문 학원입니다. 초등 독서논술, 중등 국어 전 영역, 고등 수능과 학교별 내신을 자체 교재로 가르칩니다.",
+    address: "부산광역시 강서구 명지국제8로 271, 8층",
+    regNo: "제3155호",
+    place: "https://naver.me/5OlcDngS",
+    phones: [
+      { label: "초중고 상담", number: "051-207-3578", for: ["elem", "mid", "high"] },
+    ],
+    divisions: [
+      { id: "elem", name: "초등부", course: "elem", floor: "8층" },
+      { id: "mid", name: "중등부", course: "mid", floor: "8층" },
+      { id: "high", name: "고등부", course: "high", floor: "8층" },
+    ],
+    schools: {
+      high: [
+        { name: "부산남고", url: "https://dokdaejjang.kr/school/busannamgo/" },
+        { name: "명호고" },
+        { name: "경일고", url: "https://dokdaejjang.kr/school/gyeongilgo/" },
+      ],
+      mid: [
+        { name: "학장중" },
+        { name: "명지중", url: "https://dokdaejjang.kr/school/myeongjijung/" },
+        { name: "경일중", url: "https://dokdaejjang.kr/school/gyeongiljung/" },
+        { name: "가락중" },
+        { name: "명호중", url: "https://dokdaejjang.kr/school/myeonghojung/" },
+        { name: "하남중" },
+      ],
+    },
+    /* 학년별 시간표 — 칸에 "중2 · 사직중" 처럼 반 이름을 적으세요. 비어 있으면 '원장님 확인 필요' 자리로 보입니다. */
+    timetable: {
+      days: ["토", "일"],
+      times: ["10:00", "13:30", "16:30", "20:00"],
+      cells: {               // [예시] — 실제 반 배정으로 바꾸세요
+        "토 10:00": "[예시] 초4 · 초5", "토 13:30": "[예시] 중1", "토 16:30": "[예시] 중2", "토 20:00": "[예시] 고1",
+        "일 10:00": "[예시] 초6", "일 13:30": "[예시] 중3", "일 16:30": "[예시] 고2", "일 20:00": "[예시] 고3",
+      },
+    },
+    kakao: "",               // 지점 카카오톡 채널 주소 (비우면 본원 채널 사용)
+    hours: "평일 15:00부터, 주말 10:00부터",
+    heroImg: "assets/img/photos/myeongji-exterior.webp",   // 지점 첫 화면 사진 (시안용)
+    photos: [
+      { caption: "명지점 건물 외관", img: "assets/img/photos/myeongji-exterior.webp" },
+      { caption: "안내 데스크", img: "assets/img/photos/myeongji-desk.webp" },
+      { caption: "강의실 복도와 도서관", img: "assets/img/photos/myeongji-hall-library.webp" },
+      { caption: "상담실과 도서관", img: "assets/img/photos/myeongji-counsel-library.webp" },
+      { caption: "학부모 설명회", img: "assets/img/photos/myeongji-seminar.webp" },
+    ],
+    faq: [
+      { q: "명지점은 어디에 있나요?", a: "부산광역시 강서구 명지국제8로 271, 8층에 있습니다. 초등부터 고등까지 국어와 논술을 가르치며, 상담 전화는 051-207-3578입니다." },
+      { q: "명지점에는 어느 학교 내신반이 있나요?", a: "고등부는 부산남고, 명호고, 경일고, 중등부는 학장중, 명지중, 경일중, 가락중, 명호중, 하남중 내신반을 시험 기간에 별도 시간표로 운영합니다." },
+    ],
+  },
+};
+
+/* 지점 하위 페이지 (공개 주소 /sajik/schools/ 처럼 지점 주소 아래에 생김)
+   id → 파일 sajik-schools.html · 주소 /sajik/schools/ · sections = 그 페이지에 넣을 지점 페이지 섹션 */
+window.BRANCH_PAGES = [
+  { id: "courses",  name: "학년별 과정",   sections: ["info", "divisions"], lead: "초등부 · 중등부 · 고등부 수업과 교습비, 학년별 상담 번호를 안내합니다." },
+  { id: "schools",  name: "학교별 내신반", sections: ["schools"],           lead: "학교별 내신반과 기출 분석입니다. 시험 기간에는 학교별 시간표로 따로 운영합니다." },
+  { id: "fees",     name: "시간표 · 교습비", sections: ["fees"],            lead: "본수업 시간표, 클리닉, 교습비와 학원 등록번호를 안내합니다." },
+  { id: "notice",   name: "소식",          sections: ["news"],              lead: "지점 개강 · 모집 · 설명회 소식과 블로그 최신 글입니다." },
+  { id: "location", name: "오시는 길",     sections: ["location", "space"], lead: "주소, 상담 전화, 네이버 지도 길찾기와 학원 공간 사진입니다." },
+];

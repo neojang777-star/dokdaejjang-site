@@ -1,0 +1,15 @@
+/* 원장 소개 — css/sections/principal.css */
+/* ---------- 원장 소개 ---------- */
+.principal { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: clamp(1.5rem, 5vw, 4rem); align-items: start; }
+.principal__photo { aspect-ratio: 4 / 5; border-radius: var(--radius); }
+.principal__role { font-weight: 800; color: var(--accent-text); }
+.principal__name { margin-top: 0.3rem; font-family: var(--font-serif); font-size: var(--fs-2xl); }
+.principal__career { margin-top: 1rem; display: flex; flex-wrap: wrap; gap: 0.35rem; }
+.principal__quote { margin-top: 1.6rem; font-family: var(--font-serif); font-size: var(--fs-xl); line-height: 1.55; padding-left: 1.2rem; border-left: 3px solid var(--brand); }
+.principal__greeting { margin-top: 1.4rem; display: grid; gap: 0.8rem; color: var(--ink-2); }
+.principles { margin-top: 2.5rem; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
+.principle { padding: 1.5rem; border-radius: var(--radius); background: var(--surface); border: 1px solid var(--line); }
+.principle__title { font-family: var(--font-serif); font-size: var(--fs-xl); color: var(--accent-text); }
+.principle__sub { font-weight: 800; }
+.principle p { margin-top: 0.6rem; font-size: var(--fs-sm); color: var(--ink-2); }
+@media (max-width: 860px) { .principal { grid-template-columns: 1fr; } .principal__photo { max-width: 320px; } .principles { grid-template-columns: 1fr; } }

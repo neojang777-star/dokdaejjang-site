@@ -1,0 +1,164 @@
+/* =========================================================
+   첫 화면 홍보 슬라이드
+   - 좌우로 넘기는 기본 스크롤(손가락으로 밀기 · 스크롤 스냅) + 이전/다음 버튼 + 점 + 키보드 ← →
+   - 자동 넘김(기본 6초), 마우스를 올리거나 멈춤을 누르면 정지
+   - 테마 3가지: orange(주황) · dark(먹색) · paper(한지)
+   ========================================================= */
+.hero { position: relative; overflow: hidden; }
+.hero__track {
+  display: flex; overflow-x: auto; overflow-y: hidden;
+  scroll-snap-type: x mandatory; scroll-behavior: smooth;
+  scrollbar-width: none; overscroll-behavior-x: contain;
+}
+.hero__track::-webkit-scrollbar { display: none; }
+.hero__track:focus-visible { outline: none; }
+.hero__slide {
+  position: relative; flex: 0 0 100%; min-width: 0; scroll-snap-align: start; scroll-snap-stop: always;
+  min-height: 100svh; display: flex; align-items: flex-end; overflow: hidden;
+  padding-block: calc(var(--header-h) + 3rem) calc(clamp(3rem, 8vw, 5rem) + 64px);
+}
+@media (prefers-reduced-motion: reduce) { .hero__track { scroll-behavior: auto; } }
+
+/* ---------- 조작부 ---------- */
+.hero-ctrl { position: absolute; left: 0; right: 0; bottom: 0; z-index: 5; color: #fff; pointer-events: none; }
+.hero-ctrl__inner { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding-block: 0 1.25rem; }
+.hero-ctrl__dots, .hero-ctrl__right { display: flex; align-items: center; gap: 0.5rem; pointer-events: auto; }
+.hero-ctrl__dot { width: 28px; height: 44px; display: grid; place-items: center; }
+.hero-ctrl__dot::before { content: ""; width: 8px; height: 8px; border-radius: 999px; background: currentColor; opacity: 0.4; transition: width 0.3s var(--ease), opacity 0.3s; }
+.hero-ctrl__dot[aria-selected="true"]::before { width: 24px; opacity: 1; }
+.hero-ctrl__count { font-variant-numeric: tabular-nums; font-size: var(--fs-sm); font-weight: 700; margin-right: 0.5rem; opacity: 0.9; }
+.hero-ctrl__count b { font-size: 1.25em; }
+.hero-ctrl__btn {
+  width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center;
+  border: 1px solid rgba(255, 255, 255, 0.35); font-size: 1rem; font-weight: 700; color: inherit;
+  background: rgba(0, 0, 0, 0.15); backdrop-filter: blur(6px); transition: background 0.2s;
+}
+.hero-ctrl__btn:hover { background: rgba(0, 0, 0, 0.35); }
+.hero-ctrl__btn#hero-pause { font-size: 0.7rem; letter-spacing: -0.1em; }
+.hero-ctrl__progress { height: 3px; background: rgba(255, 255, 255, 0.15); }
+.hero-ctrl__progress span { display: block; height: 100%; width: 100%; background: var(--brand-soft); transform-origin: left; transform: scaleX(0); }
+/* 밝은(한지) 슬라이드 위에서는 조작부를 어둡게 */
+.hero-ctrl { color: #fff; }
+.hero.on-light .hero-ctrl { color: #231815; }
+.hero.on-light .hero-ctrl__btn { border-color: rgba(35, 24, 21, 0.3); background: rgba(255, 255, 255, 0.5); }
+.hero.on-light .hero-ctrl__progress { background: rgba(35, 24, 21, 0.12); }
+.hero.on-light .hero-ctrl__progress span { background: var(--brand); }
+@media (max-width: 560px) { .hero-ctrl__count { display: none; } .hero-ctrl__btn { width: 40px; height: 40px; } }
+
+
+/* ---------- 홍보물 슬라이드 공통 ---------- */
+.promo { width: 100%; }
+.promo__grid { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr); gap: clamp(2rem, 5vw, 4rem); align-items: center; }
+.promo__badge {
+  display: inline-flex; align-items: center; gap: 0.45rem;
+  padding: 0.35rem 0.85rem; border-radius: 999px; font-size: var(--fs-xs); font-weight: 800;
+  background: rgba(255, 255, 255, 0.16); color: inherit;
+}
+.promo__badge::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: currentColor; animation: promoBlink 1.4s infinite; }
+@keyframes promoBlink { 50% { opacity: 0.25; } }
+.promo__title { margin-top: 1rem; font-family: var(--font-serif); font-weight: 700; font-size: var(--fs-3xl); line-height: 1.15; }
+.promo__title span { display: block; }
+.promo__sub { margin-top: 1.1rem; max-width: 520px; font-size: var(--fs-md); opacity: 0.88; }
+.promo__facts { margin-top: 1.6rem; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); max-width: 620px; border-top: 1px solid currentColor; border-color: rgba(255, 255, 255, 0.3); }
+.promo__fact { padding: 0.85rem 0.9rem 0 0; }
+.promo__fact + .promo__fact { padding-left: 0.9rem; border-left: 1px solid rgba(255, 255, 255, 0.3); }
+.promo__fact dt { font-size: var(--fs-xs); font-weight: 700; opacity: 0.75; }
+.promo__fact dd { margin: 0.2rem 0 0; font-weight: 700; font-size: var(--fs-sm); line-height: 1.45; }
+.promo__cta { margin-top: 1.8rem; display: flex; flex-wrap: wrap; align-items: center; gap: 1rem; }
+.promo__note { font-size: var(--fs-xs); opacity: 0.7; }
+.promo__note::before { content: "※ "; }
+.promo__visual { position: relative; display: grid; place-items: center; }
+
+/* 등장: 보이는 슬라이드만 */
+.promo .promo__copy > *, .promo .promo__visual { opacity: 0; transform: translateY(var(--reveal-dist)); transition: opacity 0.7s var(--ease), transform 0.8s var(--ease); }
+.hero__slide.is-active .promo__copy > *, .hero__slide.is-active .promo__visual { opacity: 1; transform: none; }
+.hero__slide.is-active .promo__copy > :nth-child(2) { transition-delay: 0.08s; }
+.hero__slide.is-active .promo__copy > :nth-child(3) { transition-delay: 0.16s; }
+.hero__slide.is-active .promo__copy > :nth-child(4) { transition-delay: 0.24s; }
+.hero__slide.is-active .promo__copy > :nth-child(5) { transition-delay: 0.32s; }
+.hero__slide.is-active .promo__visual { transition-delay: 0.2s; }
+
+/* ---------- 테마: 주황 ---------- */
+.hero__slide--orange { background: radial-gradient(90% 80% at 80% 30%, #ff7a2e 0%, var(--brand) 45%, #c94600 100%); color: #fff; }
+.hero__slide--orange .btn--primary { background: #fff; color: var(--brand-btn); }
+.hero__slide--orange .btn--primary:hover { background: #f6efe8; }
+
+/* ---------- 테마: 먹색 ---------- */
+.hero__slide--dark { background: radial-gradient(70% 70% at 85% 40%, rgba(233, 85, 3, 0.35), transparent 70%), #231815; color: #f6efe8; }
+.hero__slide--dark .promo__badge { background: var(--brand-btn); color: #fff; }
+
+/* ---------- 테마: 한지 ---------- */
+.hero__slide--paper { background: radial-gradient(110% 90% at 30% 20%, #fffdf9 0%, #fbf1e6 60%, #f1dfcb 100%); color: #231815; }
+.hero__slide--paper .promo__badge { background: #fdebdd; color: var(--brand-deep); }
+.hero__slide--paper .promo__facts, .hero__slide--paper .promo__fact + .promo__fact { border-color: rgba(35, 24, 21, 0.18); }
+.hero__slide--paper .promo__title span:last-child { color: var(--brand-deep); }
+
+/* ---------- 시각물 1: 로고 인장 ---------- */
+.pv-emblem { position: relative; width: min(30vw, 360px); aspect-ratio: 1; display: grid; place-items: center; }
+.pv-emblem__ring { position: absolute; inset: 0; border-radius: 50%; border: 2px dashed rgba(255, 255, 255, 0.55); animation: pvSpin 30s linear infinite; }
+.pv-emblem__seal { width: 78%; aspect-ratio: 1; border-radius: 50%; display: grid; place-items: center; background: #fff; color: var(--brand); box-shadow: 0 30px 60px -25px rgba(80, 20, 0, 0.6); }
+.pv-emblem__seal svg { width: 52%; height: auto; }
+.pv-emblem__cap {
+  position: absolute; right: -2%; bottom: 8%;
+  padding: 0.55rem 1rem; border-radius: 999px; background: #231815; color: #fff;
+  font-family: var(--font-serif); font-weight: 700; font-size: clamp(1rem, 0.8rem + 0.8vw, 1.4rem);
+  transform: rotate(-6deg); box-shadow: 0 12px 24px -10px rgba(0, 0, 0, 0.5);
+}
+@keyframes pvSpin { to { transform: rotate(360deg); } }
+
+/* ---------- 시각물 2: 큰 숫자 + 단계 ---------- */
+.pv-number { display: grid; justify-items: center; gap: 1rem; }
+.pv-number__big { font-family: var(--font-serif); font-weight: 700; line-height: 0.9; font-size: clamp(7rem, 4rem + 12vw, 15rem); color: transparent; -webkit-text-stroke: 2px var(--brand-soft); position: relative; }
+.pv-number__big b { color: var(--brand); -webkit-text-stroke: 0; position: absolute; inset: 0; clip-path: inset(55% 0 0 0); }
+.pv-number__big small { font-size: 0.3em; color: #f6efe8; -webkit-text-stroke: 0; margin-left: 0.05em; }
+.pv-number__steps { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.4rem; counter-reset: st; }
+.pv-number__steps li { counter-increment: st; padding: 0.45rem 0.9rem; border-radius: 999px; border: 1px solid rgba(255, 255, 255, 0.14); font-size: var(--fs-sm); font-weight: 700; background: rgba(255, 255, 255, 0.05); }
+.pv-number__steps li::before { content: counter(st) " "; color: var(--brand-soft); }
+
+/* ---------- 시각물 3: 날짜 입장권 ---------- */
+.pv-ticket {
+  position: relative; width: min(30vw, 340px); padding: 2rem 1.8rem 1.6rem; border-radius: 18px;
+  background: #fff; color: #231815; text-align: center;
+  box-shadow: 0 40px 70px -35px rgba(80, 40, 10, 0.55); transform: rotate(3deg);
+}
+.pv-ticket::before, .pv-ticket::after { content: ""; position: absolute; top: 62%; width: 28px; height: 28px; border-radius: 50%; background: #f6e8d8; }
+.pv-ticket::before { left: -14px; } .pv-ticket::after { right: -14px; }
+.pv-ticket__label { font-size: var(--fs-xs); font-weight: 800; color: var(--brand-deep); }
+.pv-ticket__date { margin-top: 0.4rem; font-family: var(--font-serif); font-weight: 700; font-size: clamp(3.4rem, 2rem + 4vw, 5.2rem); line-height: 1; letter-spacing: -0.02em; }
+.pv-ticket__day { margin-top: 0.4rem; font-weight: 700; }
+.pv-ticket__cut { margin: 1.3rem -1.8rem 1rem; border-top: 2px dashed rgba(35, 24, 21, 0.18); }
+.pv-ticket__time { font-weight: 800; font-size: var(--fs-lg); }
+.pv-ticket__seal { position: absolute; right: -22px; top: -26px; width: 86px; aspect-ratio: 1; border-radius: 50%; display: grid; place-items: center; background: var(--brand); color: #fff; transform: rotate(-12deg); box-shadow: 0 10px 20px -8px rgba(150, 50, 0, 0.6); }
+.pv-ticket__seal svg { width: 52%; height: auto; }
+
+/* ---------- 좁은 화면 ---------- */
+@media (max-width: 860px) {
+  .promo__grid { grid-template-columns: 1fr; gap: 1.6rem; }
+  .promo__visual { order: -1; justify-items: start; }
+  .hero__slide { padding-top: calc(var(--header-h) + 4.5rem); }
+  .pv-emblem { width: 120px; }
+  .pv-emblem__cap { font-size: 0.9rem; right: -30%; bottom: 6%; }
+  .pv-number { justify-items: start; }
+  .pv-number__big { font-size: 5rem; }
+  .pv-number__steps { justify-content: flex-start; }
+  .pv-ticket { width: 190px; padding: 0.9rem 1rem 0.8rem; transform: rotate(2deg); }
+  .pv-ticket__date { font-size: 2.4rem; }
+  .pv-ticket__time { font-size: var(--fs-md); }
+  .pv-ticket__cut { margin: 0.6rem -1rem 0.5rem; }
+  .pv-ticket__seal { width: 54px; right: -12px; top: -14px; }
+  .pv-ticket::before, .pv-ticket::after { width: 20px; height: 20px; }
+  .pv-ticket::before { left: -10px; } .pv-ticket::after { right: -10px; }
+  .promo__facts { grid-template-columns: 1fr; border-top: 0; }
+  .promo__fact, .promo__fact + .promo__fact { padding: 0.55rem 0; border-left: 0; border-top: 1px solid rgba(255, 255, 255, 0.25); display: flex; gap: 1rem; }
+  .hero__slide--paper .promo__fact { border-color: rgba(35, 24, 21, 0.15); }
+  .promo__fact dt { width: 3.5em; flex: none; }
+  .promo__fact dd { margin: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pv-emblem__ring, .promo__badge::before { animation: none; }
+  .promo .promo__copy > *, .promo .promo__visual { opacity: 1; transform: none; }
+}
+
+[data-motion="off"] .promo .promo__copy > *, [data-motion="off"] .promo .promo__visual { opacity: 1; transform: none; }
+[data-motion="off"] .pv-emblem__ring, [data-motion="off"] .promo__badge::before { animation: none; }

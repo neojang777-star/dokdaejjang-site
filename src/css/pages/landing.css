@@ -1,0 +1,35 @@
+/* 모집 안내 한 장 페이지 — css/pages/landing.css (2026-11-29, 이투스247 윈터스쿨 방식) */
+.lp-hero { padding: calc(var(--header-h) + clamp(2.5rem, 5vw, 4.5rem)) 0 clamp(2.5rem, 5vw, 4rem); background: var(--hero-bg); }
+.lp-hero__inner { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: clamp(2rem, 5vw, 4rem); align-items: center; }
+.lp-title { margin-top: 1rem; font-family: var(--font-sans); font-weight: 900; font-size: clamp(2.3rem, 1.4rem + 3.6vw, 4.2rem); line-height: 1.18; letter-spacing: -0.035em; }
+.lp-sub { margin-top: 1rem; font-size: var(--fs-lg); color: var(--ink-2); max-width: 32em; }
+.lp-hero .hero__cta { margin-top: 1.8rem; }
+.lp-poster { margin: 0; width: min(30vw, 380px); border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow); }
+.lp-poster img { display: block; width: 100%; }
+/* 붙어 따라오는 탭 */
+.lp-tabs { position: sticky; top: var(--header-h); z-index: 40; background: var(--ink); }
+.lp-tabs__inner { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; }
+.lp-tabs a { padding: 1rem 0.5rem; text-align: center; color: rgba(255, 255, 255, 0.72); font-weight: 800; font-size: var(--fs-sm); border-bottom: 3px solid transparent; }
+.lp-tabs a.is-on, .lp-tabs a:hover { color: #fff; border-bottom-color: var(--brand); }
+.lp-tabs a.is-cta { background: var(--brand-btn); color: #fff; border-bottom-color: var(--brand-btn); }
+/* 핵심 숫자 카드 */
+.lp-key__grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1rem; }
+.lp-key__grid li { padding: 1.8rem 1.6rem; border-radius: var(--radius); background: var(--surface); border: 1px solid var(--line); box-shadow: var(--shadow); text-align: center; }
+.lp-key__no { display: block; font-weight: 900; color: var(--brand); font-size: var(--fs-sm); }
+.lp-key__k { display: block; margin-top: 0.4rem; font-weight: 800; color: var(--accent2); }
+.lp-key__grid strong { display: block; margin-top: 0.5rem; font-size: clamp(1.3rem, 1rem + 1vw, 1.7rem); font-weight: 900; letter-spacing: -0.02em; line-height: 1.35; }
+/* 모집요강 원문 */
+.lp-guide { max-width: 760px; margin: 0 auto; padding: clamp(1.5rem, 3vw, 2.4rem); border-radius: var(--radius); background: var(--surface); border: 1px solid var(--line); display: grid; gap: 1rem; font-size: var(--fs-md); line-height: 1.85; }
+/* 진행 순서 */
+.lp-steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; counter-reset: s; }
+.lp-steps li { position: relative; padding: 1.6rem 1.4rem; border-radius: var(--radius); background: var(--surface-2); text-align: center; display: grid; gap: 0.4rem; }
+.lp-steps li:not(:last-child)::after { content: "→"; position: absolute; right: -0.85rem; top: 50%; transform: translateY(-50%); color: var(--brand); font-weight: 900; z-index: 1; }
+.lp-steps__no { font-size: var(--fs-xs); font-weight: 900; color: var(--brand); letter-spacing: 0.06em; }
+.lp-steps strong { font-size: var(--fs-lg); font-weight: 900; }
+.lp-steps span:last-child { font-size: var(--fs-sm); color: var(--ink-2); font-weight: 700; }
+@media (max-width: 860px) {
+  .lp-hero__inner { grid-template-columns: 1fr; }
+  .lp-poster { width: min(100%, 360px); }
+  .lp-tabs a { font-size: 0.8rem; padding: 0.85rem 0.2rem; }
+  .lp-steps li:not(:last-child)::after { content: none; }
+}

@@ -1,0 +1,12 @@
+/* 푸터 — css/layout/footer.css */
+/* ---------- 푸터 ---------- */
+.footer { padding-block: 3rem calc(3rem + var(--mobile-bar-h)); background: var(--footer-bg); color: var(--footer-ink); font-size: var(--fs-sm); }
+.footer .logo { color: #fff; }
+.footer__grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1fr); gap: 2rem; }
+.footer h4 { color: #fff; font-size: var(--fs-md); margin-bottom: 0.6rem; }
+.footer p + p { margin-top: 0.25rem; }
+.footer a:hover { color: #fff; }
+.footer__links { margin-top: 1rem; display: flex; flex-wrap: wrap; gap: 0.4rem 1rem; font-weight: 700; }
+.footer__copy { margin-top: 2rem; padding-top: 1.2rem; border-top: 1px solid rgba(255, 255, 255, 0.12); font-size: var(--fs-xs); opacity: 0.75; }
+@media (max-width: 860px) { .footer__grid { grid-template-columns: 1fr; } }
+@media (min-width: 961px) { .footer { padding-bottom: 3rem; } }

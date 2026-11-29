@@ -1,0 +1,27 @@
+/* 첫 화면 브랜드 슬라이드 — css/sections/hero-brand.css */
+/* ---------- 첫 화면 1장: 브랜드 ---------- */
+.hero-brand { background: var(--hero-bg); color: var(--hero-ink); }
+.hero-brand__logo {
+  position: absolute; right: max(4vw, calc((100vw - var(--container)) / 2 + 8px)); top: 50%;
+  width: min(30vw, 400px); transform: translateY(-50%); color: var(--brand); pointer-events: none;
+  filter: drop-shadow(0 0 40px rgba(233, 85, 3, 0.35));
+}
+.hero-brand__logo svg { width: 100%; height: auto; }
+.hero-brand__logo img { width: 100%; border-radius: var(--radius); }
+.hero__inner { position: relative; width: 100%; }
+.hero__title { font-family: var(--font-serif); font-size: var(--fs-3xl); font-weight: 700; line-height: 1.18; }
+.hero__title > span { display: block; }
+.hero__title .mark { display: inline-grid; place-items: center; width: 1.12em; height: 1.12em; margin-right: 0.08em; border-radius: 50%; background: var(--brand); color: #fff; font-size: 0.9em; vertical-align: 0.06em; }
+.hero__lead { margin-top: 1.25rem; max-width: 540px; color: var(--hero-ink-2); }
+.hero__cta { margin-top: 1.8rem; display: flex; flex-wrap: wrap; gap: 0.6rem; }
+.hero__branches { margin-top: 1.4rem; display: flex; flex-wrap: wrap; gap: 0.6rem; }
+.hero__branch {
+  display: inline-flex; align-items: center; gap: 0.6rem; min-height: 52px; padding: 0.35rem 1rem 0.35rem 0.4rem; border-radius: 999px;
+  background: var(--hero-glass); border: 1px solid color-mix(in srgb, var(--hero-ink) 16%, transparent); font-weight: 800; backdrop-filter: blur(6px);
+  transition: transform 0.2s var(--ease), border-color 0.2s;
+}
+.hero__branch:hover { transform: translateY(-2px); border-color: var(--brand); }
+.hero__branch b { width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; background: var(--brand); color: #fff; font-family: var(--font-serif); }
+.hero__branch small { display: block; font-weight: 600; font-size: var(--fs-xs); color: var(--hero-ink-2); }
+@media (max-width: 1100px) { .hero-brand__logo { right: -8%; width: min(55vw, 420px); color: color-mix(in srgb, var(--brand) 16%, transparent); filter: none; } }
+@media (max-width: 600px) { .hero-brand__logo { right: -18%; top: 36%; width: 72vw; } }

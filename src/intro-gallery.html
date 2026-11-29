@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>시작 화면 효과 비교 | 장독대 국어논술학원</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800&family=Noto+Serif+KR:wght@500;700&display=swap" />
+  <link rel="stylesheet" href="css/base/tokens.css" />
+  <link rel="stylesheet" href="css/base/base.css" />
+  <link rel="stylesheet" href="css/components/intro-effects.css" />
+  <script src="data/site.js"></script>
+  <script src="data/branches.js"></script>
+  <script src="js/core/settings.js"></script>
+  <style>
+    body { background: var(--bg); }
+    .g-card { background: var(--surface) !important; color: var(--ink); }
+    .g-desc { color: var(--ink-2) !important; }
+    .g-head { background: var(--char-900); color: var(--paper); padding: 3rem 0 2.5rem; }
+    .g-head h1 { font-family: var(--font-serif); font-size: var(--fs-2xl); }
+    .g-head p { margin-top: 0.8rem; color: var(--char-300); max-width: 720px; }
+    .g-tools { margin-top: 1.5rem; display: flex; flex-wrap: wrap; gap: 0.5rem; }
+    .g-tools button { min-height: 40px; padding: 0 1.1rem; border-radius: 999px; border: 1px solid var(--line-inv); color: var(--paper); font-weight: 600; font-size: var(--fs-sm); }
+    .g-tools button[aria-pressed="true"] { background: var(--brand-btn); border-color: var(--brand-btn); }
+    .g-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem; padding-block: 2.5rem 4rem; }
+    .g-grid.is-portrait { grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); }
+    .g-card { background: #fff; border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow); display: flex; flex-direction: column; }
+    .g-stage { position: relative; aspect-ratio: 16 / 9; overflow: hidden; background: var(--char-900); }
+    .is-portrait .g-stage { aspect-ratio: 9 / 16; }
+    /* 효과가 끝나고 드러나는 '메인 화면' 자리 */
+    .g-under { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: center; padding: 8%; color: #fff; background: radial-gradient(60% 50% at 85% 20%, rgba(233,85,3,.42), transparent 70%), var(--char-900); }
+    .g-under b { font-family: var(--font-serif); font-size: clamp(1rem, 3vw, 1.6rem); line-height: 1.35; }
+    .g-under b i { font-style: normal; display: inline-grid; place-items: center; width: 1.15em; height: 1.15em; border-radius: 50%; background: var(--brand); margin-right: .06em; font-size: .9em; }
+    .g-under small { margin-top: .6rem; font-size: .7rem; color: var(--char-300); }
+    .g-fx { position: absolute; inset: 0; }
+    .g-fx.is-over { opacity: 0; transition: opacity .5s; }
+    .g-card.is-chosen { outline: 3px solid var(--brand); outline-offset: -3px; }
+    .g-num { position: absolute; left: .7rem; top: .7rem; z-index: 20; font-weight: 800; font-size: .8rem; color: #fff; background: rgba(0,0,0,.45); padding: .15rem .55rem; border-radius: 999px; }
+    .g-body { padding: 1.2rem 1.3rem 1.4rem; display: flex; flex-direction: column; gap: .5rem; flex: 1; }
+    .g-title { display: flex; align-items: baseline; justify-content: space-between; gap: .5rem; }
+    .g-title h2 { font-size: var(--fs-lg); }
+    .g-tag { font-size: var(--fs-xs); color: var(--brand-text); font-weight: 700; white-space: nowrap; }
+    .g-desc { font-size: var(--fs-sm); color: var(--char-500); flex: 1; }
+    .g-actions { display: flex; gap: .5rem; margin-top: .4rem; }
+    .g-actions a, .g-actions button { flex: 1; min-height: 42px; display: grid; place-items: center; border-radius: 999px; font-size: var(--fs-sm); font-weight: 700; border: 1px solid var(--line); }
+    .g-actions a { background: var(--brand-btn); color: #fff; border-color: var(--brand-btn); }
+    .g-note { font-size: var(--fs-sm); color: var(--char-500); padding-bottom: 3rem; }
+    .g-note code { background: #fff; padding: .1rem .4rem; border-radius: 4px; }
+    @media (max-width: 760px) { .g-grid { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body data-page="gallery">
+  <header class="g-head">
+    <div class="container">
+      <span class="eyebrow">장독대 홈페이지 리뉴얼 · 시안</span>
+      <h1>시작 화면 효과 비교</h1>
+      <p>모두 학원 로고와 슬로건 '장쌤이랑 독하게 공부해 대학가자'로 만들었습니다. 화면에 보이는 카드는 자동으로 반복 재생되고, '전체 화면'을 누르면 실제 홈페이지에서 그 효과로 시작합니다.</p>
+      <div class="g-tools" role="group" aria-label="화면 비율">
+        <button type="button" data-ratio="wide" aria-pressed="true">PC 화면 비율</button>
+        <button type="button" data-ratio="portrait" aria-pressed="false">휴대폰 화면 비율</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="g-grid" id="grid"></div>
+    <p class="g-note">현재 홈페이지에는 '3D 비행 + 입자 폭발'(1번)이 적용되어 있습니다. 왼쪽 아래 '시안 검토'에서 바로 바꿔 볼 수 있고, 확정하면 <code>data/site.js</code> 의 <code>review.introEffect</code> 숫자를 바꿉니다. 1번은 검토 패널의 인트로 강도(약하게/강하게)와 테마를 따릅니다.</p>
+  </main>
+
+  <script src="js/core/icons.js"></script>
+  <script src="js/components/intro-effects.js"></script>
+  <script src="js/core/common.js"></script>
+  <script>
+    (function () {
+      const grid = document.getElementById("grid");
+      const chosen = Number((window.REVIEW && REVIEW.get().introEffect) || 1);
+      grid.innerHTML = IntroFX.effects.map((e) => `
+        <article class="g-card${e.id === chosen ? " is-chosen" : ""}" data-id="${e.id}">
+          <div class="g-stage">
+            <div class="g-under"><b><i>장</i>쌤이랑<br><i>독</i>하게 공부해<br><i>대</i>학가자</b><small>↑ 효과가 끝나면 보이는 메인 화면</small></div>
+            <div class="g-fx"></div>
+            <span class="g-num">${String(e.id).padStart(2, "0")}${e.id === chosen ? " · 확정" : ""}</span>
+          </div>
+          <div class="g-body">
+            <div class="g-title"><h2>${e.name}</h2><span class="g-tag">${e.tag}</span></div>
+            <p class="g-desc">${e.desc}</p>
+            <div class="g-actions">
+              <button type="button" data-replay>다시 보기</button>
+              <a href="index.html?fx=${e.id}">전체 화면</a>
+            </div>
+          </div>
+        </article>`).join("");
+
+      const timers = new Map();
+      function play(card) {
+        const id = card.dataset.id;
+        const fx = card.querySelector(".g-fx");
+        clearTimeout(timers.get(id));
+        IntroFX.stop(fx);
+        fx.classList.remove("is-over");
+        const rv = window.REVIEW ? REVIEW.get() : {};
+        const ms = IntroFX.get(id).run(fx, { intensity: rv.introIntensity === "soft" ? "soft" : "full", theme: document.documentElement.dataset.theme });
+        timers.set(id, setTimeout(() => {
+          fx.classList.add("is-over");
+          timers.set(id, setTimeout(() => { if (card._visible) play(card); }, 1600));
+        }, ms));
+      }
+      const io = new IntersectionObserver((entries) => entries.forEach((en) => {
+        const card = en.target;
+        const was = card._visible;
+        card._visible = en.isIntersecting;
+        if (en.isIntersecting && !was) play(card);
+      }), { threshold: 0.35 });
+      document.querySelectorAll(".g-card").forEach((c) => {
+        io.observe(c);
+        c.querySelector("[data-replay]").addEventListener("click", () => play(c));
+      });
+      document.querySelectorAll("[data-ratio]").forEach((b) => b.addEventListener("click", () => {
+        document.querySelectorAll("[data-ratio]").forEach((x) => x.setAttribute("aria-pressed", x === b));
+        grid.classList.toggle("is-portrait", b.dataset.ratio === "portrait");
+        document.querySelectorAll(".g-card").forEach((c) => c._visible && play(c));
+      }));
+    })();
+  </script>
+  <script src="js/dev/review-panel.js"></script>
+</body>
+</html>

@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="beige" data-branch="__BRANCH__" data-sub="__SUB__">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>__TITLE__</title>
+  <meta name="description" content="__DESC__" />
+  <link rel="icon" type="image/png" href="assets/img/favicon-32.png" />
+  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png" />
+  <meta name="theme-color" content="#e95503" />
+  <!-- ※ 이 파일은 지점 홈페이지의 '틀'입니다. 고친 뒤 tools/make-branch-pages.py 를 실행하면
+         sajik.html · myeongji.html 이 다시 만들어집니다. (내용은 data/branches.js 에서) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800&family=Noto+Serif+KR:wght@500;700&display=swap" />
+  <link rel="stylesheet" href="css/main.css" />
+  <script src="data/site.js"></script>
+  <script src="data/branches.js"></script>
+  <script src="data/schools.js"></script>
+  <script src="js/core/settings.js"></script>
+  <script>document.documentElement.classList.add("js-anim");</script>
+</head>
+<body data-page="__BRANCH__">
+  <a class="skip-link" href="#main">본문 바로가기</a>
+
+  <!-- 지점 전용 헤더: 로고 + 지점 이름 + 지점 메뉴 + 지점 전환 -->
+  <header class="header">
+    <div class="container header__inner">
+      <a class="logo" href="__BRANCH__.html" aria-label="__FULL__ 지점 홈">
+        <img class="logo__img logo__img--light" src="assets/img/logo-wide.png" alt="장쌤이랑 독하게 공부해 대학가자 장독대국어논술학원" width="659" height="160"><img class="logo__img logo__img--dark" src="assets/img/logo-wide-dark.png" alt="" aria-hidden="true" width="659" height="160">
+        <span class="logo__branch" id="logo-branch"></span>
+      </a>
+      <button class="nav-toggle" type="button" aria-label="메뉴 열기" aria-expanded="false" aria-controls="nav"><span></span></button>
+      <nav class="nav" id="nav" aria-label="지점 메뉴">
+        <a href="index.html" class="nav__main">메인</a>
+        <a href="__BRANCH__-courses.html" data-sub="courses">학년별 과정</a>
+        <a href="__BRANCH__-schools.html" data-sub="schools">학교별 내신반</a>
+        <a href="__BRANCH__-fees.html" data-sub="fees">시간 · 교습비</a>
+        <a href="__BRANCH__-notice.html" data-sub="notice">소식</a>
+        <a href="__BRANCH__-location.html" data-sub="location">오시는 길</a>
+        <a class="btn btn--primary" href="#consult">상담 신청</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- 지점 첫 화면 슬라이드: 1장 지점 소개 + 2장부터 지점 소식 -->
+    <section class="hero" id="top" aria-roledescription="carousel" aria-label="지점 소식">
+      <div class="hero__track" id="hero-track" tabindex="0">
+        <div class="hero__slide hero-brand b-hero" role="group" aria-roledescription="slide" data-theme="auto">
+          <span class="b-hero__area" id="b-area" aria-hidden="true"></span>
+          <div class="container hero__inner">
+            <span class="eyebrow" id="b-eyebrow"></span>
+            <h1 class="b-hero__title" id="b-title" data-slot="문구 · branches.js name/tagline"></h1>
+            <p class="hero__lead" id="b-lead" data-slot="문구 · branches.js lead"></p>
+            <div class="hero__cta" id="b-cta"></div>
+            <ul class="b-facts" id="b-facts" aria-label="지점 핵심 정보"></ul>
+            <figure class="b-hero__photo" id="b-photo" hidden></figure>
+          </div>
+        </div>
+      </div>
+      <div class="hero-ctrl">
+        <div class="container hero-ctrl__inner">
+          <div class="hero-ctrl__dots" id="hero-dots" role="tablist" aria-label="슬라이드 선택"></div>
+          <div class="hero-ctrl__right">
+            <span class="hero-ctrl__count" id="hero-count" aria-live="polite"></span>
+            <button class="hero-ctrl__btn" type="button" id="hero-pause" aria-label="자동 넘김 멈춤">❚❚</button>
+            <button class="hero-ctrl__btn" type="button" id="hero-prev" aria-label="이전 슬라이드">←</button>
+            <button class="hero-ctrl__btn" type="button" id="hero-next" aria-label="다음 슬라이드">→</button>
+          </div>
+        </div>
+        <div class="hero-ctrl__progress" aria-hidden="true"><span id="hero-progress"></span></div>
+      </div>
+    </section>
+
+    <!-- 지점 한눈에 보기 -->
+    <section class="b-info" id="info" aria-label="지점 정보"><div class="container"><dl class="b-info__grid" id="b-info"></dl></div></section>
+
+    <!-- 대표원장 지도 이력 기준 실적 (지점 홈에만, 2026-11-29 원장님 허락) -->
+    <section class="b-proof" id="proof" aria-label="대표원장 지도 이력 기준 실적"><div class="container b-proof__inner" id="proof-box"></div></section>
+
+    <!-- 학년별(초등부 · 중등부 · 고등부) 과정 -->
+    <section class="section" id="divisions">
+      <div class="container">
+        <div class="section-head reveal"><span class="eyebrow">학년별 과정</span><h2 class="section-title" id="div-title"></h2>
+          <p class="section-lead">학년을 고르면 수업 · 상담 번호 · 내신반이 한 번에.</p><a class="more-link section-head__more" href="__BRANCH__-courses.html" data-home-only>페이지로 보기</a></div>
+        <div class="division" id="division-box"></div>
+      </div>
+    </section>
+
+    <!-- 학교별 기출 분석 -->
+    <section class="section section--alt" id="schools">
+      <div class="container">
+        <div class="section-head reveal"><span class="eyebrow">학교별 기출 분석</span><h2 class="section-title" id="school-title"></h2>
+          <p class="section-lead">시험 기간엔 학교별 내신반을 따로 엽니다.</p><a class="more-link section-head__more" href="__BRANCH__-schools.html" data-home-only>페이지로 보기</a></div>
+        <div id="school-box"></div>
+      </div>
+    </section>
+
+    <!-- 랜딩 중간 상담 띠 1 (학교별 내신반 다음) -->
+    <section class="b-cta-band" id="cta1" aria-label="상담 안내"><div class="container b-cta-band__inner" id="cta1-box"></div></section>
+    <!-- 수업 운영 · 교습비 · 입학 절차 -->
+    <section class="section" id="fees">
+      <div class="container">
+        <div class="section-head reveal"><span class="eyebrow">수업 시간 · 교습비</span><h2 class="section-title"><em>주말 본수업</em> + 주중 클리닉</h2><a class="more-link section-head__more" href="__BRANCH__-fees.html" data-home-only>페이지로 보기</a></div>
+        <div id="fee-box"></div>
+      </div>
+    </section>
+
+    <!-- 원장 소개 (짧게) -->
+    <section class="section section--alt" id="about"><div class="container" id="principal-box"></div></section>
+
+    <!-- 지점 공간 -->
+    <section class="section" id="space">
+      <div class="container">
+        <div class="section-head reveal"><span class="eyebrow">공간 소개</span><h2 class="section-title" id="space-title"></h2></div>
+        <div id="space-box"></div>
+      </div>
+    </section>
+
+    <!-- 랜딩 중간 상담 띠 2 (공간 다음) -->
+    <section class="b-cta-band" id="cta2" aria-label="상담 안내"><div class="container b-cta-band__inner" id="cta2-box"></div></section>
+    <!-- 지점 소식 · 블로그 -->
+    <section class="section section--alt" id="news">
+      <div class="container">
+        <div class="section-head reveal"><span class="eyebrow">소식 · 블로그</span><h2 class="section-title" id="news-title"></h2><a class="more-link section-head__more" href="__BRANCH__-notice.html" data-home-only>페이지로 보기</a></div>
+        <div id="news-box"></div>
+      </div>
+    </section>
+
+    <!-- 오시는 길 -->
+    <section class="section" id="location">
+      <div class="container">
+        <div class="section-head reveal"><span class="eyebrow">오시는 길</span><h2 class="section-title" id="loc-title"></h2><a class="more-link section-head__more" href="__BRANCH__-location.html" data-home-only>페이지로 보기</a></div>
+        <div class="b-loc" id="loc-box"></div>
+      </div>
+    </section>
+
+    <!-- 지점 자주 묻는 질문 -->
+    <section class="section section--alt" id="faq">
+      <div class="container">
+        <div class="section-head reveal"><span class="eyebrow">자주 묻는 질문</span><h2 class="section-title" id="faq-title"></h2></div>
+        <div id="faq-box"></div>
+      </div>
+    </section>
+
+    <!-- 지점 상담 -->
+    <section class="section section--band" id="consult">
+      <div class="container consult">
+        <div class="reveal">
+          <span class="eyebrow">상담 신청</span>
+          <h2 class="section-title" id="consult-title"></h2>
+          <p class="section-lead">연락처만 남기시면 바로 연락드립니다.</p>
+          <div class="consult__calls" id="consult-calls"></div>
+          <p class="consult__note" id="consult-note"></p>
+        </div>
+        <div class="reveal" id="consult-form"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer__grid" id="footer-grid"></div>
+      <p class="footer__copy">© <span data-year></span> 장독대국어논술학원. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <div class="mobile-bar" id="mobile-bar" aria-label="빠른 상담"></div>
+  <a class="btn btn--primary fab" href="#consult">상담 신청</a>
+
+  <script src="js/core/icons.js"></script>
+  <script src="js/components/intro-effects.js"></script>
+  <script src="js/core/common.js"></script>
+  <script src="js/components/sections.js"></script>
+  <script src="js/components/hero-slider.js"></script>
+  <script src="js/components/consult.js"></script>
+  <script src="js/pages/branch.js"></script>
+  <script src="js/dev/review-panel.js"></script>
+</body>
+</html>

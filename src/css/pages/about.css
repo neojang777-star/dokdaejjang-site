@@ -1,0 +1,19 @@
+/* 학원 소개 · 블로그 — css/pages/about.css */
+/* 학원 소개(about.html) · 블로그(news.html) */
+.p-hero__title--long { font-size: clamp(1.35rem, 2.8vw, 2rem); max-width: 46rem; line-height: 1.5; }
+.doc-layout--wide { grid-template-columns: minmax(0, 52rem); justify-content: center; }
+.doc-quote { margin: 0.4rem 0; padding: 1rem 1.2rem; border-left: 4px solid var(--brand); background: var(--surface); border-radius: 0 var(--radius-sm) var(--radius-sm) 0; font-family: var(--font-serif); font-size: var(--fs-lg); line-height: 1.6; color: var(--ink); }
+.doc-note { padding: 0.7rem 0.9rem; border-radius: var(--radius-sm); background: color-mix(in srgb, var(--brand) 10%, transparent); color: var(--accent-text); font-weight: 700; font-size: var(--fs-sm); }
+.doc b { color: var(--ink); font-weight: 800; background: linear-gradient(transparent 62%, color-mix(in srgb, var(--brand) 22%, transparent) 0); }
+.doc .principles { margin-top: 0; }
+.greeting { display: grid; grid-template-columns: 300px minmax(0, 1fr); gap: clamp(1.5rem, 5vw, 4rem); align-items: start; }
+.greeting__side { position: sticky; top: calc(var(--header-h) + 1rem); }
+.greeting__photo { aspect-ratio: 4 / 5; border-radius: var(--radius); }
+.greeting__role { margin-top: 1rem; font-weight: 800; }
+.greeting__career { margin-top: 0.5rem; display: grid; gap: 0.3rem; font-size: var(--fs-sm); color: var(--ink-2); }
+.greeting__career li::before { content: "· "; color: var(--brand); }
+.greeting__letter > * + * { margin-top: 1rem; }
+.greeting__sign { text-align: right; font-family: var(--font-serif); font-weight: 700; font-size: var(--fs-lg); }
+.about-cta { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1rem; }
+@media (max-width: 860px) { .greeting { grid-template-columns: 1fr; } .greeting__side { position: static; max-width: 320px; } }
+.hero__h1 { font-family: inherit; letter-spacing: inherit; line-height: inherit; }

@@ -1,0 +1,18 @@
+/* 학원 공간 — css/sections/space.css */
+/* ---------- 공간 소개 ---------- */
+.space-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-auto-rows: 230px; gap: 1rem 0.75rem; }
+.space-grid[data-n="4"] { grid-template-columns: repeat(4, minmax(0, 1fr)); grid-auto-rows: 260px; }
+.space-grid[data-n="5"] .space-item:first-child { grid-row: span 2; }
+.space-item { margin: 0; display: grid; grid-template-rows: minmax(0, 1fr) auto; gap: 0.4rem; }
+.space-item .slot-img { height: 100%; }
+.space-item figcaption { font-size: var(--fs-xs); font-weight: 700; color: var(--ink-2); }
+.space-video { margin-top: 1.25rem; aspect-ratio: 21 / 9; border-radius: var(--radius); }
+@media (max-width: 760px) {
+  .space-grid { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; gap: 0.75rem; padding-bottom: 0.5rem; grid-auto-rows: auto; }
+  .space-item { flex: 0 0 78%; scroll-snap-align: start; }
+  .space-item .slot-img { aspect-ratio: 4 / 3; height: auto; }
+  .space-video { aspect-ratio: 16 / 9; }
+}
+/* 사진 7장 (본원 메인): 첫 사진(사직점 외관, 세로)을 크게 — 4칸 × 2줄 (2026-11-29) */
+.space-grid[data-n="7"] { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.space-grid[data-n="7"] .space-item:first-child { grid-row: span 2; }

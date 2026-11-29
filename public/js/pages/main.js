@@ -1,0 +1,158 @@
+/* =========================================================
+   메인(본원) 페이지 그리기
+   순서: 첫 화면 → 지점 선택 → 실적 → 수업 과정 → 학교별 기출 → 원장 소개
+        → 공간 → 소식·블로그 → 강사 → 자주 묻는 질문 → 상담 → 푸터
+   ========================================================= */
+(function () {
+  const S = window.SITE, B = window.BRANCHES, UI = window.UI, I = window.ICONS;
+  const esc = window.esc, $ = (s) => document.querySelector(s);
+  const ids = Object.keys(B);
+
+  /* ---------- 헤더: 지점 메뉴 ---------- */
+  $("#nav-branches").innerHTML = ids.map((id) => `<a href="${id}.html"><strong>${esc(B[id].name)} 홈페이지 →</strong><small>${esc(B[id].address)}</small></a>`).join("");
+
+  /* ---------- 첫 화면 ---------- */
+  $("#hero-eyebrow").textContent = S.hero.eyebrow;
+  $("#hero-title").innerHTML = S.hero.title.map((t) => `<span><b class="mark">${esc(t.mark)}</b>${esc(t.rest)}</span>`).join("");
+  $("#hero-lead").textContent = S.hero.lead;
+  $("#hero-logo").innerHTML = S.hero.img ? `<img src="${esc(S.hero.img)}" alt="">` : I.logo;
+  $("#hero-branches").innerHTML = ids.map((id) => `
+    <a class="hero__branch" href="${id}.html"><b>${esc(B[id].area.slice(0, 1))}</b><span>${esc(B[id].name)}<small>${esc(B[id].phones[0].number)}</small></span></a>`).join("");
+
+  /* 실적 띠 */
+  const R = S.results;
+  const fmt = (n) => Number(n).toLocaleString("ko-KR");
+  $("#hero-proof").innerHTML = R.stats.filter((s) => s.hero).map((s) => `
+    <li class="hero-proof__item"><div class="hero-proof__num"><span data-count="${s.value}">0</span>${s.plus ? "<em>+</em>" : ""}<small>${esc(s.suffix)}</small></div>
+    <div class="hero-proof__label">${esc(s.label)}</div></li>`).join("");
+
+  /* 슬라이드: 진행 중인 소식만 */
+  /* 2번째 장: 대표원장 소개 (2026-11-29 원장님 모티브) — 사진 · 이력 · 실적 숫자 · 서명 */
+  const P0 = S.principal, R0 = S.results || {};
+  const principalSlide = {
+    theme: "paper", badge: "장쌤 · " + P0.role + " 소개",
+    title: [P0.role, P0.name], sub: "“" + P0.quote + "”",
+    chips: P0.career,
+    facts: (S.review && S.review.showResults === false) ? [] : (R0.stats || []).map((s) => ({ k: s.label, v: s.value + (s.plus ? "+" : "") + (s.suffix || "") })),
+    visual: { type: "photo", img: P0.img },
+    cta: { label: "원장 인사말 보기", href: "about.html#greeting" }, more: { label: "상담 신청", href: "#consult" },
+  };
+  window.HeroSlider.init([principalSlide].concat(S.news.filter((n) => n.status !== "마감" && n.theme)));
+
+  /* ---------- 지점 선택 카드 ---------- */
+  $("#branch-cards").innerHTML = ids.map((id) => {
+    const b = B[id];
+    const nSchools = (b.schools.high || []).length + (b.schools.mid || []).length;
+    return `<a class="branch-card reveal" data-branch="${id}" href="${id}.html" aria-label="${esc(b.name)} 홈페이지로 이동">
+      ${UI.slotImg(b.heroImg || (b.photos[0] && b.photos[0].img), b.name + " 대표 사진", "branch-card__media", "사진 · " + b.name + " 대표 사진")}
+      <div class="branch-card__body">
+        <h3 class="branch-card__name">${esc(b.full)}</h3>
+        <p class="branch-card__addr">${esc(b.address)}</p>
+        <div class="chips">${b.divisions.map((d) => `<span class="chip chip--brand">${esc(d.name)}</span>`).join("")}<span class="chip">학교별 내신반 ${nSchools}곳</span></div>
+        <div class="branch-card__phones">${b.phones.map((p) => `<span class="chip" style="justify-content:space-between;min-height:40px;border-radius:10px"><span>${esc(p.label)}</span>&nbsp;<b>${esc(p.number)}</b></span>`).join("")}</div>
+        <div class="branch-card__foot"><span class="chip">등록번호 ${esc(b.regNo)}</span><span class="branch-card__go">${esc(b.name)} 홈페이지 →</span></div>
+      </div></a>`;
+  }).join("");
+
+  /* ---------- 입시 실적 ---------- */
+  $("#results-eyebrow").textContent = R.eyebrow;
+  $("#results-title").innerHTML = R.title.map((t) => `<span class="line">${esc(t)}</span>`).join("");
+  $("#results-lead").textContent = R.lead;
+  $("#stats").innerHTML = R.stats.map((s) => {
+    const cols = String(s.value).split("").map((d) => `<span class="odo__digit"><span class="odo__strip" data-d="${d}">${Array.from({ length: 20 }, (_, i) => `<span>${i % 10}</span>`).join("")}</span></span>`).join("");
+    return `<div class="odo"><div class="odo__num" aria-label="${fmt(s.value)}${s.plus ? " 이상" : ""} ${esc(s.suffix)}">${cols}${s.plus ? '<span class="odo__plus">+</span>' : ""}<span class="odo__unit">${esc(s.suffix)}</span></div><div class="odo__label">${esc(s.label)}</div></div>`;
+  }).join("");
+  /* 2026-11-29: 두 줄 기울어진 띠 → 한 줄 반듯한 띠 (두 줄 내용을 합쳐서) */
+  $("#marquee").innerHTML = [[].concat(...(R.marquee || []))].map((row, i) => {
+    const items = row.map((t) => `<span class="marquee__item">${esc(t)}</span>`).join("");
+    return `<div class="marquee__row marquee__row--${i ? "b" : "a"}" aria-hidden="${i ? "true" : "false"}"><div class="marquee__track">${items}${items}</div></div>`;
+  }).join("");
+  if (R.highlights && R.highlights.length) {
+    $("#pass-list").innerHTML = R.highlights.map((h, i) => `<li class="pass-card${h.featured ? " pass-card--featured" : ""}" style="transition-delay:${i * 90}ms"><div class="pass-card__univ">${esc(h.univ)}</div><div class="pass-card__dept">${esc(h.dept)}</div><div class="pass-card__meta"><span class="badge">${esc(h.type)}</span><span>${esc(h.who)}</span></div></li>`).join("");
+  } else $("#pass-wall").hidden = true;
+  $("#results-disclaimer").textContent = R.disclaimer;
+  /* 실적 기준 = 대표원장 지도 이력 (사진 · 이름 · 경력) */
+  const P = S.principal;
+  $("#results-career").innerHTML = `${P.img ? `<img class="res-career__photo" src="${esc(P.img.replace("principal.webp", "principal-face.webp"))}" alt="${esc(P.role + " " + P.name)}" loading="lazy" onerror="this.remove()">` : ""}
+    <div><p class="res-career__kicker">실적 기준 · ${esc(P.role)} 지도 이력</p><p class="res-career__name">${esc(P.role)} ${esc(P.name)}</p>
+    <ul class="res-career__list">${P.career.map((c) => `<li>${esc(c)}</li>`).join("")}</ul></div>`;
+  const resultsEl = $("#results");
+  resultsEl.addEventListener("pointermove", (e) => { const r = resultsEl.getBoundingClientRect(); resultsEl.style.setProperty("--mx", e.clientX - r.left + "px"); resultsEl.style.setProperty("--my", e.clientY - r.top + "px"); });
+  const motionOff = () => document.documentElement.dataset.motion === "off";
+  function roll(odo) {
+    odo.classList.add("is-visible");
+    const strips = [...odo.querySelectorAll(".odo__strip")];
+    strips.forEach((st, i) => { if (motionOff()) st.style.transition = "none"; st.style.transitionDelay = i * 120 + "ms"; st.style.transform = `translateY(-${10 + Number(st.dataset.d)}em)`; });
+    setTimeout(() => odo.classList.add("is-done"), motionOff() ? 0 : 2200 + strips.length * 120);
+  }
+  window.onView([$("#results-title")], (el) => el.classList.add("is-visible"), 0.5);
+  window.onView([...document.querySelectorAll(".odo")], roll, 0.5);
+  window.onView([...document.querySelectorAll(".pass-card")], (el) => el.classList.add("is-visible"), 0.2);
+
+  /* ---------- 수업 과정 ---------- */
+  $("#course-grid").innerHTML = UI.courses(S.courses);
+  $("#course-info").innerHTML = UI.infoBlock();
+
+  /* ---------- 학교별 기출 분석 ---------- */
+  UI.schools($("#school-box"), ids);
+
+  /* ---------- 원장 소개 ---------- */
+  UI.principal($("#principal-box"), { more: "about.html#greeting" });
+
+  /* ---------- 공간 ---------- */
+  $("#space-box").innerHTML = UI.space(S.space, S.video);
+
+  /* ---------- 소식 · 블로그 ---------- */
+  $("#news-box").innerHTML = UI.newsBlog(S.news, S.blog, { places: ids.map((id) => ({ label: B[id].name, url: B[id].place })) });
+
+  /* ---------- 강사 ---------- */
+  /* 강사 소개: 2026-11-29 '원장님만' — 대표원장 카드 하나 (다른 강사는 data/site.js teachers 에서 published 로 켜면 뒤에 붙음) */
+  const PP = S.principal, base = window.PROD ? "/" : "";
+  const solo = `<li class="teacher-solo"><a class="teacher-card teacher-card--solo reveal" href="about.html#sec-1">
+      ${UI.slotImg(PP.img, PP.role + " " + PP.name + " 사진", "", "사진 · principal.img")}
+      <div class="teacher-card__body">
+        <div class="teacher-card__role">${esc(S.brand.full)} ${esc(PP.role)}</div>
+        <h3 class="teacher-card__name">${esc(PP.name)} <small>장쌤</small></h3>
+        <p class="teacher-card__line">“${esc(PP.quote)}”</p>
+        <ul class="teacher-card__career">${PP.career.map((c) => `<li>${esc(c)}</li>`).join("")}</ul>
+        <p class="teacher-card__more">인사말 · 교육 철학 보기 →</p>
+      </div></a></li>`;
+  const pub = S.teachers.filter((t) => t.published && !/\[예시\]/.test(t.name));
+  $("#teacher-grid").innerHTML = solo + (pub.length ? UI.teachers(pub) : "");
+
+  /* ---------- 자주 묻는 질문 ---------- */
+  if ($("#faq-box")) UI.faq($("#faq-box"), S.faq, S.faqCategories);   // 메인 FAQ 칸은 2026-11-29 삭제
+
+  /* ---------- 상담 ---------- */
+  $("#consult-calls").innerHTML = ids.map((id) => UI.calls(B[id].phones, B[id].name)).join("") + UI.kakao(null, "call") + UI.replyNote();
+  window.Consult.init($("#consult-form"), {});
+
+  /* ---------- 푸터 ---------- */
+  $("#footer-grid").innerHTML = `
+    <div><a class="logo" href="index.html">${window.logoImg("dark")}</a>
+      <p style="margin-top:1rem">${esc(S.brand.slogan)}</p>
+      <div class="footer__links"><a href="about.html">학원 소개</a><a href="notice.html">공지 · 소식</a><a href="news.html">블로그</a></div></div>
+    ${ids.map((id) => { const b = B[id]; return `<div><h4><a href="${id}.html">${esc(b.name)} →</a></h4><p>${esc(b.address)}</p>${b.phones.map((p) => `<p>${esc(p.label)} ${esc(p.number)}</p>`).join("")}<p>학원 등록번호 ${esc(b.regNo)}</p><p>교습비(월) ${esc(UI.feeLine(b))}</p><p><a href="${esc(b.place)}" target="_blank" rel="noopener">네이버 플레이스 →</a></p></div>`; }).join("")}`;
+
+  /* ---------- 모바일 하단 바 ---------- */
+  $("#mobile-bar").innerHTML = ids.map((id) => `<a href="${window.telHref(B[id].phones[0].number)}">${esc(B[id].name)} 전화<small>${esc(B[id].phones[0].number)}</small></a>`).join("")
+    + (S.brand.kakao ? `<a class="is-kakao" href="${esc(S.brand.kakao)}" target="_blank" rel="noopener">카톡 상담<small>메시지로</small></a>` : "")
+    + `<a class="is-primary" href="#consult">상담 신청<small>1분이면 끝</small></a>`;
+
+  /* ---------- 첫 화면 등장 (시작 화면이 끝난 뒤) ---------- */
+  function countUp(el) {
+    const target = Number(el.dataset.count), t0 = performance.now(), dur = motionOff() ? 1 : 1400;
+    const step = (t) => { const p = Math.min(1, (t - t0) / dur); el.textContent = fmt(Math.round(target * (1 - Math.pow(1 - p, 3)))); if (p < 1) requestAnimationFrame(step); };
+    requestAnimationFrame(step);
+  }
+  function ready() {
+    if (document.body.classList.contains("is-ready")) return;
+    document.body.classList.add("is-ready");
+    setTimeout(() => document.querySelectorAll("#hero-proof [data-count]").forEach(countUp), 600);
+  }
+  if (document.body.classList.contains("is-intro")) document.addEventListener("intro:done", () => setTimeout(ready, 100), { once: true });
+  else requestAnimationFrame(ready);
+
+  window.fillIcons();
+  window.observeReveal();
+})();

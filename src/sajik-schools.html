@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="beige" data-branch="sajik" data-sub="schools">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>사직점 학교별 내신반 | 장독대국어논술학원 사직점</title>
+  <meta name="description" content="장독대국어논술학원 사직점 학교별 내신반. 학교별 내신반과 기출 분석입니다. 시험 기간에는 학교별 시간표로 따로 운영합니다." />
+  <link rel="icon" type="image/png" href="assets/img/favicon-32.png" />
+  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png" />
+  <meta name="theme-color" content="#e95503" />
+  <!-- ※ 이 파일은 지점 홈페이지의 '틀'입니다. 고친 뒤 tools/make-branch-pages.py 를 실행하면
+         sajik.html · myeongji.html 이 다시 만들어집니다. (내용은 data/branches.js 에서) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800&family=Noto+Serif+KR:wght@500;700&display=swap" />
+  <link rel="stylesheet" href="css/main.css" />
+  <script src="data/site.js"></script>
+  <script src="data/branches.js"></script>
+  <script src="data/schools.js"></script>
+  <script src="js/core/settings.js"></script>
+  <script>document.documentElement.classList.add("js-anim");</script>
+</head>
+<body data-page="sajik">
+  <a class="skip-link" href="#main">본문 바로가기</a>
+
+  <!-- 지점 전용 헤더: 로고 + 지점 이름 + 지점 메뉴 + 지점 전환 -->
+  <header class="header">
+    <div class="container header__inner">
+      <a class="logo" href="sajik.html" aria-label="장독대국어논술학원 사직점 지점 홈">
+        <img class="logo__img logo__img--light" src="assets/img/logo-wide.png" alt="장쌤이랑 독하게 공부해 대학가자 장독대국어논술학원" width="659" height="160"><img class="logo__img logo__img--dark" src="assets/img/logo-wide-dark.png" alt="" aria-hidden="true" width="659" height="160">
+        <span class="logo__branch" id="logo-branch"></span>
+      </a>
+      <button class="nav-toggle" type="button" aria-label="메뉴 열기" aria-expanded="false" aria-controls="nav"><span></span></button>
+      <nav class="nav" id="nav" aria-label="지점 메뉴">
+        <a href="index.html" class="nav__main">메인</a>
+        <a href="sajik-courses.html" data-sub="courses">학년별 과정</a>
+        <a href="sajik-schools.html" data-sub="schools">학교별 내신반</a>
+        <a href="sajik-fees.html" data-sub="fees">시간 · 교습비</a>
+        <a href="sajik-notice.html" data-sub="notice">소식</a>
+        <a href="sajik-location.html" data-sub="location">오시는 길</a>
+        <a class="btn btn--primary" href="#consult">상담 신청</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- 지점 하위 페이지 머리 (내용은 js/pages/branch.js 가 채움) -->
+    <section class="p-hero b-sub" id="top">
+      <div class="container">
+        <p class="crumb"><a href="index.html">본원 홈</a> › <a href="sajik.html">사직점</a> › 학교별 내신반</p>
+        <span class="eyebrow">장독대국어논술학원 사직점</span>
+        <h1 class="p-hero__title">사직점 학교별 내신반</h1>
+        <p class="p-hero__lead">학교별 내신반과 기출 분석입니다. 시험 기간에는 학교별 시간표로 따로 운영합니다.</p>
+        <div class="p-hero__cta" id="sub-cta"></div>
+      </div>
+    </section>
+
+
+
+
+    <!-- 학교별 기출 분석 -->
+    <section class="section section--alt" id="schools">
+      <div class="container">
+        <div class="section-head reveal"><span class="eyebrow">학교별 기출 분석</span><h2 class="section-title" id="school-title"></h2>
+          <p class="section-lead">시험 기간엔 학교별 내신반을 따로 엽니다.</p></div>
+        <div id="school-box"></div>
+      </div>
+    </section>
+
+
+
+
+
+
+
+    <!-- 지점 상담 -->
+    <section class="section section--band" id="consult">
+      <div class="container consult">
+        <div class="reveal">
+          <span class="eyebrow">상담 신청</span>
+          <h2 class="section-title" id="consult-title"></h2>
+          <p class="section-lead">연락처만 남기시면 바로 연락드립니다.</p>
+          <div class="consult__calls" id="consult-calls"></div>
+          <p class="consult__note" id="consult-note"></p>
+        </div>
+        <div class="reveal" id="consult-form"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer__grid" id="footer-grid"></div>
+      <p class="footer__copy">© <span data-year></span> 장독대국어논술학원. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <div class="mobile-bar" id="mobile-bar" aria-label="빠른 상담"></div>
+  <a class="btn btn--primary fab" href="#consult">상담 신청</a>
+
+  <script src="js/core/icons.js"></script>
+  <script src="js/components/intro-effects.js"></script>
+  <script src="js/core/common.js"></script>
+  <script src="js/components/sections.js"></script>
+  <script src="js/components/consult.js"></script>
+  <script src="js/pages/branch.js"></script>
+  <script src="js/dev/review-panel.js"></script>
+</body>
+</html>

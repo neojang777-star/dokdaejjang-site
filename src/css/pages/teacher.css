@@ -1,0 +1,39 @@
+/* 강사 카드 · 강사 상세 — css/pages/teacher.css */
+/* ---------- 강사 카드 ---------- */
+.teacher-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 1.25rem; }
+.teacher-card { display: block; border-radius: var(--radius); overflow: hidden; background: var(--surface); border: 1px solid var(--line); transition: transform 0.3s var(--ease), box-shadow 0.3s; }
+.teacher-card:hover { transform: translateY(-4px); box-shadow: var(--shadow); }
+.teacher-card .slot-img { aspect-ratio: 4 / 5; border-radius: 0; }
+.teacher-card__body { padding: 1.1rem 1.2rem 1.3rem; }
+.teacher-card__role { font-size: var(--fs-xs); color: var(--accent-text); font-weight: 800; }
+.teacher-card__name { margin-top: 0.2rem; font-size: var(--fs-lg); }
+.teacher-card__line { margin-top: 0.3rem; font-size: var(--fs-sm); color: var(--ink-2); }
+
+/* ---------- 강사 상세 ---------- */
+.t-hero { padding-top: calc(var(--header-h) + 3rem); padding-bottom: 3rem; background: var(--hero-bg); color: var(--hero-ink); }
+.t-hero__grid { display: grid; grid-template-columns: 300px minmax(0, 1fr); gap: clamp(2rem, 5vw, 4rem); align-items: end; }
+.t-hero .slot-img { aspect-ratio: 4 / 5; border-radius: var(--radius); }
+.t-hero__role { color: var(--accent-text); font-weight: 800; font-size: var(--fs-sm); }
+.t-hero__name { margin-top: 0.4rem; font-family: var(--font-serif); font-size: var(--fs-2xl); }
+.t-hero__line { margin-top: 0.8rem; font-size: var(--fs-lg); color: var(--hero-ink-2); }
+.breadcrumb { font-size: var(--fs-xs); color: var(--hero-ink-2); margin-bottom: 1.5rem; }
+.t-section { padding-block: clamp(2.5rem, 6vw, 4.5rem); border-bottom: 1px solid var(--line); }
+.t-section__title { font-size: var(--fs-sm); color: var(--accent-text); font-weight: 800; margin-bottom: 1.2rem; }
+.t-features { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1rem; }
+.t-feature { padding: 1.4rem; border-radius: var(--radius); background: var(--surface); border: 1px solid var(--line); }
+.t-feature h3 { font-size: var(--fs-lg); }
+.t-feature p { margin-top: 0.5rem; color: var(--ink-2); font-size: var(--fs-sm); }
+.t-table { width: 100%; border-collapse: collapse; font-size: var(--fs-sm); }
+.t-table th, .t-table td { text-align: left; padding: 0.9rem 0.5rem; border-bottom: 1px solid var(--line); }
+.t-table th { font-size: var(--fs-xs); color: var(--ink-3); border-bottom: 2px solid var(--ink); }
+.t-career li { padding: 0.55rem 0; border-bottom: 1px dashed var(--line); }
+.t-notice { padding: 1.1rem 1.3rem; border-left: 3px solid var(--brand); background: var(--surface); border-radius: 0 var(--radius-sm) var(--radius-sm) 0; }
+.t-quote { font-family: var(--font-serif); font-size: var(--fs-xl); line-height: 1.6; max-width: 760px; }
+.t-cta { margin-block: 3rem 2rem; padding: 1.8rem; border-radius: var(--radius); background: var(--brand-btn); color: #fff; display: flex; flex-wrap: wrap; gap: 1rem; align-items: center; justify-content: space-between; }
+.t-cta .btn { background: #fff; color: var(--brand-btn); }
+@media (max-width: 720px) {
+  .t-hero__grid { grid-template-columns: 1fr; } .t-hero .slot-img { max-width: 240px; }
+  .t-table thead { display: none; } .t-table tr { display: block; padding: 0.7rem 0; border-bottom: 1px solid var(--line); } .t-table td { display: block; padding: 0.1rem 0; border: 0; }
+}
+/* 강사 사진이 없을 때 (2026-11-29) */
+.t-hero__grid:not(:has(.slot-img)) { grid-template-columns: 1fr; }

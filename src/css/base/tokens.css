@@ -1,0 +1,113 @@
+/* =========================================================
+   디자인 토큰 — 테마 2종 (베이지 · 블랙)
+   <html data-theme="beige"> 또는 <html data-theme="black"> 로 전환합니다.
+   ★ 색을 바꿀 때는 이 파일의 값만 고치면 전체 페이지에 반영됩니다.
+   ========================================================= */
+:root {
+  /* 브랜드 (로고에서 추출, 두 테마 공통) */
+  --brand: #e95503;            /* 로고 주황 */
+  --brand-btn: #cc4800;        /* 버튼 (흰 글씨 대비 확보) */
+  --brand-btn-hover: #b33f00;
+  --brand-soft: #ff8a3d;       /* 어두운 바탕 위 주황 글씨 */
+  --brand-deep: #c24400;       /* 밝은 바탕 위 주황 글씨 */
+  --logo-ink: #231815;         /* 로고 먹색 */
+
+  /* 글꼴 */
+  --font-sans: "Pretendard Variable", Pretendard, "Noto Sans KR", -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+  --font-serif: "Noto Serif KR", "Nanum Myeongjo", serif;
+
+  /* 크기 */
+  --fs-xs: 0.8125rem;
+  --fs-sm: 0.9375rem;
+  --fs-md: 1.0625rem;
+  --fs-lg: 1.25rem;
+  --fs-xl: clamp(1.45rem, 1.2rem + 1vw, 1.9rem);
+  --fs-2xl: clamp(1.9rem, 1.4rem + 2.2vw, 3rem);
+  --fs-3xl: clamp(2.3rem, 1.6rem + 3.4vw, 4.3rem);
+
+  /* 간격 · 모양 */
+  --space-section: clamp(4rem, 2.6rem + 5.5vw, 7.5rem);
+  --container: 1180px;
+  --gutter: clamp(1.25rem, 4vw, 2rem);
+  --radius: 16px;
+  --radius-sm: 10px;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --header-h: 68px;
+  --mobile-bar-h: 64px;
+
+  /* 움직임 강도 (data-motion 으로 바뀜) */
+  --reveal-dist: 28px;
+  --reveal-dur: 0.8s;
+}
+
+/* ---------- 테마 A: 베이지 · 밝은 톤 ---------- */
+:root, [data-theme="beige"] {
+  color-scheme: light;
+  --bg: #f8f2e9;               /* 기본 바탕 */
+  --bg-alt: #f0e6d7;           /* 번갈아 쓰는 바탕 */
+  --surface: #fffdf9;          /* 카드 */
+  --surface-2: #f6eee2;        /* 카드 안 상자 · 입력칸 */
+  --ink: #231815;              /* 본문 글씨 */
+  --ink-2: #5e524c;            /* 보조 글씨 */
+  --ink-3: #8a7d76;            /* 흐린 글씨 */
+  --line: rgba(35, 24, 21, 0.12);
+  --accent-text: var(--brand-deep);
+  /* 강조 띠 (실적 · 상담 · 푸터) */
+  --band: #efe1cd;
+  --band-ink: #231815;
+  --band-ink-2: #5e524c;
+  --band-line: rgba(35, 24, 21, 0.14);
+  --band-card: rgba(255, 255, 255, 0.55);
+  /* 첫 화면 */
+  --hero-bg: radial-gradient(70% 60% at 82% 28%, rgba(233, 85, 3, 0.16), transparent 70%), linear-gradient(180deg, #fbf6ee 0%, #f3e7d6 100%);
+  --hero-ink: #231815;
+  --hero-ink-2: #5e524c;
+  --hero-glass: rgba(255, 255, 255, 0.6);
+  --header-solid: rgba(248, 242, 233, 0.94);
+  --header-ink: #231815;
+  --footer-bg: #231815;
+  --footer-ink: #d9cfc8;
+  --shadow: 0 14px 34px -18px rgba(70, 40, 20, 0.35);
+}
+
+/* ---------- 테마 B: 블랙 · 어두운 톤 ---------- */
+[data-theme="black"] {
+  color-scheme: dark;
+  --bg: #141110;
+  --bg-alt: #1b1715;
+  --surface: #221c19;
+  --surface-2: #2b2420;
+  --ink: #f6efe8;
+  --ink-2: #c3b8b1;
+  --ink-3: #8f837c;
+  --line: rgba(255, 255, 255, 0.12);
+  --accent-text: var(--brand-soft);
+  --band: #0c0a09;
+  --band-ink: #f6efe8;
+  --band-ink-2: #b3a9a4;
+  --band-line: rgba(255, 255, 255, 0.14);
+  --band-card: rgba(255, 255, 255, 0.05);
+  --hero-bg: radial-gradient(60% 55% at 82% 28%, rgba(233, 85, 3, 0.32), transparent 70%), linear-gradient(180deg, #1c1513 0%, #0e0b0a 100%);
+  --hero-ink: #f6efe8;
+  --hero-ink-2: #b3a9a4;
+  --hero-glass: rgba(255, 255, 255, 0.06);
+  --header-solid: rgba(20, 17, 16, 0.92);
+  --header-ink: #f6efe8;
+  --footer-bg: #0a0807;
+  --footer-ink: #b3a9a4;
+  --shadow: 0 14px 34px -18px rgba(0, 0, 0, 0.7);
+}
+
+/* =========================================================
+   색 규칙 (2026-11-29 원장님 의견 반영)
+   ① 바탕 = 베이지 (본원 · 사직점 · 명지점 · 상세 페이지 모두 같음, 블랙 테마는 쓰지 않음)
+   ② 주요 포인트 = 장독 주황 --brand (버튼 · 큰 숫자 · 강조 글자 · 로고)
+   ③ 두 번째 포인트 = --accent2 (작은 이름표 · 섹션 머리글 · 태그 · '자세히 보기' 링크 · 표 머리)
+      값은 js/core/settings.js 의 ACCENT2 20가지 중 하나 (data/site.js review.accent2)
+   ④ 나머지 포인트 = 검정(먹색) --ink
+   ========================================================= */
+:root { --accent2: #6b3e26; }   /* 실제 적용 규칙은 css/base/accent2.css (맨 마지막에 불러옴) */
+
+/* ---------- 움직임 강도 ---------- */
+[data-motion="soft"] { --reveal-dist: 12px; --reveal-dur: 0.6s; }
+[data-motion="off"] { --reveal-dist: 0px; --reveal-dur: 0s; }

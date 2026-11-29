@@ -1,0 +1,22 @@
+/* 지점 선택 카드 — css/sections/branch-cards.css */
+/* ---------- 지점 선택 카드 ---------- */
+.branch-cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; }
+.branch-card {
+  position: relative; display: flex; flex-direction: column; overflow: hidden; border-radius: var(--radius);
+  background: var(--surface); border: 1px solid var(--line); transition: transform 0.3s var(--ease), box-shadow 0.3s, border-color 0.3s;
+}
+.branch-card:hover { transform: translateY(-4px); box-shadow: var(--shadow); border-color: var(--brand); }
+.branch-card__media { aspect-ratio: 16 / 7; border-radius: 0; }
+.branch-card__big { position: absolute; right: 1rem; top: 0.4rem; font-family: var(--font-serif); font-weight: 700; font-size: clamp(3.5rem, 2rem + 5vw, 6rem); line-height: 1; color: transparent; -webkit-text-stroke: 1.5px var(--brand); opacity: 0.55; pointer-events: none; }
+.branch-card__body { padding: 1.4rem 1.5rem 1.5rem; display: grid; gap: 0.9rem; flex: 1; }
+.branch-card__name { font-family: var(--font-serif); font-size: var(--fs-xl); }
+.branch-card__addr { color: var(--ink-2); font-size: var(--fs-sm); }
+.chips { display: flex; flex-wrap: wrap; gap: 0.35rem; }
+.chip { display: inline-flex; align-items: center; min-height: 30px; padding: 0 0.75rem; border-radius: 999px; background: var(--surface-2); font-size: var(--fs-xs); font-weight: 700; color: var(--ink-2); }
+.chip--brand { background: color-mix(in srgb, var(--brand) 14%, transparent); color: var(--accent-text); }
+.branch-card__phones { display: grid; gap: 0.35rem; font-size: var(--fs-sm); }
+.branch-card__phones a { display: flex; justify-content: space-between; gap: 1rem; padding: 0.55rem 0.8rem; border-radius: var(--radius-sm); background: var(--surface-2); font-weight: 700; }
+.branch-card__phones span { color: var(--ink-3); font-weight: 600; }
+.branch-card__foot { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-top: auto; padding-top: 0.4rem; }
+.branch-card__go { font-weight: 800; color: var(--accent-text); }
+@media (max-width: 760px) { .branch-cards { grid-template-columns: 1fr; } }

@@ -1,0 +1,41 @@
+/* 모바일 하단 상담 바 — css/layout/mobile-bar.css */
+/* ---------- 모바일 하단 상담 바 ---------- */
+.mobile-bar { display: none; }
+@media (max-width: 960px) {
+  .mobile-bar {
+    position: fixed; inset: auto 0 0; z-index: 90; height: calc(var(--mobile-bar-h) + env(safe-area-inset-bottom));
+    padding: 8px 10px calc(8px + env(safe-area-inset-bottom)); display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 6px;
+    background: color-mix(in srgb, var(--logo-ink) 96%, transparent); backdrop-filter: blur(8px);
+    transform: translateY(110%); transition: transform 0.35s var(--ease);
+  }
+  .mobile-bar.is-visible { transform: none; }
+  .mobile-bar a { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; border-radius: 10px; font-size: var(--fs-xs); font-weight: 800; color: #fff; background: #3e322d; line-height: 1.25; text-align: center; }
+  .mobile-bar a small { font-weight: 600; font-size: 0.68rem; opacity: 0.8; }
+  .mobile-bar a.is-primary { background: var(--brand-btn); }
+}
+.fab { position: fixed; right: 1.5rem; bottom: 1.5rem; z-index: 90; box-shadow: var(--shadow); opacity: 0; transform: translateY(12px); pointer-events: none; transition: opacity 0.3s, transform 0.3s var(--ease); }
+.fab.is-visible { opacity: 1; transform: none; pointer-events: auto; }
+@media (max-width: 960px) { .fab { display: none; } }
+
+/* ---------- 오른쪽 퀵메뉴 (PC 전용, 2026-11-29) ---------- */
+.qm { display: none; }
+@media (min-width: 961px) {
+  .qm { position: fixed; right: 18px; top: 50%; transform: translateY(-50%); z-index: 60; display: flex; flex-direction: column; align-items: center; gap: 6px; }
+  .qm__item { width: 74px; padding: 0.7rem 0.3rem 0.6rem; display: flex; flex-direction: column; align-items: center; gap: 0.3rem; border-radius: 14px; background: var(--surface); border: 1px solid var(--line); box-shadow: 0 8px 22px -14px rgba(60, 30, 10, 0.45); color: var(--ink); font-size: 0.72rem; font-weight: 800; text-align: center; transition: transform 0.2s var(--ease), border-color 0.2s; }
+  .qm__item svg { width: 22px; height: 22px; color: var(--brand-deep); }
+  .qm__item:hover { transform: translateX(-3px); border-color: var(--brand); }
+  .qm__item--main { background: var(--brand-btn); border-color: var(--brand-btn); color: #fff; }
+  .qm__item--main svg { color: #fff; }
+  .qm__top { margin-top: 4px; width: 44px; height: 44px; border-radius: 50%; border: 0; background: var(--ink); color: #fff; display: grid; place-items: center; cursor: pointer; }
+  .qm__top svg { width: 18px; height: 18px; transform: rotate(-90deg); }
+}
+/* 오른쪽 퀵메뉴가 생겨서 PC 둥근 상담 버튼은 숨김 (2026-11-29) */
+.fab { display: none !important; }
+/* 퀵메뉴 폭 줄이기 (2026-11-29) — 옆 내용을 덜 가리게 */
+@media (min-width: 961px) {
+  .qm { right: 10px; gap: 5px; }
+  .qm__item { width: 56px; padding: 0.55rem 0.2rem 0.5rem; border-radius: 12px; font-size: 0.64rem; gap: 0.2rem; letter-spacing: -0.02em; }
+  .qm__item svg { width: 18px; height: 18px; }
+  .qm__top { width: 38px; height: 38px; }
+  .qm__top svg { width: 16px; height: 16px; }
+}

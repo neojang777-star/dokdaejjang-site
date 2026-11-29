@@ -1,0 +1,19 @@
+/* 버튼 — css/components/button.css */
+/* ---------- 버튼 ---------- */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem;
+  min-height: 48px; padding: 0 1.4rem; border-radius: 999px; font-weight: 700; font-size: var(--fs-sm); white-space: nowrap;
+  transition: transform 0.2s var(--ease), background 0.2s, color 0.2s, border-color 0.2s;
+}
+.btn:active { transform: scale(0.98); }
+.btn--primary { background: var(--brand-btn); color: #fff; }
+.btn--primary:hover { background: var(--brand-btn-hover); }
+.btn--ghost { border: 1px solid currentColor; }
+.btn--ghost:hover { background: color-mix(in srgb, currentColor 8%, transparent); }
+.btn--ink { background: var(--ink); color: var(--bg); }
+.btn--sm { min-height: 40px; padding: 0 1rem; font-size: var(--fs-xs); }
+.btn--block { width: 100%; }
+.btn svg { width: 18px; height: 18px; flex: none; }
+
+/* 상담 신청서 스팸 방지 칸 (사람에게는 안 보임) */
+.hp-field { position: absolute !important; left: -9999px; width: 1px; height: 1px; overflow: hidden; }

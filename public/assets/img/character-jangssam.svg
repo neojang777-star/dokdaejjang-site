@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 480" role="img" aria-label="장쌤 캐릭터">
+  <defs>
+    <radialGradient id="skin" cx="42%" cy="34%" r="72%">
+      <stop offset="0" stop-color="#ffe2c8"/>
+      <stop offset=".55" stop-color="#f3c39c"/>
+      <stop offset="1" stop-color="#d9976d"/>
+    </radialGradient>
+    <radialGradient id="skinEar" cx="40%" cy="40%" r="70%">
+      <stop offset="0" stop-color="#f6c9a5"/><stop offset="1" stop-color="#d38e64"/>
+    </radialGradient>
+    <radialGradient id="vest" cx="50%" cy="20%" r="85%">
+      <stop offset="0" stop-color="#4f66e0"/>
+      <stop offset=".6" stop-color="#2f45bd"/>
+      <stop offset="1" stop-color="#1c2b86"/>
+    </radialGradient>
+    <linearGradient id="shirtShade" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#1c2b86" stop-opacity=".25"/>
+    </linearGradient>
+    <pattern id="stripe" width="9" height="9" patternUnits="userSpaceOnUse">
+      <rect width="9" height="9" fill="#f7f8fc"/>
+      <rect x="3" width="2.2" height="9" fill="#3c4f9c"/>
+    </pattern>
+    <pattern id="knit" width="12" height="12" patternUnits="userSpaceOnUse">
+      <path d="M0 6 Q3 2 6 6 T12 6" fill="none" stroke="#1a2a8a" stroke-opacity=".35" stroke-width="1.3"/>
+    </pattern>
+    <radialGradient id="iris" cx="45%" cy="40%" r="60%">
+      <stop offset="0" stop-color="#6b4a33"/><stop offset="1" stop-color="#2a1a10"/>
+    </radialGradient>
+    <filter id="soft" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="6"/></filter>
+    <filter id="shadow" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="0" dy="10" stdDeviation="12" flood-color="#5a2a10" flood-opacity=".22"/></filter>
+  </defs>
+
+  <g filter="url(#shadow)">
+    <path d="M72 480 C 70 390, 110 330, 180 312 L 300 312 C 370 330, 410 390, 408 480 Z" fill="url(#stripe)"/>
+    <path d="M72 480 C 70 390, 110 330, 180 312 L 300 312 C 370 330, 410 390, 408 480 Z" fill="url(#shirtShade)"/>
+    <path d="M100 480 C 102 400, 130 346, 190 322 L 240 404 L 290 322 C 350 346, 378 400, 380 480 Z" fill="url(#vest)"/>
+    <path d="M100 480 C 102 400, 130 346, 190 322 L 240 404 L 290 322 C 350 346, 378 400, 380 480 Z" fill="url(#knit)"/>
+    <path d="M190 322 L 240 404 L 290 322" fill="none" stroke="#1b2a80" stroke-width="12" stroke-linejoin="round"/>
+    <path d="M200 300 L 240 348 L 222 372 L 186 322 Z" fill="#fbfcff" stroke="#c9cfe6" stroke-width="2"/>
+    <path d="M280 300 L 240 348 L 258 372 L 294 322 Z" fill="#fbfcff" stroke="#c9cfe6" stroke-width="2"/>
+    <circle cx="158" cy="402" r="15" fill="#e95503"/>
+    <text x="158" y="408" text-anchor="middle" font-family="'Noto Sans KR','Apple SD Gothic Neo',sans-serif" font-weight="900" font-size="16" fill="#fff">장</text>
+    <g transform="rotate(8 314 380)">
+      <rect x="306" y="352" width="11" height="52" rx="5" fill="#d62a1e"/>
+      <rect x="306" y="352" width="11" height="14" rx="4" fill="#a81d14"/>
+      <rect x="315" y="356" width="3.5" height="26" rx="1.7" fill="#e9eaf0"/>
+    </g>
+  </g>
+
+  <path d="M206 268 h68 v46 q-34 18 -68 0z" fill="#e2a57c"/>
+  <path d="M206 290 q34 22 68 0 v20 q-34 18 -68 0z" fill="#c9875e" opacity=".55"/>
+
+  <ellipse cx="132" cy="196" rx="22" ry="30" fill="url(#skinEar)"/>
+  <ellipse cx="348" cy="196" rx="22" ry="30" fill="url(#skinEar)"/>
+  <path d="M128 186 q10 10 4 24" fill="none" stroke="#b9724a" stroke-width="3" stroke-linecap="round" opacity=".6"/>
+  <path d="M352 186 q-10 10 -4 24" fill="none" stroke="#b9724a" stroke-width="3" stroke-linecap="round" opacity=".6"/>
+
+  <path d="M240 34 C 316 34, 348 96, 346 168 C 344 240, 302 290, 240 292 C 178 290, 136 240, 134 168 C 132 96, 164 34, 240 34 Z" fill="url(#skin)"/>
+  <path d="M160 236 C 186 284, 294 284, 320 236 C 306 276, 276 292, 240 292 C 204 292, 174 276, 160 236 Z" fill="#c9835a" opacity=".28"/>
+  <ellipse cx="206" cy="74" rx="44" ry="20" fill="#fff" opacity=".55" transform="rotate(-16 206 74)" filter="url(#soft)"/>
+  <ellipse cx="214" cy="68" rx="20" ry="7" fill="#fff" opacity=".75" transform="rotate(-16 214 68)"/>
+  <path d="M140 172 C 140 128, 150 104, 162 92" fill="none" stroke="#9c8676" stroke-width="10" stroke-linecap="round" opacity=".35"/>
+  <path d="M340 172 C 340 128, 330 104, 318 92" fill="none" stroke="#9c8676" stroke-width="10" stroke-linecap="round" opacity=".35"/>
+
+  <path d="M168 150 C 182 138, 204 136, 220 144" fill="none" stroke="#4a3a30" stroke-width="9" stroke-linecap="round"/>
+  <path d="M260 144 C 276 136, 298 138, 312 150" fill="none" stroke="#4a3a30" stroke-width="9" stroke-linecap="round"/>
+
+  <ellipse cx="196" cy="182" rx="22" ry="17" fill="#fff"/>
+  <circle cx="198" cy="184" r="12" fill="url(#iris)"/>
+  <circle cx="198" cy="184" r="5.5" fill="#140c07"/>
+  <circle cx="203" cy="179" r="4" fill="#fff"/>
+  <circle cx="193" cy="189" r="1.8" fill="#fff" opacity=".8"/>
+  <path d="M173 178 C 182 164, 210 164, 219 178" fill="none" stroke="#2a1a10" stroke-width="4.5" stroke-linecap="round"/>
+  <path d="M178 196 q18 8 36 0" fill="none" stroke="#c98d66" stroke-width="2.5" stroke-linecap="round" opacity=".7"/>
+
+  <ellipse cx="284" cy="182" rx="22" ry="17" fill="#fff"/>
+  <circle cx="282" cy="184" r="12" fill="url(#iris)"/>
+  <circle cx="282" cy="184" r="5.5" fill="#140c07"/>
+  <circle cx="287" cy="179" r="4" fill="#fff"/>
+  <circle cx="277" cy="189" r="1.8" fill="#fff" opacity=".8"/>
+  <path d="M261 178 C 270 164, 298 164, 307 178" fill="none" stroke="#2a1a10" stroke-width="4.5" stroke-linecap="round"/>
+  <path d="M266 196 q18 8 36 0" fill="none" stroke="#c98d66" stroke-width="2.5" stroke-linecap="round" opacity=".7"/>
+
+  <path d="M236 192 C 232 214, 228 222, 232 228 C 238 234, 250 232, 252 226" fill="none" stroke="#b9724a" stroke-width="4" stroke-linecap="round" opacity=".8"/>
+  <ellipse cx="244" cy="214" rx="6" ry="10" fill="#fff" opacity=".35" filter="url(#soft)"/>
+
+  <ellipse cx="174" cy="224" rx="22" ry="12" fill="#f0846a" opacity=".32" filter="url(#soft)"/>
+  <ellipse cx="306" cy="224" rx="22" ry="12" fill="#f0846a" opacity=".32" filter="url(#soft)"/>
+
+  <path d="M206 246 C 222 266, 258 266, 274 246 C 262 256, 218 256, 206 246 Z" fill="#7a3324"/>
+  <path d="M212 249 C 226 256, 254 256, 268 249 C 258 253, 222 253, 212 249 Z" fill="#fff"/>
+  <path d="M204 244 C 222 268, 258 268, 276 244" fill="none" stroke="#7a3324" stroke-width="4" stroke-linecap="round"/>
+</svg>
