@@ -48,6 +48,7 @@ window.BRANCHES = {
         { name: "유락여중", url: "https://dokdaejjang.kr/school/yurakyeojung/" },
         { name: "내성중" }, { name: "연산중" },
         { name: "거제여중", url: "https://dokdaejjang.kr/school/geojeyeojung/" },
+        { name: "부산국제중", url: "https://dokdaejjang.kr/school/busangukjejung-sajik/" },   // 2026-11-29 새로 추가
         { name: "이사벨중", url: "https://dokdaejjang.kr/school/isabeljung/" },
         { name: "여명중", url: "https://dokdaejjang.kr/school/yeomyeong/" },
         { name: "동해중", url: "https://dokdaejjang.kr/school/donghaejung/" },
@@ -107,6 +108,7 @@ window.BRANCHES = {
         { name: "가락중" },
         { name: "명호중", url: "https://dokdaejjang.kr/school/myeonghojung/" },
         { name: "하남중" },
+        { name: "부산국제중", url: "https://dokdaejjang.kr/school/busangukjejung-myeongji/" },   // 2026-11-29 새로 추가
       ],
     },
     /* 학년별 시간표 — 칸에 "중2 · 사직중" 처럼 반 이름을 적으세요. 비어 있으면 '원장님 확인 필요' 자리로 보입니다. */
