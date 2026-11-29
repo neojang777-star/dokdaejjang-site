@@ -57,7 +57,7 @@
   /* ---------- 입시 실적 ---------- */
   $("#results-eyebrow").textContent = R.eyebrow;
   $("#results-title").innerHTML = R.title.map((t) => `<span class="line">${esc(t)}</span>`).join("");
-  $("#results-lead").textContent = R.lead;
+  $("#results-lead").textContent = R.lead || ""; if (!R.lead) $("#results-lead").hidden = true;
   $("#stats").innerHTML = R.stats.map((s) => {
     const cols = String(s.value).split("").map((d) => `<span class="odo__digit"><span class="odo__strip" data-d="${d}">${Array.from({ length: 20 }, (_, i) => `<span>${i % 10}</span>`).join("")}</span></span>`).join("");
     return `<div class="odo"><div class="odo__num" aria-label="${fmt(s.value)}${s.plus ? " 이상" : ""} ${esc(s.suffix)}">${cols}${s.plus ? '<span class="odo__plus">+</span>' : ""}<span class="odo__unit">${esc(s.suffix)}</span></div><div class="odo__label">${esc(s.label)}</div></div>`;
@@ -70,11 +70,11 @@
   if (R.highlights && R.highlights.length) {
     $("#pass-list").innerHTML = R.highlights.map((h, i) => `<li class="pass-card${h.featured ? " pass-card--featured" : ""}" style="transition-delay:${i * 90}ms"><div class="pass-card__univ">${esc(h.univ)}</div><div class="pass-card__dept">${esc(h.dept)}</div><div class="pass-card__meta"><span class="badge">${esc(h.type)}</span><span>${esc(h.who)}</span></div></li>`).join("");
   } else $("#pass-wall").hidden = true;
-  $("#results-disclaimer").textContent = R.disclaimer;
+  $("#results-disclaimer").textContent = R.disclaimer || ""; if (!R.disclaimer) $("#results-disclaimer").hidden = true;
   /* 실적 기준 = 대표원장 지도 이력 (사진 · 이름 · 경력) */
   const P = S.principal;
   $("#results-career").innerHTML = `${P.img ? `<img class="res-career__photo" src="${esc(P.img.replace("principal.webp", "principal-face.webp"))}" alt="${esc(P.role + " " + P.name)}" loading="lazy" onerror="this.remove()">` : ""}
-    <div><p class="res-career__kicker">실적 기준 · ${esc(P.role)} 지도 이력</p><p class="res-career__name">${esc(P.role)} ${esc(P.name)}</p>
+    <div><p class="res-career__kicker">${esc(S.brand.full)}</p><p class="res-career__name">${esc(P.role)} ${esc(P.name)}</p>
     <ul class="res-career__list">${P.career.map((c) => `<li>${esc(c)}</li>`).join("")}</ul></div>`;
   const resultsEl = $("#results");
   resultsEl.addEventListener("pointermove", (e) => { const r = resultsEl.getBoundingClientRect(); resultsEl.style.setProperty("--mx", e.clientX - r.left + "px"); resultsEl.style.setProperty("--my", e.clientY - r.top + "px"); });

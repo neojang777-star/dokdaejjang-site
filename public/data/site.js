@@ -142,7 +142,7 @@ window.SITE = {
   results: {
     eyebrow: "장독대 16년의 기록",
     title: ["숫자로 증명하는", "장독대의 합격"],
-    lead: "대표원장 지도 이력 기준입니다.",
+    lead: "",   // 2026-11-29 원장님: '지도 이력 기준' 문구 삭제
     stats: [
       { value: 100, plus: true, suffix: "명", label: "의예과 · 서울대 포함 서울 주요 대학 합격", hero: true },
       { value: 200, plus: true, suffix: "명", label: "특목고 · 자사고 합격", hero: true },
@@ -153,7 +153,7 @@ window.SITE = {
       ["부산일보 수능 해설위원", "장독대국어 16년차", "초 · 중 · 고 전 과정 자체 교재", "학교별 내신반 운영", "주중 개별 클리닉"],
     ],
     highlights: [],          // 합격자 명단 (본인·보호자 동의 후): { univ, dept, type, who, featured }
-    disclaimer: "대표원장 지도 이력 기준이며, 개인정보 보호를 위해 이름은 싣지 않았습니다.",
+    disclaimer: "",   // 2026-11-29 원장님: 문구 삭제
   },
 
   /* ---------- 주요 수업 과정 ---------- */

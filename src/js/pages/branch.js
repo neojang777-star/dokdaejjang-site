@@ -157,7 +157,7 @@
     const R = S.results, P = S.principal;
     $("#proof-box").innerHTML = `<div class="b-proof__head"><p class="b-proof__kicker">${esc(R.eyebrow)}</p><p class="b-proof__who">${esc(P.role)} ${esc(P.name)} · ${P.career.map(esc).join(" · ")}</p></div>
       <ul class="b-proof__stats">${R.stats.map((s) => `<li><strong>${esc(String(s.value))}${s.plus ? "+" : ""}<small>${esc(s.suffix)}</small></strong><span>${esc(s.label)}</span></li>`).join("")}</ul>
-      <p class="b-proof__note">${esc(R.disclaimer)} <a href="index.html#results">실적 자세히 보기</a></p>`;
+      <p class="b-proof__note">${R.disclaimer ? esc(R.disclaimer) + " " : ""}<a href="index.html#results">실적 자세히 보기</a></p>`;
   } else if (has("#proof")) $("#proof").hidden = true;
 
   /* ---------- 랜딩 중간 상담 띠 ---------- */

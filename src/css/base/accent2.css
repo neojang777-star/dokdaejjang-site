@@ -318,3 +318,22 @@ html[data-branch] .b-proof__stats strong.pen-o, .lp-key__grid strong.pen-o { dis
   html[data-branch] .b-proof__stats strong small { margin-left: 0.15em; }
   html[data-branch] .b-proof__stats span { display: block; margin-top: 0.35rem; }
 }
+
+/* ---------- 2026-11-29 휴대폰 점검 수정 (갤럭시 S·A, 아이폰 기준) ---------- */
+@media (max-width: 960px) {
+  /* 메뉴가 안 열리던 문제: 헤더의 흐림 효과가 펼침 메뉴를 헤더 높이(68px) 안에 가둠 → 휴대폰에서는 흐림 효과 끔 */
+  .header, .header.on-dark:not(.is-solid), .header.on-light:not(.is-solid) { backdrop-filter: none !important; -webkit-backdrop-filter: none !important; }
+  .nav { height: calc(100dvh - var(--header-h)); }
+}
+@media (max-width: 760px) {
+  /* 너무 작은 글자 (12px 미만) 키움 */
+  .school__tag { font-size: 0.75rem !important; padding: 0.2rem 0.5rem; }
+  .hero-proof__label { font-size: 0.78rem !important; line-height: 1.35; }
+  .news-item__status { font-size: 0.78rem !important; }
+  /* 손가락으로 누르기 작은 링크 → 누르는 범위 넓힘 (모양은 그대로) */
+  .crumb a, .more-link, .b-proof__note a, .b-hero__tel a, .b-loc a[href^="tel:"] { display: inline-block; padding-block: 0.6rem; margin-block: -0.6rem; }
+  .crumb { line-height: 2; }
+}
+/* 휴대폰 실적 숫자 '100'이 '1CC'처럼 눌려 보이던 문제: 숫자 칸이 옆 설명에 밀려 줄어들지 않게 */
+.odo__num, .odo__digit, .odo__plus { flex: none; }
+.odo__digit { min-width: 0.6em; }
