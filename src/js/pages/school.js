@@ -10,8 +10,31 @@
     return;
   }
   const b = B[d.branch];
-  /* 2026-11-29: 이 학교가 속한 지점 페이지처럼 (지점 색 · 그 지점 전화만) */
-  if (b) { document.documentElement.dataset.branch = b.id; ["--bg-alt", "--band", "--hero-bg"].forEach((k) => document.documentElement.style.removeProperty(k)); }
+  /* 2026-12-02 원장님: 본원 메인에서 누르면 본원 모양, 지점 페이지에서 누르면 그 지점 모양
+     (누른 곳은 common.js 가 sessionStorage 'jdd_school_from' 에 학교별로 남김 · 새로고침/뒤로가기도 유지) */
+  let from = "main";
+  try { from = (JSON.parse(sessionStorage.getItem("jdd_school_from") || "{}")[slug]) || "main"; } catch (e) {}
+  const inBranch = b && from === b.id;
+  if (inBranch) { document.documentElement.dataset.branch = b.id; ["--bg-alt", "--band", "--hero-bg"].forEach((k) => document.documentElement.style.removeProperty(k)); }
+  else { delete document.documentElement.dataset.branch; }
+  /* 지점에서 들어왔으면 머리글도 그 지점 메뉴로 (학교별 내신반에 불 켜짐) */
+  if (inBranch) {
+    const logo = document.querySelector(".header .logo"), nav = document.getElementById("nav");
+    if (logo) {
+      logo.setAttribute("href", b.id + ".html"); logo.setAttribute("aria-label", `장독대국어논술학원 ${b.name} 지점 홈`);
+      if (!logo.querySelector(".logo__branch")) logo.insertAdjacentHTML("beforeend", `<span class="logo__branch" id="logo-branch">${esc(b.name)}</span>`);
+    }
+    if (nav) {
+      nav.setAttribute("aria-label", "지점 메뉴");
+      nav.innerHTML = `<a href="index.html" class="nav__main">본원 홈</a>
+        <a href="${b.id}-courses.html" data-sub="courses">학년별 과정</a>
+        <a href="${b.id}-schools.html" data-sub="schools" class="is-active" aria-current="page">학교별 내신반</a>
+        <a href="${b.id}-fees.html" data-sub="fees">시간 · 교습비</a>
+        <a href="${b.id}-notice.html" data-sub="notice">소식</a>
+        <a href="${b.id}-location.html" data-sub="location">오시는 길</a>
+        <a class="btn btn--primary" href="#consult">상담 신청</a>`;
+    }
+  }
   const lvName = { high: "고등부", mid: "중등부", elem: "초등부" }[d.level];
   const phones = b.phones.filter((p) => !p.for || p.for.includes(d.level));
   const fee = S.fees.filter((f) => (d.level === "high" ? f.k.startsWith("고등") : f.k === (d.level === "mid" ? "중등" : "초등")));
@@ -22,7 +45,7 @@
   main.innerHTML = `
     <section class="p-hero">
       <div class="container">
-        <p class="crumb"><a href="index.html">홈</a> › <a href="${b.id}.html">${esc(b.name)}</a> › <a href="${b.id}-schools.html">학교별 내신반</a> › ${esc(d.name)}</p>
+        <p class="crumb">${inBranch ? `<a href="index.html">본원 홈</a> › <a href="${b.id}.html">${esc(b.name)}</a> › <a href="${b.id}-schools.html">학교별 내신반</a>` : `<a href="index.html">홈</a> › <a href="index.html#schools">학교별 기출</a>`} › ${esc(d.name)}</p>
         <span class="eyebrow">${esc(b.name)} · ${lvName} 내신반</span>
         <h1 class="p-hero__title">${esc(d.h1)}</h1>
         <p class="p-hero__lead">${window.boldMd(esc(d.lead))}</p>

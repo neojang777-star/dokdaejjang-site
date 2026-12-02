@@ -457,3 +457,9 @@ html[data-branch="myeongji"] .hero__slide--orange { background: #231815 !importa
   .steps--doc .step h3 { font-size: 1rem; }
   .steps--doc .step p { font-size: 0.92rem; line-height: 1.65; }
 }
+/* 2026-11-29 휴대폰 분석 페이지: 글 양쪽 정렬, 한눈에 보기 항목 칸 정리 */
+@media (max-width: 760px) {
+  .is-detail .p-hero__lead, .is-detail .doc-sub p, .is-detail .doc > p, .steps--doc .step p { text-align: justify; text-justify: inter-word; word-break: keep-all; }
+  .lp-key__grid--doc > li { grid-template-columns: 4.8em minmax(0, 1fr) !important; gap: 0.8rem !important; }
+  .lp-key__grid--doc .lp-key__k { white-space: nowrap; }
+}

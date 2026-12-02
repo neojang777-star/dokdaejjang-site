@@ -345,3 +345,41 @@ if (window.PRETTY) {
   const run = () => { go(); setTimeout(go, 350); setTimeout(go, 1200); };
   if (document.readyState === "complete") run(); else window.addEventListener("load", run);
 })();
+
+/* 2026-12-02 오류 5·7: 같은 페이지 칸 이동(#…) 버튼 정리
+   - 이동할 칸이 이 페이지에 없으면: 상담 칸은 지점 홈(또는 본원)의 상담 칸으로 이동 (공지 상세 퀵메뉴 등)
+   - 칸이 멀면(화면 3장 이상) 천천히 미끄러지지 않고 바로 이동 → 누르자마자 반응 */
+document.addEventListener("click", (e) => {
+  const a = e.target.closest && e.target.closest('a[href^="#"]');
+  if (!a || e.defaultPrevented || e.metaKey || e.ctrlKey) return;
+  const id = decodeURIComponent(a.getAttribute("href").slice(1));
+  if (!id || id.includes("=")) return;
+  const el = document.getElementById(id);
+  if (!el) {
+    if (id === "consult") {
+      e.preventDefault();
+      const bid = document.documentElement.dataset.branch;
+      location.href = (window.PRETTY ? (bid ? "/" + bid + "/" : "/") : (bid ? bid + ".html" : "index.html")) + "#consult";
+    }
+    return;
+  }
+  const dist = Math.abs(el.getBoundingClientRect().top);
+  if (dist > window.innerHeight * 3) {
+    e.preventDefault();
+    el.scrollIntoView({ behavior: "instant", block: "start" });
+    try { history.pushState(null, "", "#" + id); } catch (err) {}
+  }
+}, true);
+
+/* 2026-12-02 기출 분석 링크를 누른 곳 기억 (본원 메인 → 본원 모양 / 지점 페이지 → 그 지점 모양) */
+document.addEventListener("click", (e) => {
+  const a = e.target.closest && e.target.closest("a[href]");
+  if (!a) return;
+  const m = /(?:^|\/)school(?:\.html\?s=|\/)([a-z0-9-]+)/.exec(a.getAttribute("href") || "");
+  if (!m) return;
+  try {
+    const o = JSON.parse(sessionStorage.getItem("jdd_school_from") || "{}");
+    o[m[1]] = document.documentElement.dataset.branch || "main";
+    sessionStorage.setItem("jdd_school_from", JSON.stringify(o));
+  } catch (err) {}
+}, true);

@@ -66,7 +66,7 @@
         </div>
       </section>
       <nav class="lp-tabs" aria-label="모집 안내 바로가기"><div class="container lp-tabs__inner">
-        <a href="#lp-key">한눈에</a><a href="#lp-guide">모집요강</a>${n.steps ? `<a href="#lp-steps">진행 순서</a>` : ""}<a class="is-cta" href="#lp-apply">${open ? "신청하기" : "상담 신청"}</a>
+        ${n.facts ? `<a href="#lp-key">한눈에</a>` : ""}<a href="#lp-guide">모집요강</a>${n.steps ? `<a href="#lp-steps">진행 순서</a>` : ""}<a class="is-cta" href="#lp-apply">${open ? "신청하기" : "상담 신청"}</a>
       </div></nav>
       ${n.facts ? `<section class="section lp-key" id="lp-key"><div class="container">
         <div class="section-head reveal"><span class="eyebrow">한눈에 보기</span><h2 class="section-title">꼭 알아야 할 <em>${n.facts.length}가지</em></h2></div>

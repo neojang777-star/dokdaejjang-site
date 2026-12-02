@@ -88,7 +88,7 @@
             <div><dt>본수업</dt><dd>토·일 중 선택, 주 1회 3시간</dd></div>
             <div><dt>클리닉</dt><dd>수~금 오후 3시~10시</dd></div>
             ${sch.length ? `<div><dt>내신반</dt><dd>${sch.map((s) => esc(s.name)).join(", ")}</dd></div>` : ""}
-            <div><dt>반 시간</dt><dd><a class="more-link" href="${has("#fee-box") ? "#timetable" : b.id + "-fees.html#timetable"}">시간표 보기</a></dd></div>
+            ${(b.timetable || !window.PROD) ? `<div><dt>반 시간</dt><dd><a class="more-link" href="${has("#fee-box") ? "#timetable" : b.id + "-fees.html#timetable"}">시간표 보기</a></dd></div>` : ""}
           </dl>
           <a class="call" href="${window.telHref(phone.number)}" style="margin-top:1rem"><span class="call__icon">${I.phone}</span><span><small>${esc(b.name)} ${esc(phone.label)}</small><strong>${esc(phone.number)}</strong></span></a>
           <a class="btn btn--primary btn--block" href="#consult" data-grade="${grade}" style="margin-top:0.6rem">${esc(d.name)} 상담 신청</a>

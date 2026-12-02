@@ -17,7 +17,7 @@
   $("#hero-lead").textContent = S.hero.lead;
   $("#hero-logo").innerHTML = S.hero.img ? `<img src="${esc(S.hero.img)}" alt="">` : I.logo;
   $("#hero-branches").innerHTML = ids.map((id) => `
-    <a class="hero__branch" href="${id}.html"><b>${esc(B[id].area.slice(0, 1))}</b><span>${esc(B[id].name)}<small>${esc(B[id].phones[0].number)}</small></span></a>`).join("");
+    <a class="hero__branch" href="${id}.html"><b>${esc(B[id].area.slice(0, 1))}</b><span>${esc(B[id].name)} 홈페이지 →<small>${esc(B[id].phones[0].number)}</small></span></a>`).join("");
 
   /* 실적 띠 */
   const R = S.results;
