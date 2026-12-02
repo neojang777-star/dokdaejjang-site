@@ -3,7 +3,7 @@
    - 1장: 페이지에 미리 들어 있는 브랜드 화면 / 2장부터: 넘겨받은 소식 목록(news)
    - 손가락으로 밀기 / ← → 버튼 / 점 / 키보드 ← →
    - 넘김 간격: 검토 패널(또는 site.js review.slideSeconds). 0 이면 자동 넘김 없음
-   - 마우스 올림 · 포커스 · 멈춤 버튼 · 다른 탭 · 동작 줄이기 설정이면 정지
+   - 키보드 포커스 · 멈춤 버튼 · 다른 탭이면 정지 (마우스를 올려도, 동작 줄이기 설정이어도 자동 넘김)
    사용: HeroSlider.init(소식목록)
    ========================================================= */
 window.HeroSlider = { init(promos) {
@@ -120,7 +120,7 @@ window.HeroSlider = { init(promos) {
   const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const secs = () => Number(window.REVIEW ? window.REVIEW.get().slideSeconds : 3);
   let MS = secs() * 1000;
-  let paused = reduced || MS <= 0, hover = false, started = false, barAnim = null, timer = 0;
+  let paused = MS <= 0, hover = false, started = false, barAnim = null, timer = 0;
   const pauseBtn = document.getElementById("hero-pause");
   function restartBar() {
     clearTimeout(timer);
@@ -141,9 +141,7 @@ window.HeroSlider = { init(promos) {
     if (e.detail.key === "slideSeconds") { MS = secs() * 1000; setPaused(MS <= 0); }
     if (e.detail.key === "theme") applyTone();
   });
-  hero.addEventListener("pointerenter", (e) => { if (e.pointerType === "mouse") { hover = true; restartBar(); } });
-  hero.addEventListener("pointerleave", () => { hover = false; restartBar(); });
-  hero.addEventListener("focusin", () => { hover = true; restartBar(); });
+  hero.addEventListener("focusin", (e) => { if (e.target.matches(":focus-visible")) { hover = true; restartBar(); } });
   hero.addEventListener("focusout", () => { hover = false; restartBar(); });
   document.addEventListener("visibilitychange", () => { hover = document.hidden; restartBar(); });
 

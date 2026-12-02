@@ -478,5 +478,4 @@ html[data-branch="myeongji"] .hero__slide--orange { background: #231815 !importa
   #greeting .greeting__full blockquote, #greeting .greeting__full .doc-quote { break-inside: avoid; font-size: 1.02rem; padding: 0.6rem 1rem; margin-block: 0.4rem 0.7rem; }
   #greeting .sig-line--about { margin-top: 0.2rem; }
   #greeting .sig-line--about svg { height: 52px; width: auto; }
-  #greeting .sig-svg .st, #greeting .pen-u, #greeting .pen-o__svg path { transition: none !important; stroke-dashoffset: 0 !important; }
 }
