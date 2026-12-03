@@ -25,6 +25,7 @@
   <script src="/data/branches.js"></script>
   <script src="/js/core/news-status.js"></script>
   <script src="/js/core/settings.js"></script>
+  <script src="/js/core/visit-source.js"></script>
 </head>
 <body data-page="privacy">
   <a class="skip-link" href="#main">본문 바로가기</a>
@@ -69,6 +70,7 @@
           <ul class="doc-ul">
             <li>상담 신청 확인과 상담 일정 · 내용 안내를 위한 연락</li>
             <li>학생 학년 · 학교 · 관심 과정에 맞는 수업 안내</li>
+            <li>홍보 효과 확인: 상담 신청이 어떤 경로(검색 · 블로그 · 전단지 QR 등)로 들어오는지 파악</li>
           </ul>
         </section>
 
@@ -79,6 +81,7 @@
             <tbody>
               <tr><th scope="row">필수</th><td data-label="항목">신청자 성함(보호자 또는 만 14세 이상 학생), 휴대폰 번호, 상담 지점, 학생 학년, 개인정보 수집 · 이용 동의 여부</td><td data-label="수집 방법" rowspan="2">홈페이지 상담 신청서</td></tr>
               <tr><th scope="row">선택</th><td data-label="항목">관심 과정, 학교, 연락 편한 시간, 문의 내용</td></tr>
+              <tr><th scope="row">자동 생성 (신청 시)</th><td data-label="항목">유입 경로(어느 사이트 · 광고 · QR로 들어왔는지)와 처음 본 홈페이지 주소</td><td data-label="수집 방법">상담 신청서를 보낼 때 함께 전송</td></tr>
               <tr><th scope="row">자동 생성</th><td data-label="항목">접속 IP 주소, 접속 일시, 브라우저 정보 등 서버 접속 기록</td><td data-label="수집 방법">홈페이지 이용 시 호스팅 서버에 자동 기록</td></tr>
             </tbody>
           </table></div>
@@ -146,7 +149,7 @@
 
         <section class="doc-sec" id="p10">
           <h2>10. 개인정보 자동 수집 장치의 설치 · 운영 및 거부</h2>
-          <p>학원 홈페이지는 쿠키를 사용하지 않으며, 방문 통계 · 광고 도구도 사용하지 않습니다. 화면 표시를 위해 브라우저 저장 공간(sessionStorage)에 '학교 분석을 어느 페이지에서 열었는지' 같은 화면 정보만 잠시 저장하며, 이는 개인을 알아볼 수 있는 정보가 아니고 브라우저 창을 닫으면 지워집니다.</p>
+          <p>학원 홈페이지는 쿠키를 사용하지 않으며, 방문 통계 · 광고 도구도 사용하지 않습니다. 브라우저 저장 공간(sessionStorage)에 '학교 분석을 어느 페이지에서 열었는지' 같은 화면 정보와, 상담 신청 때 함께 보낼 유입 경로(어느 사이트에서 들어왔는지)만 잠시 저장하며, 이는 개인을 알아볼 수 있는 정보가 아니고 브라우저 창을 닫으면 지워집니다.</p>
         </section>
 
         <section class="doc-sec" id="p11">
@@ -185,7 +188,7 @@
           <h3>한눈에 보기</h3>
           <dl>
             <div><dt>받는 정보</dt><dd>성함, 휴대폰 번호, 지점, 학년 (선택: 과정 · 학교 · 문의)</dd></div>
-            <div><dt>쓰는 곳</dt><dd>상담 안내 연락</dd></div>
+            <div><dt>쓰는 곳</dt><dd>상담 안내 연락, 홍보 효과 확인</dd></div>
             <div><dt>보관</dt><dd>상담 후 바로 파기, 최대 1년</dd></div>
             <div><dt>제3자 제공</dt><dd>없음</dd></div>
             <div><dt>문의</dt><dd>대표원장 장양우<br>dokdaejjang@naver.com</dd></div>

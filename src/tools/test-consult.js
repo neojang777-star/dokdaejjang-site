@@ -36,4 +36,11 @@ rejects({ phone: "02-123-4567" }, "phone");
 rejects({ agree: "" }, "agree");
 rejects({ branch: "busan" }, "branch_site");
 
+/* 유입 경로는 문의 내용 끝에 한 줄로 붙고, 문의 내용과 합쳐도 2000자를 넘지 않음 */
+const question = (d) => toRow({ ...base, ...d }).row.question;
+assert.strictEqual(question({ message: "질문", source: "네이버 검색 · 첫 페이지 /" }), "질문\n\n[유입] 네이버 검색 · 첫 페이지 /"); count++;
+assert.strictEqual(question({ source: "QR · 전단지" }), "[유입] QR · 전단지"); count++;
+assert.strictEqual(question({}), null); count++;
+assert.ok(question({ message: "가".repeat(2000), source: "구글 검색" }).length <= 2000); count++;
+
 console.log(`상담 신청 점검 통과 (${count}건)`);

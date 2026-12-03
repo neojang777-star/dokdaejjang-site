@@ -4,6 +4,7 @@
    - 지점 홈페이지: 그 지점이 미리 선택되고, 학년에 맞는 상담 번호를 보여 줍니다.
    - 접수 주소: data/site.js 의 consultEndpoint (비우면 실제 전송 안 함) → /api/consult 가 관리프로그램으로 넘김
    - 학년 · 과정 · 연락 시간 선택지: js/core/consult-options.js (접수 서버와 같은 파일)
+   - 유입 경로(js/core/visit-source.js)를 함께 보내면 접수 서버가 문의 내용 끝에 붙여 관리프로그램에 남깁니다.
    사용: Consult.init(상자, { branch: "sajik" | null, grade: "초등" … })
    ========================================================= */
 window.Consult = { init(root, opts = {}) {
@@ -40,8 +41,8 @@ window.Consult = { init(root, opts = {}) {
         <div class="field"><label class="consent"><input type="checkbox" name="agree" value="동의"><span>[필수] 개인정보 수집·이용에 동의합니다.</span></label>
           <details class="consent__detail"><summary>동의 내용 보기</summary>
             <dl>
-              <div><dt>수집 항목</dt><dd>필수: 보호자(또는 만 14세 이상 학생) 성함, 휴대폰 번호, 상담 지점, 학생 학년 · 선택: 관심 과정, 학교, 연락 편한 시간, 문의 내용</dd></div>
-              <div><dt>이용 목적</dt><dd>상담 신청 확인과 상담 안내 연락</dd></div>
+              <div><dt>수집 항목</dt><dd>필수: 보호자(또는 만 14세 이상 학생) 성함, 휴대폰 번호, 상담 지점, 학생 학년 · 선택: 관심 과정, 학교, 연락 편한 시간, 문의 내용 · 자동: 유입 경로(검색 · 블로그 · QR 등)와 처음 본 페이지</dd></div>
+              <div><dt>이용 목적</dt><dd>상담 신청 확인과 상담 안내 연락, 홍보 효과 확인</dd></div>
               <div><dt>보유 기간</dt><dd>상담이 끝나면 지체 없이 파기합니다. 상담이 이루어지지 않은 신청도 신청일로부터 1년이 지나면 파기합니다.</dd></div>
               <div><dt>동의 거부</dt><dd>동의하지 않으실 수 있습니다. 동의하지 않으면 온라인 신청은 할 수 없으며, 전화 상담은 그대로 이용하실 수 있습니다.</dd></div>
             </dl>
@@ -93,6 +94,7 @@ window.Consult = { init(root, opts = {}) {
     if (form.querySelector('[name="website"]').value || Date.now() - openedAt < 3000) { form.hidden = true; root.querySelector(".form__done").hidden = false; return; }
     const fd = new FormData(form); fd.delete("website");
     const data = Object.fromEntries(fd); data.course = fd.getAll("course").join(", "); data.submittedAt = new Date().toISOString();
+    if (window.VisitSource) data.source = window.VisitSource.get();
     const b = B[data.branch];
     data.branchName = b ? b.name : "";
     const btn = form.querySelector('[type="submit"]'); btn.disabled = true; btn.textContent = "보내는 중…";

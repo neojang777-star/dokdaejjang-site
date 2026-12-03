@@ -1,7 +1,9 @@
-# 소식 자동 마감: 매일 0시 10분(한국 시간)에 마감일이 지난 소식이 공개 파일에 아직 '진행 중'으로 남아 있는지 보고,
-# 있으면 공개 파일(public/)을 다시 만들어 올립니다. 없으면 아무것도 하지 않습니다.
-# Actions 탭 → '소식 자동 마감' → Run workflow 로 바로 실행할 수도 있습니다.
-name: 소식 자동 마감
+# 매일 자동 갱신 (0시 10분, 한국 시간)
+#  1. 소식 자동 마감: 마감일이 지난 소식이 공개 파일에 아직 '진행 중'으로 남아 있는지 확인
+#  2. 블로그 새 글: 네이버 블로그 최신 글이 홈페이지 블로그 목록에 아직 없는지 확인
+# 둘 중 하나라도 있으면 공개 파일(public/)을 다시 만들어 올립니다. 없으면 아무것도 하지 않습니다.
+# Actions 탭 → '소식 마감 · 블로그 자동 갱신' → Run workflow 로 바로 실행할 수도 있습니다.
+name: 소식 마감 · 블로그 자동 갱신
 on:
   schedule:
     - cron: "10 15 * * *"
@@ -14,41 +16,51 @@ concurrency:
   group: auto-close
 
 jobs:
-  close:
+  update:
     runs-on: ubuntu-latest
     env:
       TZ: Asia/Seoul
     steps:
       - uses: actions/checkout@v4
 
-      - name: 마감 지난 소식 확인
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: 마감 지난 소식 · 블로그 새 글 확인
         id: check
         run: |
           STALE=$(node src/tools/check-closed.js public)
-          echo "stale=$STALE" >> "$GITHUB_OUTPUT"
+          BLOG=$(node src/tools/check-blog.js public)
           echo "다시 만들 소식: ${STALE:-없음}"
+          echo "블로그 새 글: ${BLOG:-없음}"
+          REASON=""
+          [ -n "$STALE" ] && REASON="소식 마감 $STALE"
+          [ -n "$BLOG" ] && REASON="${REASON:+$REASON, }블로그 새 글"
+          echo "reason=$REASON" >> "$GITHUB_OUTPUT"
 
-      - if: steps.check.outputs.stale != ''
+      - if: steps.check.outputs.reason != ''
         uses: actions/setup-python@v5
         with:
           python-version: "3.12"
 
       - name: 공개 파일 다시 만들기
-        if: steps.check.outputs.stale != ''
+        if: steps.check.outputs.reason != ''
         run: |
-          pip install playwright
+          pip install playwright requests
           python -m playwright install --with-deps chromium
           cp -r public "$RUNNER_TEMP/old"
-          python src/tools/build-site.py --old "$RUNNER_TEMP/old" --out "$RUNNER_TEMP/new"
+          python src/tools/build-site.py --rss --old "$RUNNER_TEMP/old" --out "$RUNNER_TEMP/new"
           rm -f "$RUNNER_TEMP/new/vercel.json"
           cp -r "$RUNNER_TEMP/new/." public/
           test -z "$(node src/tools/check-closed.js public)"
 
       - name: 올리기
-        if: steps.check.outputs.stale != ''
+        if: steps.check.outputs.reason != ''
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
           git add public
-          git commit -m "소식 자동 마감: ${{ steps.check.outputs.stale }}"
+          git diff --cached --quiet && exit 0
+          git commit -m "자동 갱신: ${{ steps.check.outputs.reason }}"
           git push

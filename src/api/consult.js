@@ -17,6 +17,16 @@ const PHONE = /^01[0-9]-?[0-9]{3,4}-?[0-9]{4}$/;
 const text = (v) => (typeof v === "string" ? v.trim() : "");
 const orNull = (v, max) => { const t = text(v); return t && t.length <= max ? t : null; };
 
+/* 유입 경로(검색 · 블로그 · QR 등)는 관리프로그램에 따로 칸이 없어 문의 내용 끝에 한 줄로 붙입니다. */
+const QUESTION_MAX = 2000;
+function withSource(message, source) {
+  const src = text(source).replace(/\s+/g, " ").slice(0, 150);
+  const msg = orNull(message, QUESTION_MAX);
+  if (!src) return msg;
+  const line = `[유입] ${src}`;
+  return msg ? `${msg.slice(0, QUESTION_MAX - line.length - 2)}\n\n${line}` : line;
+}
+
 /* 신청서 값을 DB 9개 칸으로. 맞지 않는 칸 이름은 invalid 에 (값은 담지 않음) */
 function toRow(d) {
   const name = text(d.name), phone = text(d.phone);
@@ -29,7 +39,7 @@ function toRow(d) {
     name: name.length >= 1 && name.length <= 30 ? name : undefined,
     phone: PHONE.test(phone) ? phone : undefined,
     contact_time: TIMES[text(d.time) || "상관없음"],
-    question: orNull(d.message, 2000),
+    question: withSource(d.message, d.source),
     agree: d.agree === "동의" || d.agree === true ? true : undefined,
   };
   const invalid = Object.keys(row).filter((k) => row[k] === undefined);

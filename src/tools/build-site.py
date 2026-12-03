@@ -16,6 +16,7 @@
   python3 tools/build-site.py                       # dist/ 에 만듦
   python3 tools/build-site.py --old ../old-site     # 현재 홈페이지 백업의 img/, news/*/poster.webp 도 복사
   python3 tools/build-site.py --rss                 # 네이버 블로그 RSS 로 블로그 최신 글 자동 갱신
+                                                    # (--old 를 주면 RSS 를 못 읽어도 지금 공개된 블로그 목록을 유지)
   python3 tools/build-site.py --chrome /usr/bin/google-chrome   # 설치된 크롬 사용
   python3 tools/build-site.py --with-admin          # 관리 화면도 /jdd-admin/ 에 올림 (기본은 뺌, 검색 제외)
 
@@ -243,12 +244,12 @@ def build(args):
     SC = load_js(ROOT / "data/schools.js", "SCHOOLS")
     BP = load_js(ROOT / "data/branches.js", "BRANCH_PAGES")
     BRANCH_IDS.update(B.keys()); SUB_IDS.update(x["id"] for x in BP)
-    blog_inject = ""
-    if args.rss:
-        blog = fetch_rss(S["brand"]["blog"])
-        if blog:
-            blog_inject = f"window.RSS_BLOG = {json.dumps(blog, ensure_ascii=False)};"
-            print(f"블로그 RSS: {len(blog)}개 글로 갱신")
+    blog = fetch_rss(S["brand"]["blog"]) if args.rss else None
+    if blog:
+        print(f"블로그 RSS: {len(blog)}개 글로 갱신")
+    elif args.old:
+        blog = old_rss_blog(Path(args.old))   # RSS 를 못 읽으면 지금 공개된 목록을 유지 (data/site.js 의 옛 목록으로 되돌아가지 않게)
+    blog_inject = "window.RSS_BLOG = " + json.dumps(blog, ensure_ascii=False).replace("</", "<\\/") + ";" if blog else ""
     dist = ROOT / args.out
     if dist.exists():
         shutil.rmtree(dist)
@@ -337,6 +338,21 @@ def build(args):
         print("\n공개 전 확인할 표시:")
         for w in sorted(set(warnings)):
             print("  -", w)
+
+
+def old_rss_blog(old):
+    """현재 공개 파일(index.html)에 들어 있는 블로그 목록(window.RSS_BLOG)"""
+    f = old / "index.html"
+    if not f.exists():
+        return None
+    text = f.read_text(encoding="utf-8")
+    m = re.search(r"window\.RSS_BLOG = ", text)
+    if not m:
+        return None
+    try:
+        return json.JSONDecoder().raw_decode(text, m.end())[0]
+    except ValueError:
+        return None
 
 
 def fetch_rss(blog_url):

@@ -70,6 +70,7 @@ HTML · CSS · JS로 만든 사이트입니다. 별도 프레임워크나 설치
 | 질문 '더 보기' | `js/components/faq-more.js` |
 | 헤더 · 메뉴 · 지점 드롭다운 · 하단 바 · 등장 효과 | `js/core/layout.js` |
 | 소식 자동 마감 기준 (마감일 · 마지막 일정 날짜) | `js/core/news-status.js` (아래 9번) |
+| 상담 신청 유입 경로 (검색 · 블로그 · QR) | `js/core/visit-source.js` (아래 6번) |
 | 주소 규칙 (/sajik/ 같은 공개 주소), 같은 페이지 칸 이동 | `js/core/links.js` |
 | 공통 도구 (전화 링크, 로고 등) | `js/core/utils.js` |
 | 아이콘 | `js/core/icons.js` |
@@ -127,7 +128,7 @@ data/        글 · 숫자 · 사진 경로 (site · branches · schools · abou
 css/         main.css(진입) · base · layout · components · sections · pages
 js/          core(공통) · components(부품) · pages(페이지별) · dev(시안 전용) · admin
 assets/img/  로고 · 파비콘 · 사진 · 캐릭터
-tools/       build-site.py(공개용 빌드) · make-branch-pages.py(지점 페이지) · import-schools.py · test-consult.js(상담 선택지 점검) · check-closed.js(자동 마감 점검)
+tools/       build-site.py(공개용 빌드) · make-branch-pages.py(지점 페이지) · import-schools.py · test-consult.js(상담 선택지 점검) · check-closed.js(자동 마감 점검) · check-blog.js(블로그 새 글 점검)
 dist/        공개용 결과물 (build-site.py 가 만듦)
 ```
 
@@ -140,6 +141,9 @@ dist/        공개용 결과물 (build-site.py 가 만듦)
   - `label`(화면 글자)만 바꾸는 것은 괜찮습니다.
   - `value`를 바꾸거나 항목을 더하려면 관리프로그램 DB의 허용 값을 먼저 맞춰야 합니다.
   - 바꾼 뒤에는 `node src/tools/test-consult.js`로 확인합니다. "점검 통과"가 나와야 합니다.
+- 유입 경로: 방문자가 처음 들어온 곳(네이버 검색 · 블로그 · QR 등)과 처음 본 페이지를 신청서와 함께 보냅니다.
+  - 관리프로그램에 따로 칸이 없어서 문의 내용 끝에 `[유입] 네이버 검색 · 첫 페이지 /school/sajikgo/`처럼 한 줄로 붙습니다.
+  - 전단지 · 현수막 QR, 광고 링크는 주소 뒤에 `?utm_source=QR&utm_campaign=전단지_12월`처럼 붙이면 그 이름으로 남습니다.
 - 접수가 실패하면 Vercel › dokdaejjang-site › Logs에 `consult:`로 시작하는 줄이 남습니다. 이름 · 번호 같은 개인정보는 남기지 않습니다.
   - 학부모 화면에는 "전화 부탁" 안내가 나갑니다.
 
@@ -158,14 +162,15 @@ dist/        공개용 결과물 (build-site.py 가 만듦)
 - 공개 사이트에는 기본으로 들어가지 않습니다. `--with-admin`을 붙이면 `/jdd-admin/`에 검색 제외로 올라갑니다.
 - 상담 신청서는 숨은 칸과 3초 이내 제출 무시로 스팸을 막습니다.
 
-## 9. 소식 자동 마감
+## 9. 소식 자동 마감 · 블로그 자동 갱신
 
 - `data/site.js`의 `news` 항목은 마감 기준일 **다음 날 0시(한국 시간)**부터 '마감'이 됩니다.
   - 기준일: `until`(마감일). 없으면 `events`의 마지막 일정 날짜(`end` 또는 `start`).
   - 둘 다 없는 소식은 `status`를 손으로 "마감"으로 바꿉니다.
 - 마감되면 공지 목록 · 상세의 배지가 '마감'으로 바뀌고, 첫 화면 슬라이드와 네이버 폼 신청 버튼이 빠집니다.
 - 화면: 방문자 브라우저가 날짜를 보고 바로 바꿉니다(`js/core/news-status.js`).
-- 공개 파일(검색이 읽는 HTML): GitHub Actions '소식 자동 마감'(`.github/workflows/auto-close.yml`)이 매일 0시 10분에 점검합니다.
-  - 마감이 지났는데 `public/news/아이디/`에 아직 '진행 중'으로 남은 소식이 있을 때만 `public/`을 다시 만들어 올립니다. 없으면 아무것도 하지 않습니다.
-  - 실행 기록: GitHub 저장소 › Actions › 소식 자동 마감. 바로 돌리려면 Run workflow.
+- 공개 파일(검색이 읽는 HTML): GitHub Actions '소식 마감 · 블로그 자동 갱신'(`.github/workflows/auto-close.yml`)이 매일 0시 10분에 점검합니다.
+  - 마감이 지났는데 `public/news/아이디/`에 아직 '진행 중'으로 남은 소식이 있거나, 네이버 블로그 최신 글이 홈페이지에 아직 없으면 `public/`을 다시 만들어 올립니다. 없으면 아무것도 하지 않습니다.
+  - 블로그 목록은 네이버 블로그 RSS에서 최신 10개를 가져옵니다. RSS를 못 읽으면 지금 공개된 목록을 그대로 둡니다(`--old`).
+  - 실행 기록: GitHub 저장소 › Actions › 소식 마감 · 블로그 자동 갱신. 바로 돌리려면 Run workflow.
   - 자동으로 올라간 커밋이 있으니, PC에서 올리기 전에는 꼭 `git pull`을 먼저 합니다.
