@@ -14,7 +14,7 @@
     if (!n) { main.innerHTML = `<section class="p-hero"><div class="container"><h1 class="p-hero__title">소식을 찾을 수 없습니다</h1><p class="p-hero__lead"><a class="more-link" href="notice.html">목록으로</a></p></div></section>`; return; }
     document.title = `${title(n)} | 장독대국어논술학원`;
     const cta = n.branch && B[n.branch] ? { href: n.branch + ".html#consult", label: bName(n.branch) + " 상담 신청" } : { href: "index.html#consult", label: "상담 신청" };
-    landing(n, cta); return;   /* 2026-11-29: 모든 소식 상세를 한 장 페이지 형식으로 */
+    landing(n, cta); return;   /* 모든 소식 상세를 한 장 페이지 형식으로 */
     main.innerHTML = `
       <section class="p-hero">
         <div class="container">
@@ -37,7 +37,7 @@
     return;
   }
 
-  /* ---------- 모집 안내 한 장 페이지 (2026-11-29, 이투스247 윈터스쿨 방식) ----------
+  /* ---------- 모집 안내 한 장 페이지 ----------
      첫 화면(큰 제목) → 붙어 따라오는 탭 → 핵심 3가지 → 모집요강(원문) → 진행 순서 → 맨 아래 신청 */
   function landing(n, cta) {
     if (n.branch && B[n.branch]) {   /* 지점 모집이면 그 지점 색으로 */
@@ -99,7 +99,7 @@
     }
   }
 
-  /* 2026-11-29: 지점 · 상태 · 종류 필터를 주소(?b= &s= &k=)에 남김 → 필터마다 따로 열리고 '뒤로 가기'로 되돌아감 */
+  /* 지점 · 상태 · 종류 필터를 주소(?b= &s= &k=)에 남김 → 필터마다 따로 열리고 '뒤로 가기'로 되돌아감 */
   const readQ = () => { const u = new URLSearchParams(location.search); return { b: B[u.get("b")] ? u.get("b") : "all", s: u.get("s") || "all", k: u.get("k") || "all" }; };
   let { b: fb, s: fs, k: fk } = readQ();
   const kinds = [...new Set(S.news.map((n) => n.kind))];

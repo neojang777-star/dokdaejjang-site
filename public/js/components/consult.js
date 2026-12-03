@@ -9,7 +9,7 @@ window.Consult = { init(root, opts = {}) {
   const esc = window.esc, I = window.ICONS, B = window.BRANCHES, S = window.SITE;
   const ids = Object.keys(B);
   const fixed = opts.branch && B[opts.branch] ? opts.branch : null;
-  /* 2026-11-29 공개 사이트에서도 시안과 같은 신청서를 보여 줌(원장님 요청). 접수 주소가 비어 있으면 보낸 뒤 '전화 부탁' 안내로 바뀜 */
+  /* 공개 사이트에서도 시안과 같은 신청서를 보여 줌(원장님 요청). 접수 주소가 비어 있으면 보낸 뒤 '전화 부탁' 안내로 바뀜 */
   const grades = [["초등", "elem"], ["중1·2", "mid"], ["중3", "mid"], ["고1", "high"], ["고2", "high"], ["고3·N수", "high"]];
 
   root.innerHTML = `

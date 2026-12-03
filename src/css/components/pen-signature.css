@@ -1,0 +1,29 @@
+/* 장쌤 빨간 펜 밑줄 · 동그라미, 붓글씨 서명 '장' */
+:root {
+  --pen: #d62a1e;
+  --pen-u: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 16' preserveAspectRatio='none'%3E%3Cpath d='M3 11 C 40 4, 90 13, 130 7 S 185 5, 197 9' fill='none' stroke='%23d62a1e' stroke-width='4.5' stroke-linecap='round'/%3E%3C/svg%3E");
+  --pen-o: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 60' preserveAspectRatio='none'%3E%3Cpath d='M70 5 C 100 4, 117 16, 115 31 C 113 47, 86 56, 56 55 C 25 54, 4 45, 5 29 C 6 13, 30 4, 78 8' fill='none' stroke='%23d62a1e' stroke-width='2.6' stroke-linecap='round' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E");
+  --pen-o-white: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 60' preserveAspectRatio='none'%3E%3Cpath d='M70 5 C 100 4, 117 16, 115 31 C 113 47, 86 56, 56 55 C 25 54, 4 45, 5 29 C 6 13, 30 4, 78 8' fill='none' stroke='%23ffffff' stroke-width='2.6' stroke-linecap='round' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E");
+}
+/* 밑줄: 왼쪽에서 오른쪽으로 쓱 */
+.pen-u { background-image: var(--pen-u); background-repeat: no-repeat; background-position: 0 100%; background-size: 0% 0.22em; padding-bottom: 0.26em; transition: background-size 0.75s cubic-bezier(.65,0,.35,1) 0.15s; }
+.pen-u.pen-on { background-size: 100% 0.22em; }
+/* 서명: 붓으로 쓰듯 왼쪽부터 */
+.sig-line { margin-top: 1.4rem; display: flex; align-items: flex-end; gap: 0.8rem; }
+
+.sig-line span { font-size: var(--fs-sm); font-weight: 800; color: var(--ink-2); padding-bottom: 0.5rem; }
+/* ---------- 빨간 펜 동그라미: 글자 뒤에서 펜이 한 바퀴 그려짐 ---------- */
+.pen-o { position: relative; display: inline-block; isolation: isolate; }
+.pen-o__svg { position: absolute; left: -0.34em; top: -0.3em; width: calc(100% + 0.62em); height: calc(100% + 0.5em); z-index: -1; overflow: visible; pointer-events: none; }
+.pen-o__svg path { fill: none; stroke: var(--pen); stroke-width: 2; stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 0.95s cubic-bezier(.6,0,.3,1) 0.35s; }
+.pen-o.pen-on .pen-o__svg path { stroke-dashoffset: 0; }
+html[data-branch] .b-proof .pen-o__svg path { stroke: #fff; }
+
+/* ---------- 붓글씨 서명 '장': 획 순서대로 써짐 ---------- */
+.sig-svg { display: block; height: clamp(84px, 9vw, 120px); width: auto; overflow: visible; }
+.sig-svg .st { stroke-dasharray: 1; stroke-dashoffset: 1; transition-property: stroke-dashoffset; transition-timing-function: cubic-bezier(.55,0,.35,1); }
+.sig-line.pen-on .sig-svg .st { stroke-dashoffset: 0; }
+@media (prefers-reduced-motion: reduce) { .pen-u, .pen-o__svg path, .sig-svg .st { transition: none; stroke-dashoffset: 0; } }
+/* 학원 소개 인사말 끝 서명 */
+.sig-line--about { justify-content: flex-end; align-items: center; gap: 0.9rem; margin-top: 2rem; }   /* 오른쪽 끝, '대표원장 장양우' 뒤에 서명 */
+.sig-line--about .greeting__sign { text-align: right; margin: 0; font-size: var(--fs-md); color: var(--ink-2); }

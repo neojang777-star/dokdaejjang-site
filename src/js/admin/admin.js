@@ -542,7 +542,7 @@
     ["data/about.js", () => fileText("ABOUT", "학원 소개 · 원장 인사말")],
   ];
   function fileText(name, title, noHead) {
-    const head = noHead ? "" : `/* =========================================================\n   ${title}\n   관리 화면(admin.html)에서 ${new Date().toLocaleString("ko-KR")}에 만든 파일입니다.\n   ========================================================= */\n`;
+    const head = noHead ? "" : `/* =========================================================\n   ${title}\n   관리 화면(admin.html)에서 ${new Date.toLocaleString("ko-KR")}에 만든 파일입니다.\n   ========================================================= */\n`;
     return head + `window.${name} = ${JSON.stringify(D[name], null, 2)};\n`;
   }
   function download(name, text, type) {

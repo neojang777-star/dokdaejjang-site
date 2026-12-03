@@ -59,7 +59,7 @@
   }
   .nav > a, .nav__drop > button { padding: 0.95rem 0; border-bottom: 1px solid var(--line); font-size: var(--fs-lg); opacity: 1; width: 100%; text-align: left; }
   .nav__drop > button::after { margin-left: auto; }
-  .nav__menu { position: static; translate: none; opacity: 1; visibility: visible; transform: none; box-shadow: none; border: 0; background: var(--surface-2); margin: 0.5rem 0; }
+  .nav__menu { position: static; translate: none; opacity: 1; visibility: inherit; transform: none; box-shadow: none; border: 0; background: var(--surface-2); margin: 0.5rem 0; }
   .nav .btn { margin-top: 1.25rem; min-height: 52px; }
   .nav-open .nav { opacity: 1; visibility: visible; transform: none; }
   .nav-open .header { background: var(--bg); color: var(--ink); }
@@ -69,3 +69,17 @@
 @media (min-width: 961px) { .nav .branch-switch--mobile { display: none; } }
 /* 지금 보고 있는 메뉴 (지점 하위 페이지) */
 .nav a[aria-current="page"]:not(.btn) { color: var(--accent-text); font-weight: 800; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 6px; }
+
+/* ---------- 헤더 흰 바탕 ---------- */
+.header, .header.on-dark:not(.is-solid), .header.on-light:not(.is-solid) { background: var(--header-solid); color: var(--header-ink); backdrop-filter: saturate(1.4) blur(10px); box-shadow: 0 1px 0 var(--line); }
+.header .logo__img--dark { display: none !important; }
+.header .logo__img--light { display: block !important; }
+
+/* ---------- 휴대폰 메뉴 ---------- */
+@media (max-width: 960px) {
+  .header, .header.on-dark:not(.is-solid), .header.on-light:not(.is-solid) { backdrop-filter: none !important; -webkit-backdrop-filter: none !important; }
+  .nav { height: calc(100dvh - var(--header-h)); }
+}
+@media (max-width: 960px) {
+  .header, .header.is-solid, .header.on-dark:not(.is-solid), .header.on-light:not(.is-solid) { background: #fff !important; }
+}

@@ -1,97 +1,140 @@
-# 장독대 국어논술학원 홈페이지 리뉴얼 — 2차 개편 시안 (2026-11-25)
+# 장독대국어논술학원 홈페이지 — 수정 안내
 
-빌드 도구 없는 HTML · CSS · JS 입니다. index.html 을 브라우저로 열면 됩니다.
+HTML · CSS · JS로 만든 사이트입니다. 별도 프레임워크나 설치할 라이브러리가 없습니다.
+`index.html`을 브라우저로 열면 시안 화면을 볼 수 있습니다.
+공개용 파일은 `python tools/build-site.py`로 만듭니다.
 
-## 페이지
-| 파일 | 내용 |
-|---|---|
-| index.html | 본원 메인(랜딩): 인트로 → 첫 화면·소식 슬라이드 → 지점 선택 → 실적 → 수업 과정 → 학교별 기출 → 원장 소개 → 공간 → 소식·블로그 → 강사 → FAQ → 상담 |
-| sajik.html · myeongji.html | 지점 홈페이지(지점 전용 헤더·첫 화면·초등/중등/고등 탭·학교별 기출·시간·교습비·공간·오시는 길·FAQ·상담) |
-| branch.html | 지점 홈페이지 틀. 고친 뒤 `python3 tools/make-branch-pages.py` 실행 |
-| teacher.html?id=… | 강사 개별 소개 템플릿 |
-| intro-gallery.html | 인트로 효과 비교(작업용) |
+## 1. 무엇을 바꾸려면 어느 파일을 고치나
 
-## 고치는 곳
+### 글 · 숫자 · 사진 (대부분 여기서 끝납니다)
+| 바꾸고 싶은 것 | 파일 | 항목 |
+|---|---|---|
+| 메인 첫 화면 문구 | `data/site.js` | `hero` |
+| 소식 · 특강 · 모집 (슬라이드와 공지에 함께 나옴) | `data/site.js` | `news` |
+| 입시 실적 숫자 · 띠 문구 | `data/site.js` | `results` |
+| 수업 과정 · 운영 시간 · 교습비 · 입학 절차 | `data/site.js` | `courses` · `schedule` · `fees` · `steps` |
+| 원장 사진 · 이력 · 한 줄 말 · 교육 원칙 | `data/site.js` | `principal` |
+| 학원 공간 사진 | `data/site.js` | `space` |
+| 블로그 최신 글 | `data/site.js` | `blog` |
+| 자주 묻는 질문 (공통) | `data/site.js` | `faq` |
+| 카카오 채널 · 블로그 주소 | `data/site.js` | `brand` |
+| 상담 신청서 접수 주소 (`/api/consult` → 관리프로그램 '홈페이지 신청') | `data/site.js` | `consultEndpoint` |
+| 검색에 나오는 제목 · 설명 | `data/site.js` | `seo` |
+| 지점 주소 · 전화 · 등록번호 · 내신반 학교 · 지점 사진 · 지점 질문 | `data/branches.js` | 지점별 항목 |
+| 학교별 기출 분석 글 | `data/schools.js` | 학교 코드별 항목 |
+| 학원 소개 글 · 원장 인사말 | `data/about.js` | `sec` · `greeting` |
+
+사진은 `assets/img/photos/`에 넣고, 위 파일의 `img: "assets/img/photos/파일이름.webp"`처럼 경로만 적습니다.
+
+### 모양 (CSS)
 | 바꾸고 싶은 것 | 파일 |
 |---|---|
-| 문구 · 과정 · 원장 소개 · 소식 · 블로그 · FAQ · 사진 | data/site.js |
-| 지점 주소 · 전화 · 내신반 학교 · 지점 사진 · 지점 FAQ | data/branches.js |
-| 테마 · 인트로 · 슬라이드 속도 · 애니메이션 강도 · 실적 표시 (기본값) | data/site.js 의 review |
-| 색 | css/tokens.css (베이지 · 블랙 테마) |
+| 기본 색 · 글꼴 · 글자 크기 · 여백 값 | `css/base/tokens.css` |
+| 포인트 색 · 사직점 / 명지점 색 | `css/base/theme.css` |
+| 글자 · 섹션 제목 · PC 내용 폭 등 기본 | `css/base/base.css` |
+| 맨 위 메뉴(헤더) | `css/layout/header.css` |
+| 맨 아래 정보(푸터) | `css/layout/footer.css` |
+| 휴대폰 하단 전화 바 · PC 오른쪽 퀵메뉴 | `css/layout/mobile-bar.css` |
+| 첫 화면 슬라이드 (휴대폰 첫 화면 포함) | `css/components/hero-slider.css` |
+| 메인 첫 화면 브랜드 장 | `css/sections/hero-brand.css` |
+| 빨간 펜 밑줄 · 서명 '장' | `css/components/pen-signature.css` |
+| 시작 화면(인트로) | `css/components/intro.css` · `intro-effects.css` |
+| 버튼 | `css/components/button.css` |
+| 사진이 불러와질 때 나타나는 효과 | `css/components/image-load.css` |
+| 자주 묻는 질문 | `css/components/faq.css` |
+| 지점 카드 · 실적 · 수업 과정 · 학교 목록 · 원장 소개 · 공간 · 소식 · 상담 | `css/sections/` 안의 같은 이름 파일 |
+| 지점 페이지 | `css/pages/branch.css` |
+| 학원 소개 · 원장 인사말 | `css/pages/about.css` |
+| 강사 카드 | `css/pages/teacher.css` |
+| 학교 분석 · 공지 상세 · 모집 페이지 · 따라오는 탭 | `css/pages/subpage.css` · `landing.css` |
 
-사진: 각 항목의 `img: ""` 에 `assets/img/파일.jpg` 를 적으면 슬롯에 들어갑니다.
-검토 패널의 '문구 · 사진 자리 표시'를 켜면 각 슬롯 이름표(어느 항목을 고치면 되는지)가 보입니다.
+각 파일 안에서 PC 전용은 `@media (min-width: …)`, 휴대폰 전용은 `@media (max-width: …)` 묶음에 있습니다.
+휴대폰 기준은 600px · 760px · 960px입니다.
 
-## 시안 검토 패널 (원장님 컨펌용)
-화면 왼쪽 아래 '시안 검토': 테마(베이지/블랙), 인트로 효과·강도, 슬라이드 2·3·5초·멈춤, 애니메이션 끔·약·보통, 실적 보이기/숨기기, 자리 표시, 페이지 이동, 뒤로.
-바꾼 값은 그 브라우저에만 저장됩니다. 확정 값은 data/site.js 의 review 에 적습니다.
+### 동작 (JS)
+| 바꾸고 싶은 것 | 파일 |
+|---|---|
+| 메인 페이지에 무엇을 어떤 순서로 그릴지 | `js/pages/main.js` |
+| 지점 페이지 | `js/pages/branch.js` |
+| 학원 소개 · 학교 분석 · 공지 · 블로그 · 강사 | `js/pages/about.js` · `school.js` · `notice.js` · `news.js` · `teacher.js` |
+| 여러 페이지가 같이 쓰는 화면 부품 (수업 과정, 학교 목록, 질문 등) | `js/components/sections.js` |
+| 첫 화면 슬라이드 (넘김 간격, 자동 넘김) | `js/components/hero-slider.js` · 간격 값은 `data/site.js`의 `review.slideSeconds` |
+| 상담 신청서 | `js/components/consult.js` |
+| 시작 화면(인트로) | `js/components/intro.js` · `intro-effects.js` |
+| PC 퀵메뉴 | `js/components/quick-menu.js` |
+| 서명 '장' · 빨간 펜 | `js/components/pen-signature.js` |
+| 상세 페이지 탭 · '한눈에 보기' 카드 | `js/components/detail-page.js` |
+| 상담 칸 장쌤 캐릭터 | `js/components/consult-character.js` |
+| 질문 '더 보기' | `js/components/faq-more.js` |
+| 헤더 · 메뉴 · 지점 드롭다운 · 하단 바 · 등장 효과 | `js/core/layout.js` |
+| 주소 규칙 (/sajik/ 같은 공개 주소), 같은 페이지 칸 이동 | `js/core/links.js` |
+| 공통 도구 (전화 링크, 로고 등) | `js/core/utils.js` |
+| 아이콘 | `js/core/icons.js` |
 
-## 공개 전
-- data/site.js `review.panel = false` (검토 패널 끄기)
-- `consultEndpoint` 연결 (상담 신청 접수처)
-- [예시] · [확인 필요] 표시 내용 교체, 사진 넣기
-- 입시 실적 섹션 사용 여부 원장님 확인 (현재 '학원 소개'에 '입시 결과를 내걸지 않는 이유'가 있음)
+## 2. 꼭 지킬 규칙
 
-## 폴더
-css/ (tokens · base · components · hero-slider · results · branch · intro · intro-effects)
-js/ (settings · common · sections · hero-slider · consult · main · branch · teacher · intro · intro-effects · icons · review-panel)
-data/ (site.js · branches.js) · tools/ (make-branch-pages.py) · assets/img/
+1. **CSS 순서가 곧 우선순위입니다.** `css/main.css`의 `@import` 순서대로 적용되고, 아래에 있을수록 이깁니다.
+   - `base/theme.css`(색)는 항상 맨 마지막입니다.
+   - 새 CSS 파일을 만들면 `main.css`에 한 줄 추가해야 적용됩니다.
+2. **지점 페이지는 틀 하나로 만듭니다.** `sajik.html`, `myeongji.html`과 하위 페이지를 직접 고치지 말고 `branch.html`을 고친 뒤 아래를 실행합니다.
+   ```
+   python tools/make-branch-pages.py
+   ```
+3. **JS 파일 순서도 지킵니다.** 각 HTML 맨 아래의 순서는 아래와 같습니다. 새 JS 파일을 넣을 때도 이 순서를 따릅니다.
+   ```
+   core/icons → components/intro-effects → (intro) → core/utils → core/links → core/layout
+   → components/quick-menu → pen-signature → detail-page → consult-character → faq-more
+   → components/sections → hero-slider → consult → pages/… → dev/…
+   ```
+4. **글은 data 파일에서만 고칩니다.** HTML이나 JS에 문구를 직접 적지 않습니다.
+5. **비밀번호 · API 키는 어떤 파일에도 넣지 않습니다.**
 
-## 2026-11-26 추가
-- **school.html?s=학교코드** — 학교별 기출 분석 페이지. 내용은 `data/schools.js`. 지금은 진여고·명지중 2곳만 옮겼고, 나머지는 공개 직전에 `python3 tools/import-schools.py` 로 현재 홈페이지에서 가져옵니다. 옮긴 학교는 지점 페이지의 학교 목록에서 새 페이지로, 아직 안 옮긴 학교는 현재 홈페이지로 연결됩니다.
-- **notice.html** — 공지·소식 목록(지점/상태/종류 필터), `?b=sajik` 지점별, `?id=소식ID` 상세. 내용은 `data/site.js` 의 news. `until` 날짜가 지나면 자동으로 '마감'.
-- 지점 페이지: 정보 줄과 푸터에 **학원 등록번호 · 교습비(월) · 네이버 플레이스** 표시(교습비는 site.js fees 에서 그 지점 대상 학년만).
+## 3. 수정 → 확인 → 공개 순서
 
-## 2026-11-26 (2) 현재 홈페이지 + 리뉴얼 강점 합치기
-- **원본 로고**: `assets/img/logo-wide.png`(헤더), `logo-wide-dark.png`(어두운 배경·블랙 테마), `logo-full*.png`(세로형), `logo-emblem.png`, 파비콘, 공유 이미지 `og.jpg`. 원본 파일은 프로젝트 밖에 따로 보관.
-- **현재 홈페이지에서 옮긴 것**: 학원 소개 원문(`data/about.js` → about.html), 주요 안내 5건(공지 id = 현재 주소), 블로그 최신 글 10건(news.html), 사진 경로(/img/…), 검색용 제목·설명(site.js `seo`).
-- **주소 체계**: 시안은 파일 이름(sajik.html), 공개 때는 현재와 같은 주소(/sajik/, /school/코드/, /news/아이디/). 규칙은 `js/core/common.js` prettyHref 와 `tools/build-site.py` pretty_href 가 같습니다.
-- **공개용 빌드** `python3 tools/build-site.py` → `dist/`
-  - 글을 HTML 에 미리 채움(검색이 읽음) · 페이지별 제목/설명/대표 주소/공유 이미지/JSON-LD · sitemap.xml · robots.txt
-  - 검토 패널·내용 입력·demo 소식 제외, 남은 [예시]·확인 필요 표시 목록 출력
-  - `--old 현재홈페이지백업` 사진·포스터 복사, `--rss` 네이버 블로그 최신 글 자동 갱신
-- **학교 분석 21곳**: `python3 tools/import-schools.py` (현재 홈페이지 구조 2026-11-26 확인 완료) 실행 후 빌드.
+1. 고칠 파일을 수정합니다. 지점 틀을 고쳤다면 `python tools/make-branch-pages.py`를 실행합니다.
+2. 공개용 파일을 만듭니다.
+   ```
+   python tools/build-site.py --old <지금 홈페이지 백업 폴더>
+   ```
+   `dist/`에 공개용 사이트가 생깁니다. CSS는 한 파일로 합쳐지고, 검토 패널 같은 시안 전용 파일은 빠집니다.
+3. 미리 봅니다.
+   ```
+   py -m http.server 8000 -d dist
+   ```
+   그다음 http://localhost:8000/ 에서 PC와 휴대폰(개발자 도구의 휴대폰 보기)으로 확인합니다.
+4. 저장소의 `public/`을 `dist/` 내용으로, `src/`를 이 폴더 내용으로 바꾼 뒤 GitHub에 올립니다. Vercel이 1~2분 안에 dokdaejjang.kr에 반영합니다.
+5. 되돌리기: Vercel > dokdaejjang-site > Deployments에서 이전 배포를 고른 뒤 Instant Rollback을 누릅니다.
 
+## 4. 학교별 기출 분석 올리기
 
-## 2026-11-26 (3) 폴더 구조 정리
+1. `data/schools.js`에 학교 코드(예: `busangukjejung-sajik`)로 항목을 추가합니다. 기존 학교 항목을 복사해 내용만 바꾸면 됩니다.
+2. `data/branches.js`의 그 지점 `schools.high` 또는 `schools.mid` 목록에 `{ name: "학교 이름", url: "https://dokdaejjang.kr/school/학교코드/" }`를 추가합니다.
+3. 위 3번 순서대로 빌드하고 공개합니다. 주소는 `/school/학교코드/`입니다.
+
+## 5. 폴더
+
 ```
-index.html  about.html  sajik.html  myeongji.html  school.html  notice.html  news.html  teacher.html
-branch.html            지점 페이지 틀 (tools/make-branch-pages.py 로 sajik/myeongji 생성)
-content.html  intro-gallery.html   시안 검토 전용 (공개에서 제외)
+index.html  about.html  notice.html  news.html  school.html  teacher.html
+sajik*.html  myeongji*.html     지점 페이지 (branch.html 틀로 자동 생성)
+branch.html                     지점 페이지 틀
+admin.html  content.html  intro-gallery.html   작업용 화면 (공개 빌드에서 제외)
 
-css/
-  main.css             진입 파일: 모든 페이지가 이것 하나만 불러옴 (@import 순서 = 우선순위)
-  base/                tokens.css(색·글꼴·테마) · base.css(기본)
-  layout/              header · footer · mobile-bar
-  components/          button · slot-image · faq · notes · hero-slider · intro · intro-effects
-  sections/            hero-brand · branch-cards · courses · schools · principal · space · news-blog · consult · results
-  pages/               branch · subpage(학교 분석·공지) · about · teacher
-js/
-  core/                settings(검토 설정·내용 덮어쓰기) · icons · common(공통 동작·주소 규칙)
-  components/          sections(화면 부품 UI.*) · hero-slider · consult · intro · intro-effects
-  pages/               main · branch · school · notice · about · news · teacher
-  dev/                 review-panel · content-editor  (시안 전용, 공개 빌드에서 자동 제외)
-data/                  site · branches · schools · about  (문구·사진·숫자는 여기서만 고침)
-assets/img/            로고 · 파비콘 · 공유 이미지
-tools/                 build-site.py · import-schools.py · make-branch-pages.py
-dist/                  공개용 결과물 (build-site.py 가 만듦: CSS 한 파일로 합침, dev 제외)
+data/        글 · 숫자 · 사진 경로 (site · branches · schools · about)
+css/         main.css(진입) · base · layout · components · sections · pages
+js/          core(공통) · components(부품) · pages(페이지별) · dev(시안 전용) · admin
+assets/img/  로고 · 파비콘 · 사진 · 캐릭터
+tools/       build-site.py(공개용 빌드) · make-branch-pages.py(지점 페이지) · import-schools.py
+dist/        공개용 결과물 (build-site.py 가 만듦)
 ```
-- 스크립트 순서: data → js/core/settings(head) … 본문 끝: core/icons → components/intro-effects → core/common → components/* → pages/* → dev/*
 
-## 2026-11-26 (4) 지점 홈페이지 독립 · 하위 페이지 · 랜딩
-- 지점마다 홈 + 하위 5개: `/sajik/`, `/sajik/courses/`, `/sajik/schools/`, `/sajik/fees/`, `/sajik/notice/`, `/sajik/location/` (명지점 같음).
-  파일은 `branch.html` 틀을 고친 뒤 `python3 tools/make-branch-pages.py` 로 만듭니다. 하위 페이지 목록은 `data/branches.js` 의 `BRANCH_PAGES`.
-- 지점 홈 = 지점만의 랜딩: 첫 화면 '상담 신청' 버튼 + 핵심 정보(내신반 수·교습비·등록번호), 중간 상담 띠 2개, 맨 아래 상담 신청서.
-- 본원에서 지점으로 가는 링크는 새 창으로 열림 (`site.js` `branchNewTab`). 지점 안에서는 본원·다른 지점 링크가 하단에만 있음.
+## 6. 상담 신청 접수 (api/consult.js)
 
-## 2026-11-27 관리 화면 (admin.html) · 보안
-- `admin.html`: 로그인 없는 관리 화면. 공지·소식 / 학교별 기출 분석 / 자주 묻는 질문(메인·지점) / 교습비·시간표 / 지점 정보 / 블로그 / 강사 / 학원 소개 / 기본 문구·사진 / 고급(직접 편집) / 내보내기.
-  - 고친 내용은 그 브라우저에만 임시저장(localStorage `jdd_admin_draft`), 같은 브라우저로 홈페이지를 열면 미리보기로 보임. 다른 방문자에게는 원래 내용.
-  - 반영: 내보내기 → data 파일 zip 내려받기 → 프로젝트 `data/`에 덮어쓰기 → `python3 tools/build-site.py` → 업로드.
-  - 학교 분석·학원 소개 본문은 쓰기 쉬운 글 형식(## 섹션, ### 소제목, | 표 |, - 목록, 1) 제목 :: 내용, Q./A., > 인용, * 카드, ! 메모).
-- 보안
-  - 관리 화면은 공개 사이트를 바꿀 수 없음(서버 없음). 공개용 빌드에서는 기본으로 빠짐(`--with-admin` 이면 /jdd-admin/, 검색 제외).
-  - 불러오기는 코드를 실행하지 않고 관리 화면이 내보낸 데이터 형식만 읽음.
-  - 링크·이미지 주소는 http·https·전화·메일·내부 주소만 허용(관리 화면 저장 때 막고, 홈페이지 표시 때도 걸러냄).
-  - 상담 신청서: 숨은 칸 + 3초 이내 제출 무시(스팸 방지).
-  - 호스팅·FTP 계정은 2단계 인증, 데이터 파일에 비밀번호·API 키 금지, 상담 접수 시트는 담당자만 공유.
+- 저장소 맨 위 `api/consult.js`는 Vercel 서버 함수입니다. 신청서를 관리프로그램으로 넘깁니다.
+- 접속 키는 Vercel 환경변수 `SUPABASE_ANON_KEY`에만 둡니다. 코드에는 넣지 않습니다.
+
+## 7. 관리 화면 (admin.html)
+
+- 로그인 없는 내용 편집 화면입니다. 고친 내용은 그 브라우저에만 임시 저장됩니다.
+- 반영 순서: 내보내기 → data 파일을 내려받아 `data/`에 덮어쓰기 → 빌드 → 공개.
+- 공개 사이트에는 기본으로 들어가지 않습니다. `--with-admin`을 붙이면 `/jdd-admin/`에 검색 제외로 올라갑니다.
+- 상담 신청서는 숨은 칸과 3초 이내 제출 무시로 스팸을 막습니다.

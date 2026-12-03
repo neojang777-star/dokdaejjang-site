@@ -35,5 +35,28 @@
   .t-hero__grid { grid-template-columns: 1fr; } .t-hero .slot-img { max-width: 240px; }
   .t-table thead { display: none; } .t-table tr { display: block; padding: 0.7rem 0; border-bottom: 1px solid var(--line); } .t-table td { display: block; padding: 0.1rem 0; border: 0; }
 }
-/* 강사 사진이 없을 때 (2026-11-29) */
+/* 강사 사진이 없을 때 */
 .t-hero__grid:not(:has(.slot-img)) { grid-template-columns: 1fr; }
+
+/* ---------- 대표원장 강사 카드 ---------- */
+#teacher-grid:has(.teacher-solo:only-child) { grid-template-columns: 1fr; max-width: 920px; margin-inline: auto; }
+.teacher-card--solo { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); align-items: center; }
+.teacher-card--solo .slot-img { aspect-ratio: 4 / 5; height: 100%; }
+.teacher-card--solo .teacher-card__body { padding: clamp(1.4rem, 3vw, 2.4rem); }
+.teacher-card--solo .teacher-card__name { font-size: clamp(1.8rem, 1.3rem + 1.6vw, 2.4rem); font-weight: 900; letter-spacing: -0.03em; }
+.teacher-card--solo .teacher-card__name small { font-size: 0.5em; color: var(--brand-deep); margin-left: 0.3rem; }
+.teacher-card--solo .teacher-card__line { margin-top: 0.8rem; font-family: var(--font-serif); font-size: var(--fs-lg); color: var(--ink); line-height: 1.6; }
+.teacher-card__career { margin-top: 1rem; display: flex; flex-wrap: wrap; gap: 0.4rem; }
+.teacher-card__career li { padding: 0.3rem 0.7rem; border-radius: 999px; background: var(--surface-2); font-size: var(--fs-xs); font-weight: 800; }
+.teacher-card--solo .sig-line span { color: var(--brand-deep); }
+@media (max-width: 700px) { .teacher-card--solo { grid-template-columns: 1fr; } }
+.teacher-card__more { margin-top: 1.2rem; font-size: var(--fs-sm); font-weight: 800; color: var(--brand-deep); }
+
+/* ---------- 휴대폰 ---------- */
+@media (max-width: 600px) {
+  .teacher-card--solo { grid-template-columns: 110px minmax(0, 1fr); align-items: start; }
+  .teacher-card--solo .slot-img { aspect-ratio: 3 / 4; height: auto; border-radius: 12px; margin: 1rem 0 0 1rem; }
+  .teacher-card--solo .teacher-card__body { padding: 1rem; }
+  .teacher-card--solo .teacher-card__name { font-size: 1.5rem; }
+  .teacher-card--solo .teacher-card__line { font-size: var(--fs-sm); }
+}

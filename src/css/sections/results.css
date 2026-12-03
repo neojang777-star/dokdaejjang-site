@@ -198,7 +198,7 @@
 /* 검토 패널에서 '실적 숨기기' */
 .hide-results #results, .hide-results .hero-proof, .hide-results #proof { display: none !important; }
 
-/* 실적 기준: 대표원장 지도 이력 (2026-11-29) */
+/* 실적 기준: 대표원장 지도 이력 */
 .res-career { display: flex; align-items: center; gap: 1.2rem; max-width: 900px; margin: calc(-1 * clamp(1.5rem, 4vw, 3rem)) 0 clamp(2.5rem, 6vw, 4rem); padding: 1rem 1.2rem; border-radius: var(--radius); border: 1px solid var(--band-line); background: var(--band-card); }
 .res-career__photo { width: 76px; height: 76px; border-radius: 50%; object-fit: cover; object-position: center 20%; flex: none; }
 .res-career__kicker { font-size: var(--fs-xs); font-weight: 800; color: var(--accent-text); }
@@ -206,3 +206,21 @@
 .res-career__list { display: flex; flex-wrap: wrap; gap: 0.2rem 0; margin-top: 0.35rem; font-size: var(--fs-sm); color: var(--band-ink-2); }
 .res-career__list li + li::before { content: "·"; margin: 0 0.55rem; color: var(--brand); }
 @media (max-width: 560px) { .res-career { align-items: flex-start; } .res-career__photo { width: 60px; height: 60px; } }
+
+/* ---------- 실적 띠 한 줄 ---------- */
+.marquee { margin-block: clamp(2.5rem, 6vw, 4rem); }
+.marquee__row--a { transform: none; box-shadow: none; background: var(--brand); }
+.marquee__row--b { display: none; }
+.marquee__row { font-size: clamp(1rem, 0.85rem + 0.6vw, 1.35rem) !important; padding-block: 0.85rem !important; }
+.marquee__track { animation-duration: 70s !important; }
+.marquee__item::after { width: 0.3em; height: 0.3em; margin-left: 2.2rem; }
+.marquee__row--a .marquee__item::after { background: rgba(255, 255, 255, 0.7); }
+
+/* ---------- 숫자 칸 ---------- */
+.odo__num, .odo__digit, .odo__plus { flex: none; }
+.odo__digit { min-width: 0.6em; }
+
+/* ---------- 휴대폰 첫 화면 실적 설명 ---------- */
+@media (max-width: 760px) {
+  .hero-proof__label { font-size: 0.78rem !important; line-height: 1.35; }
+}

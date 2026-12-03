@@ -33,5 +33,13 @@
 .step p { margin-top: 0.3rem; font-size: var(--fs-sm); color: var(--ink-2); }
 @media (max-width: 860px) { .steps { grid-template-columns: 1fr 1fr; } }
 @media (max-width: 480px) { .steps { grid-template-columns: 1fr; } }
-/* 수업 사진이 없을 때는 글만 꽉 차게 (2026-11-29) */
+/* 수업 사진이 없을 때는 글만 꽉 차게 */
 @media (max-width: 900px) { .course:not(:has(.course__media)) { display: block; } }
+
+/* ---------- 휴대폰 입학 절차 ---------- */
+@media (max-width: 600px) {
+  /* 입학 절차: 2 × 2 */
+  .steps { grid-template-columns: 1fr 1fr !important; gap: 0.5rem; }
+  .step { padding: 0.9rem; }
+  .step p { font-size: 0.8rem; }
+}

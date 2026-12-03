@@ -1,0 +1,67 @@
+/* 포인트 색과 지점별 색. 다른 스타일보다 뒤에 불러와야 적용됩니다.
+   색 값: --accent2 (tokens.css · settings.js), 지점 색은 html[data-branch] 값.
+   지점 색 변수의 !important 는 settings.js 가 html 에 직접 넣는 값보다 우선하기 위해 필요합니다. */
+.eyebrow, .results .eyebrow, .more-link, .section-head__more,
+.course__level, .principal__role, .teacher-card__role, .t-hero__role, .t-section__title,
+.b-info__grid dt, .b-proof__kicker, .res-career__kicker, .branch-card__go,
+.doc-sub h3, .tbl tbody th, .faq-top__a { color: var(--accent2); }
+.school__tag, .chip--brand { color: var(--accent2); background: color-mix(in srgb, var(--accent2) 11%, transparent); }
+
+
+/* ---------- 지점 페이지 색 구분 ---------- */
+html[data-branch] {
+  /* 정리: 바탕은 흰색 + 연살구(본원과 같음), 지점 색은 굵은 띠 몇 곳에만 */
+  --bg-alt: var(--base-alt, #fff4ec);
+  --band: var(--base-band, #ffe9da);
+  --hero-bg: radial-gradient(70% 60% at 82% 28%, rgba(233, 85, 3, 0.14), transparent 70%), linear-gradient(180deg, #ffffff 0%, var(--base-alt, #fff4ec) 100%);   /* 메인과 같은 주황 빛 */
+}
+html[data-branch] .header { box-shadow: inset 0 4px 0 var(--accent2); }
+html[data-branch] .b-hero__title em { color: var(--accent2); }
+html[data-branch] .logo__branch { background: var(--accent2); color: #fff; border-color: var(--accent2); }
+html[data-branch] .b-info { background: #fff; border-top: 3px solid var(--accent2); }
+html[data-branch] .seg button[aria-pressed="true"] { background: var(--accent2); border-color: var(--accent2); color: #fff; }
+/* 본원 메인의 지점 카드도 각 지점 색 띠 */
+.branch-card[data-branch="sajik"] { --accent2: #f07f32; }
+.branch-card[data-branch="myeongji"] { --accent2: #1f3a5f; }
+.branch-card[data-branch] { border-top: 5px solid var(--accent2); }
+.branch-card[data-branch] .branch-card__name { color: var(--accent2); }
+
+/* ---------- 제목 핵심 단어 강조 ---------- */
+.section-title em, .p-hero__title em, .lp-title em { font-style: normal; color: var(--brand-deep); }
+
+/* ---------- 지점별 색 조합 ---------- */
+html[data-branch="myeongji"] {
+  --brand: #1f5f8b !important; --brand-btn: #1b5883 !important; --brand-btn-hover: #14466a !important; --brand-deep: #1a5580 !important; --brand-soft: #7db8e2 !important;
+  --accent2: #1f3a5f !important;
+  --bg: #ffffff !important; --base-alt: #f1f4f7 !important; --base-band: #e3e9ef !important;
+  --bg-alt: #f1f4f7 !important; --band: #e3e9ef !important;
+  --surface: #ffffff !important; --surface-2: #f3f6f9 !important;
+  --line: rgba(20, 40, 60, 0.12) !important;
+  --hero-bg: radial-gradient(70% 60% at 82% 28%, rgba(31, 95, 139, 0.14), transparent 70%), linear-gradient(180deg, #ffffff 0%, #eef2f6 100%) !important;
+  --header-solid: rgba(255, 255, 255, 0.95) !important;
+  --shadow: 0 14px 34px -18px rgba(20, 50, 80, 0.35) !important;
+}
+html[data-branch="sajik"] {
+  --brand: #ef7a2c !important; --brand-btn: #d9641a !important; --brand-btn-hover: #bb5212 !important; --brand-deep: #c25813 !important; --brand-soft: #ffb27a !important;
+  --accent2: #5b4637 !important;
+  --bg: #ffffff !important; --base-alt: #f6f3f0 !important; --base-band: #ece5de !important;
+  --bg-alt: #f6f3f0 !important; --band: #ece5de !important;
+  --surface: #ffffff !important; --surface-2: #f8f5f2 !important;
+  --line: rgba(60, 40, 25, 0.12) !important;
+  --hero-bg: radial-gradient(70% 60% at 82% 28%, rgba(239, 122, 44, 0.15), transparent 70%), linear-gradient(180deg, #ffffff 0%, #f4efe9 100%) !important;
+  --header-solid: rgba(255, 255, 255, 0.95) !important;
+}
+/* 실적 띠: 지점 색 그라데이션 */
+html[data-branch="myeongji"] .b-proof { background: radial-gradient(90% 120% at 85% 20%, #3a83b8 0%, #1f5f8b 50%, #163f61 100%); }
+html[data-branch="sajik"] .b-proof { background: radial-gradient(90% 120% at 85% 20%, #ffa25e 0%, #ef7a2c 50%, #cf5f15 100%); }
+/* 지점 이름 · 맨 위 띠 · 정보 줄 윗선은 지점 주색 */
+html[data-branch] .b-hero__title em { color: var(--brand); }
+html[data-branch] .header { box-shadow: inset 0 4px 0 var(--brand); }
+html[data-branch] .b-info { border-top-color: var(--brand); }
+html[data-branch] .logo__branch { background: var(--brand-btn); border-color: var(--brand-btn); }
+/* 본원 메인의 지점 카드도 같은 색 */
+.branch-card[data-branch="myeongji"] { --accent2: #1f5f8b; }
+.branch-card[data-branch="sajik"] { --accent2: #ef7a2c; }
+
+/* ---------- 명지점 홍보 슬라이드 ---------- */
+html[data-branch="myeongji"] .hero__slide--orange { background: #231815 !important; color: #fff; }

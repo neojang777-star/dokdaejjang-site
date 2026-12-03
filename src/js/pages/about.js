@@ -51,7 +51,7 @@
         <div id="consult-form"></div>
       </div>
     </section>`;
-  /* 2026-11-29: 메인과 같은 상담 칸 (두 지점 번호 + 신청서) */
+  /* 메인과 같은 상담 칸 (두 지점 번호 + 신청서) */
   const BB = window.BRANCHES;
   document.getElementById("consult-calls").innerHTML = Object.keys(BB).map((id) => UI.calls(BB[id].phones, BB[id].name)).join("") + UI.kakao(null, "call") + UI.replyNote();
   if (window.Consult) window.Consult.init(document.getElementById("consult-form"), {});

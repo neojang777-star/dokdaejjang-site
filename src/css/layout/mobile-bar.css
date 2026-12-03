@@ -13,11 +13,8 @@
   .mobile-bar a small { font-weight: 600; font-size: 0.68rem; opacity: 0.8; }
   .mobile-bar a.is-primary { background: var(--brand-btn); }
 }
-.fab { position: fixed; right: 1.5rem; bottom: 1.5rem; z-index: 90; box-shadow: var(--shadow); opacity: 0; transform: translateY(12px); pointer-events: none; transition: opacity 0.3s, transform 0.3s var(--ease); }
-.fab.is-visible { opacity: 1; transform: none; pointer-events: auto; }
-@media (max-width: 960px) { .fab { display: none; } }
 
-/* ---------- 오른쪽 퀵메뉴 (PC 전용, 2026-11-29) ---------- */
+/* ---------- 오른쪽 퀵메뉴 (PC 전용, ) ---------- */
 .qm { display: none; }
 @media (min-width: 961px) {
   .qm { position: fixed; right: 18px; top: 50%; transform: translateY(-50%); z-index: 60; display: flex; flex-direction: column; align-items: center; gap: 6px; }
@@ -29,9 +26,7 @@
   .qm__top { margin-top: 4px; width: 44px; height: 44px; border-radius: 50%; border: 0; background: var(--ink); color: #fff; display: grid; place-items: center; cursor: pointer; }
   .qm__top svg { width: 18px; height: 18px; transform: rotate(-90deg); }
 }
-/* 오른쪽 퀵메뉴가 생겨서 PC 둥근 상담 버튼은 숨김 (2026-11-29) */
-.fab { display: none !important; }
-/* 퀵메뉴 크기 (2026-11-29 재조정: '너무 작다' → 키움) */
+/* 퀵메뉴 크기 */
 @media (min-width: 961px) {
   .qm { right: 14px; gap: 8px; }
   .qm__item { width: 84px; padding: 0.85rem 0.3rem 0.75rem; border-radius: 16px; font-size: 0.86rem; font-weight: 700; gap: 0.35rem; letter-spacing: -0.02em; }

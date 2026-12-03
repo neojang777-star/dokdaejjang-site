@@ -27,7 +27,7 @@
     <div class="hero-proof__label">${esc(s.label)}</div></li>`).join("");
 
   /* 슬라이드: 진행 중인 소식만 */
-  /* 2번째 장: 대표원장 소개 (2026-11-29 원장님 모티브) — 사진 · 이력 · 실적 숫자 · 서명 */
+  /* 2번째 장: 대표원장 소개 — 사진 · 이력 · 실적 숫자 · 서명 */
   const P0 = S.principal, R0 = S.results || {};
   const principalSlide = {
     theme: "paper", badge: "장쌤 · " + P0.role + " 소개",
@@ -62,7 +62,7 @@
     const cols = String(s.value).split("").map((d) => `<span class="odo__digit"><span class="odo__strip" data-d="${d}">${Array.from({ length: 20 }, (_, i) => `<span>${i % 10}</span>`).join("")}</span></span>`).join("");
     return `<div class="odo"><div class="odo__num" aria-label="${fmt(s.value)}${s.plus ? " 이상" : ""} ${esc(s.suffix)}">${cols}${s.plus ? '<span class="odo__plus">+</span>' : ""}<span class="odo__unit">${esc(s.suffix)}</span></div><div class="odo__label">${esc(s.label)}</div></div>`;
   }).join("");
-  /* 2026-11-29: 두 줄 기울어진 띠 → 한 줄 반듯한 띠 (두 줄 내용을 합쳐서) */
+  /* 두 줄 기울어진 띠 → 한 줄 반듯한 띠 (두 줄 내용을 합쳐서) */
   $("#marquee").innerHTML = [[].concat(...(R.marquee || []))].map((row, i) => {
     const items = row.map((t) => `<span class="marquee__item">${esc(t)}</span>`).join("");
     return `<div class="marquee__row marquee__row--${i ? "b" : "a"}" aria-hidden="${i ? "true" : "false"}"><div class="marquee__track">${items}${items}</div></div>`;
@@ -106,7 +106,7 @@
   $("#news-box").innerHTML = UI.newsBlog(S.news, S.blog, { places: ids.map((id) => ({ label: B[id].name, url: B[id].place })) });
 
   /* ---------- 강사 ---------- */
-  /* 강사 소개: 2026-11-29 '원장님만' — 대표원장 카드 하나 (다른 강사는 data/site.js teachers 에서 published 로 켜면 뒤에 붙음) */
+  /* 강사 소개: '원장님만' — 대표원장 카드 하나 (다른 강사는 data/site.js teachers 에서 published 로 켜면 뒤에 붙음) */
   const PP = S.principal, base = window.PROD ? "/" : "";
   const solo = `<li class="teacher-solo"><a class="teacher-card teacher-card--solo reveal" href="about.html#sec-1">
       ${UI.slotImg(PP.img, PP.role + " " + PP.name + " 사진", "", "사진 · principal.img")}
@@ -119,9 +119,6 @@
       </div></a></li>`;
   const pub = S.teachers.filter((t) => t.published && !/\[예시\]/.test(t.name));
   $("#teacher-grid").innerHTML = solo + (pub.length ? UI.teachers(pub) : "");
-
-  /* ---------- 자주 묻는 질문 ---------- */
-  if ($("#faq-box")) UI.faq($("#faq-box"), S.faq, S.faqCategories);   // 메인 FAQ 칸은 2026-11-29 삭제
 
   /* ---------- 상담 ---------- */
   $("#consult-calls").innerHTML = ids.map((id) => UI.calls(B[id].phones, B[id].name)).join("") + UI.kakao(null, "call") + UI.replyNote();

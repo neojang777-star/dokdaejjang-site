@@ -13,6 +13,12 @@
   .space-item .slot-img { aspect-ratio: 4 / 3; height: auto; }
   .space-video { aspect-ratio: 16 / 9; }
 }
-/* 사진 7장 (본원 메인): 첫 사진(사직점 외관, 세로)을 크게 — 4칸 × 2줄 (2026-11-29) */
+/* 사진 7장 (본원 메인): 첫 사진(사직점 외관, 세로)을 크게 — 4칸 × 2줄 */
 .space-grid[data-n="7"] { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 .space-grid[data-n="7"] .space-item:first-child { grid-row: span 2; }
+
+/* ---------- 휴대폰 공간 사진 ---------- */
+@media (max-width: 600px) {
+  /* 공간 사진: 두 줄 격자 */
+  .space-grid { grid-auto-rows: 150px !important; }
+}

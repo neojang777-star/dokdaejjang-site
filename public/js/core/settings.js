@@ -50,7 +50,7 @@
   if (window.PROD && window.SITE) {
     window.SITE.review = Object.assign({}, window.SITE.review, { panel: false });
     window.SITE.news = (window.SITE.news || []).filter((n) => !n.demo);
-    /* 공개 화면에는 [예시] · [확인 필요] 임시 내용을 내보내지 않습니다 (2026-11-29 배포 준비).
+    /* 공개 화면에는 [예시] · [확인 필요] 임시 내용을 내보내지 않습니다.
        관리 화면에서 실제 내용을 넣으면 그때부터 자동으로 보입니다. */
     const S = window.SITE, BR = window.BRANCHES || {};
     /* 공개 주소는 /sajik/ 처럼 폴더 모양이라, 데이터 속 'assets/…' 사진 경로를 '/assets/…' 로 바꿉니다 */
@@ -72,7 +72,7 @@
   if (window.RSS_BLOG && window.SITE) window.SITE.blog = window.RSS_BLOG;
 })();
 
-/* ---------- 두 번째 포인트 색 후보 20가지 (2026-11-29) ----------
+/* ---------- 두 번째 포인트 색 후보 20가지 ----------
    1순위 바탕 = 베이지 · 주요 포인트 = 장독 주황 · 두 번째 포인트 = 아래에서 하나 · 나머지 = 검정(먹색)
    두 번째 포인트는 작은 이름표(섹션 머리글 · 과정 이름 · 학교 태그 · '자세히 보기' 링크 · 표 머리)에 쓰입니다.
    확정하면 data/site.js 의 review.accent2 에 번호를 적으세요. */
@@ -84,7 +84,7 @@ window.ACCENT2 = [
   ["17", "가지", "#4b2e5e"], ["18", "먹청", "#26414b"], ["19", "회청", "#465868"], ["20", "먹회색", "#4a4440"],
   ["21", "연주황 (사직점)", "#f07f32"]
 ];
-/* ---------- 바탕색 후보 30가지 (2026-11-29) — 베이지만이 아니라 여러 계열 ----------
+/* ---------- 바탕색 후보 30가지 — 베이지만이 아니라 여러 계열 ----------
    확정하면 data/site.js 의 review.bg 에 번호를 적으세요. 27 = 지금 베이지 (비교용) */
 window.BG30 = [
   ["01", "순백", "#ffffff"], ["02", "연회색", "#f2f3f5"], ["03", "은회색", "#e4e7eb"], ["04", "하늘", "#e6f2fb"], ["05", "맑은 하늘", "#d3eaf8"],
@@ -93,7 +93,7 @@ window.BG30 = [
   ["16", "연두", "#eef7dc"], ["17", "연녹", "#dff1de"], ["18", "민트", "#dcf3eb"], ["19", "청록", "#d5ecea"], ["20", "세이지", "#e3eade"],
   ["21", "올리브", "#e9ead3"], ["22", "청자", "#dbe9e5"], ["23", "회청", "#e1e7ed"], ["24", "남색 회", "#d9e0ea"], ["25", "웜그레이", "#ece8e5"],
   ["26", "연자주", "#f0e2eb"], ["27", "베이지 (지금)", "#f8f2e9"], ["28", "카키", "#e7e3d1"], ["29", "연대추", "#f3dedb"], ["30", "겨자", "#f5e8bd"],
-  ["31", "순백 + 연살구 칸", "#ffffff"]   /* 2026-11-29 기본: 흰 바탕 + 번갈아 칸만 연살구 (이투스247 방식) */
+  ["31", "순백 + 연살구 칸", "#ffffff"]   /* 기본: 흰 바탕 + 번갈아 칸만 연살구  */
 ];
 (function () {
   const KEY = "jdd_review";
@@ -101,7 +101,7 @@ window.BG30 = [
     (window.SITE && window.SITE.review) || {});
   let saved = {};
   if (base.panel) { try { saved = JSON.parse(localStorage.getItem(KEY) || "{}"); } catch (e) {} }
-  /* 색은 2026-11-29 확정: 예전에 검토 패널에서 눌러 저장된 바탕색 · 포인트색 · 테마는 쓰지 않음 */
+  /* 색은 확정: 예전에 검토 패널에서 눌러 저장된 바탕색 · 포인트색 · 테마는 쓰지 않음 */
   delete saved.bg; delete saved.accent2; delete saved.theme;
   const s = Object.assign({}, base, saved);
   /* 두 번째 포인트 색은 사이트마다 따로 (본원 main · 사직점 sajik · 명지점 myeongji) */
@@ -112,7 +112,7 @@ window.BG30 = [
 
   function apply() {
     const h = document.documentElement;
-    h.dataset.theme = "beige";   /* 블랙 테마는 2026-11-29 원장님 의견으로 사용 안 함 */
+    h.dataset.theme = "beige";   /* 블랙 테마는 의견으로 사용 안 함 */
     const a2 = (window.ACCENT2.find((c) => c[0] === String(s.accent2[window.SITE_KEY])) || window.ACCENT2[0])[2];
     h.style.setProperty("--accent2", a2);
     /* 바탕색: 한 가지 색에서 번갈아 칸 · 띠 · 첫 화면 · 머리 띠 색을 만듭니다 */

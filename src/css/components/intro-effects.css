@@ -97,7 +97,7 @@
 .fx-portrait .fx-word { font-size: calc(var(--u) * 11); }
 .fx-portrait .fx-ball { width: calc(var(--u) * 13); font-size: calc(var(--u) * 6.5); }
 
-/* ---------- 12 키노트 (PPT 스타일, 2026-11-29) ---------- */
+/* ---------- 12 키노트 (PPT 스타일, ) ---------- */
 .kn-slide { position: absolute; inset: 0; z-index: 2; display: grid; place-items: center; text-align: center; color: #231815; }
 .kn-line { overflow: hidden; padding: 0.06em 0.1em; }
 .kn-line > span { display: block; font-family: var(--font-sans); font-weight: 900; letter-spacing: -0.05em; font-size: calc(var(--u) * 17); line-height: 1.1; white-space: nowrap; }
@@ -119,7 +119,7 @@
 .fx-portrait .kn-card.is-main { grid-row: auto; }
 .fx-portrait .kn-card span { font-size: calc(var(--u) * 3.4); }
 
-/* 2026-12-03 휴대폰 시작 화면 버벅임 줄이기: 시작 화면이 도는 동안 뒤의 본문은 계산 · 그리기 생략, 번짐 효과 가볍게 */
+/* 휴대폰 시작 화면 버벅임 줄이기: 시작 화면이 도는 동안 뒤의 본문은 계산 · 그리기 생략, 번짐 효과 가볍게 */
 @media (max-width: 760px) {
   body.is-intro > main, body.is-intro > footer { content-visibility: hidden; }
   .fx-face { filter: none; }

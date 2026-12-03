@@ -66,7 +66,7 @@ window.HeroSlider = { init(promos) {
   const slides = [...track.children];
   const N = slides.length;
   slides.forEach((s, i) => s.setAttribute("aria-label", `${i + 1} / ${N}`));
-  hero.classList.toggle("is-single", N <= 1);   /* 2026-11-29 한 장뿐이면 01/01 · 멈춤 · 화살표 숨김 */
+  hero.classList.toggle("is-single", N <= 1);   /* 한 장뿐이면 01/01 · 멈춤 · 화살표 숨김 */
 
   /* ---------- 점 · 숫자 ---------- */
   const dots = document.getElementById("hero-dots");
@@ -84,7 +84,15 @@ window.HeroSlider = { init(promos) {
     count.innerHTML = `<b>${String(i + 1).padStart(2, "0")}</b> / ${String(N).padStart(2, "0")}`;
     applyTone();
     restartBar();
+    fitHeight();
   }
+  /* 휴대폰: 슬라이드마다 내용 높이가 달라 짧은 슬라이드 아래가 비어 보이므로, 보이는 슬라이드 높이에 맞춤 */
+  const phone = window.matchMedia("(max-width: 600px)");
+  function fitHeight() {
+    track.style.height = phone.matches && N > 1 ? slides[cur].offsetHeight + "px" : "";
+  }
+  phone.addEventListener("change", fitHeight);
+  window.addEventListener("load", fitHeight);
   /* 슬라이드 밝기에 맞춰 헤더 · 조작부 글씨색 (브랜드 화면은 테마를 따름) */
   function applyTone() {
     const t = slides[cur].dataset.theme;
@@ -114,7 +122,7 @@ window.HeroSlider = { init(promos) {
     if (e.key === "ArrowRight") { e.preventDefault(); go(cur + 1); }
     if (e.key === "ArrowLeft") { e.preventDefault(); go(cur - 1); }
   });
-  window.addEventListener("resize", () => track.scrollTo({ left: slides[cur].offsetLeft, behavior: "auto" }));
+  window.addEventListener("resize", () => { track.scrollTo({ left: slides[cur].offsetLeft, behavior: "auto" }); fitHeight(); });
 
   /* ---------- 자동 넘김 ---------- */
   const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;

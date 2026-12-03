@@ -10,8 +10,8 @@
     return;
   }
   const b = B[d.branch];
-  /* 2026-12-02 원장님: 본원 메인에서 누르면 본원 모양, 지점 페이지에서 누르면 그 지점 모양
-     (누른 곳은 common.js 가 sessionStorage 'jdd_school_from' 에 학교별로 남김 · 새로고침/뒤로가기도 유지) */
+  /* 본원 메인에서 누르면 본원 모양, 지점 페이지에서 누르면 그 지점 모양
+     (누른 곳은 js/core/links.js 가 sessionStorage 'jdd_school_from' 에 학교별로 남김 · 새로고침/뒤로가기도 유지) */
   let from = "main";
   try { from = (JSON.parse(sessionStorage.getItem("jdd_school_from") || "{}")[slug]) || "main"; } catch (e) {}
   const inBranch = b && from === b.id;

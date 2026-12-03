@@ -13,7 +13,7 @@
   if (!intro || !window.IntroFX) return;
 
   const params = new URLSearchParams(location.search);
-  /* 2026-11-29 원장님 요청: 밖에서 홈페이지로 새로 들어올 때마다 재생
+  /* 요청: 밖에서 홈페이지로 새로 들어올 때마다 재생
      (주소 입력 · 즐겨찾기 · 네이버/카톡 링크 · 다른 사이트에 갔다가 다시 들어옴 → 재생)
      사이트 안에서 메뉴 · 로고로 이동, 새로고침, 뒤로가기 → 재생 안 함 */
   const force = params.get("intro") === "1" || params.has("fx");
@@ -32,7 +32,7 @@
   const stage = intro.querySelector(".intro__stage");
   const effect = reduced ? IntroFX.reduced : IntroFX.get(params.get("fx") || R.introEffect || 1);
   const theme = document.documentElement.dataset.theme;
-  /* 휴대폰: 3D 겹 수를 줄이고, 슬로건 글꼴이 도착한 뒤 시작 (도중에 글꼴이 바뀌며 멈칫하던 문제, 2026-12-03) */
+  /* 휴대폰: 3D 겹 수를 줄이고, 슬로건 글꼴이 도착한 뒤 시작 (도중에 글꼴이 바뀌며 멈칫하던 문제) */
   const lite = window.matchMedia("(max-width: 760px)").matches;
 
   let done = false, timer = 0;

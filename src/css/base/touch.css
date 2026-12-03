@@ -1,0 +1,6 @@
+/* 휴대폰에서 작은 글자 링크의 누르는 범위를 넓힘 (모양은 그대로).
+   다른 링크 여백 규칙보다 뒤에 와야 하므로 main.css 끝쪽에서 불러옵니다. */
+@media (max-width: 760px) {
+  .crumb a, .more-link, .b-proof__note a, .b-hero__tel a, .b-loc a[href^="tel:"] { display: inline-block; padding-block: 0.6rem; margin-block: -0.6rem; }
+  .crumb { line-height: 2; }
+}

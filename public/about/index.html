@@ -67,7 +67,7 @@
       <div class="container">
         <div class="greeting">
           <div class="greeting__side reveal">
-            <div class="slot-img has-img greeting__photo" data-slot="사진 · principal.img"><img src="/assets/img/photos/principal.webp" alt="대표원장 장양우" loading="lazy" onerror="var w=this.closest('.space-item')||this.parentNode;w.remove()"></div>
+            <div class="slot-img has-img greeting__photo" data-slot="사진 · principal.img"><img src="/assets/img/photos/principal.webp" alt="대표원장 장양우" loading="lazy" onerror="var w=this.closest('.space-item')||this.parentNode;w.remove()" class="is-loaded"></div>
             <p class="greeting__role">장독대국어논술학원 대표원장 장양우</p>
             <ul class="greeting__career"><li>장독대국어 16년차</li><li>부산일보 수능 해설위원</li><li>전 서전학원 국어과 총책임자</li></ul>
           </div>
@@ -89,7 +89,7 @@
     </section>
     <section class="section section--band" id="consult">
       <div class="container consult">
-        <div><div class="consult__head"><figure class="consult__char"><img src="/assets/img/char/jangssam-think.webp" alt="생각하는 장쌤 캐릭터" width="600" height="791"></figure><div><span class="eyebrow">상담 신청</span><h2 class="section-title">고민만 들고 <em class="pen-u">오세요</em></h2><p class="section-lead">연락처만 남기시면 지점에서 바로 연락드립니다.</p></div></div>
+        <div><div class="consult__head"><figure class="consult__char"><img src="/assets/img/char/jangssam-think.webp" alt="생각하는 장쌤 캐릭터" width="600" height="791" class="is-loaded"></figure><div><span class="eyebrow">상담 신청</span><h2 class="section-title">고민만 들고 <em class="pen-u">오세요</em></h2><p class="section-lead">연락처만 남기시면 지점에서 바로 연락드립니다.</p></div></div>
           
           
           
@@ -137,13 +137,20 @@
       </div>
     </section></main>
   <footer class="footer"><div class="container"><div class="footer__grid" id="footer-grid">
-    <div><a class="logo" href="/"><img class="logo__img logo__img--only" src="/assets/img/logo-wide-dark.png" alt="장쌤이랑 독하게 공부해 대학가자 장독대국어논술학원" width="659" height="160"></a>
+    <div><a class="logo" href="/"><img class="logo__img logo__img--only is-loaded" src="/assets/img/logo-wide-dark.png" alt="장쌤이랑 독하게 공부해 대학가자 장독대국어논술학원" width="659" height="160"></a>
       <p style="margin-top:1rem">장쌤이랑 독하게 공부해 대학가자</p>
       <div class="footer__links"><a href="/about/">학원 소개</a><a href="/notice/">공지 · 소식</a><a href="/news/">블로그</a></div></div>
     <div><h4><a href="/sajik/">장독대국어논술학원 사직점</a></h4><p>부산광역시 연제구 종합운동장로 26, 대운빌딩 2층·8층</p><p>중고등 상담 051-504-3578</p><p>초등 상담 051-505-3578</p><p>학원 등록번호 제5621호</p><p>교습비(월) 초등 18만 원 · 중등 23만 원 · 고등A 30만 원 · 고등B 35만 원</p><p><a href="https://naver.me/x52o7zCa" target="_blank" rel="noopener">네이버 플레이스 →</a></p></div><div><h4><a href="/myeongji/">장독대국어논술학원 명지점</a></h4><p>부산광역시 강서구 명지국제8로 271, 8층</p><p>초중고 상담 051-207-3578</p><p>학원 등록번호 제3155호</p><p>교습비(월) 초등 18만 원 · 중등 23만 원 · 고등A 30만 원 · 고등B 35만 원</p><p><a href="https://naver.me/5OlcDngS" target="_blank" rel="noopener">네이버 플레이스 →</a></p></div></div><p class="footer__copy">© <span data-year></span> 장독대국어논술학원. All rights reserved.</p></div></footer>
   <script src="/js/core/icons.js"></script>
   <script src="/js/components/intro-effects.js"></script>
-  <script src="/js/core/common.js"></script>
+  <script src="/js/core/utils.js"></script>
+  <script src="/js/core/links.js"></script>
+  <script src="/js/core/layout.js"></script>
+  <script src="/js/components/quick-menu.js"></script>
+  <script src="/js/components/pen-signature.js"></script>
+  <script src="/js/components/detail-page.js"></script>
+  <script src="/js/components/consult-character.js"></script>
+  <script src="/js/components/faq-more.js"></script>
   <script src="/js/components/sections.js"></script>
   <script src="/js/components/consult.js"></script>
   <script src="/js/pages/about.js"></script>

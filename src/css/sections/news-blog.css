@@ -19,3 +19,8 @@
 .channel-btn i { font-style: normal; width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; background: #03c75a; color: #fff; font-weight: 900; font-size: 0.8rem; }
 .channel-btn i.k { background: #fee500; color: #191919; }
 @media (max-width: 860px) { .news-blog { grid-template-columns: 1fr; } }
+
+/* ---------- 휴대폰 소식 상태 ---------- */
+@media (max-width: 760px) {
+  .news-item__status { font-size: 0.78rem !important; }
+}

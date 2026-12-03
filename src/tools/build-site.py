@@ -41,7 +41,7 @@ def load_js(path, var):
     return json.loads(out.stdout)
 
 
-# ---------- 주소 바꾸기 (js/core/common.js 의 prettyHref 와 같은 규칙) ----------
+# ---------- 주소 바꾸기 (js/core/links.js 의 prettyHref 와 같은 규칙) ----------
 def pretty_href(h):
     if not h or re.match(r"^(#|https?:|tel:|mailto:|/|data:|javascript:)", h):
         return h

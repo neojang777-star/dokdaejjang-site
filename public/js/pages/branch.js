@@ -28,7 +28,7 @@
   $("#b-area").textContent = b.area;
   $("#b-eyebrow").textContent = b.tagline;
   $("#b-title").innerHTML = `장독대 <em>${esc(b.name)}</em>`;
-  /* 첫 화면은 핵심만 (2026-11-29): 긴 소개문 대신 학년별 핵심 3가지를 크게 — 원문 b.lead 는 data 에 그대로 */
+  /* 첫 화면은 핵심만: 긴 소개문 대신 학년별 핵심 3가지를 크게 — 원문 b.lead 는 data 에 그대로 */
   $("#b-lead").innerHTML = `<span class="b-hero__chips">${b.divisions.map((d) => { const c = (S.courses || []).find((x) => x.id === d.course); return `<span><b>${esc(d.name)}</b>${c ? esc(c.title) : ""}</span>`; }).join("")}</span>`;
   /* 랜딩: 상담 신청을 맨 앞에, 그다음 전화 · 카카오 · 플레이스 */
   if (b.heroImg && has("#b-photo")) {   /* 지점 첫 화면 사진 (data/branches.js heroImg) */
@@ -36,7 +36,7 @@
     $("#b-photo").hidden = false; $("#b-photo").closest(".b-hero").classList.add("has-photo");
   }
   /* 첫 화면은 단순하게: 상담 신청 + 전화만 (카카오 · 플레이스 · 교습비는 바로 아래 정보 줄과 오시는 길에 있음) */
-  /* 2026-11-29 UX: 주 버튼은 하나(상담 신청), 전화는 그 아래 한 줄 글자 링크로 */
+  /* UX: 주 버튼은 하나(상담 신청), 전화는 그 아래 한 줄 글자 링크로 */
   $("#b-cta").innerHTML = `<a class="btn btn--primary btn--lg" href="#consult">${esc(b.name)} 상담 신청</a>`
     + `<p class="b-hero__tel">${I.phone}${b.phones.map((p) => `<a href="${window.telHref(p.number)}"><span>${esc(p.label.replace(" 상담", ""))}</span> ${esc(p.number)}</a>`).join("<i>·</i>")}</p>`;
   const nSch = (b.schools.high || []).length + (b.schools.mid || []).length;
@@ -149,7 +149,7 @@
   /* ---------- 자주 묻는 질문 ---------- */
   if (has("#faq-box")) {
   $("#faq-title").innerHTML = `${esc(b.name)}에 <em>자주 묻는 질문</em>`;
-  UI.faq($("#faq-box"), b.faq.concat(S.faq.filter((f) => (f.cat !== "join" || f.q.includes("입학")) && f.q !== "학교별 내신반이 있나요?" /* 지점 질문과 겹쳐 2026-11-29 뺌 */)).map((f) => Object.assign({ cat: "all" }, f, { top: false })));
+  UI.faq($("#faq-box"), b.faq.concat(S.faq.filter((f) => (f.cat !== "join" || f.q.includes("입학")) && f.q !== "학교별 내신반이 있나요?" /* 지점 질문과 겹쳐 뺌 */)).map((f) => Object.assign({ cat: "all" }, f, { top: false })));
   }
 
   /* ---------- 실적 띠 (대표원장 지도 이력 기준) ---------- */

@@ -23,3 +23,6 @@
 .faq-item__long { padding: 0.3rem 0.25rem 1.3rem 2.3rem; color: var(--ink-2); font-size: var(--fs-sm); }
 mark { background: color-mix(in srgb, var(--brand) 25%, transparent); color: inherit; border-radius: 2px; }
 @media (max-width: 860px) { .faq-top { grid-template-columns: 1fr; } }
+
+/* ---------- 질문 더 보기 ---------- */
+.faq-more { display: flex; margin: 1.4rem auto 0; }

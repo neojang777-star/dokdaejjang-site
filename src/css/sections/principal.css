@@ -13,3 +13,9 @@
 .principle__sub { font-weight: 800; }
 .principle p { margin-top: 0.6rem; font-size: var(--fs-sm); color: var(--ink-2); }
 @media (max-width: 860px) { .principal { grid-template-columns: 1fr; } .principal__photo { max-width: 320px; } .principles { grid-template-columns: 1fr; } }
+
+/* ---------- 휴대폰 원장 사진 ---------- */
+@media (max-width: 600px) {
+  /* 원장 사진: 크게 두 번 나오지 않게 작고 가운데로 */
+  .principal__photo { max-width: 200px; margin-inline: auto; }
+}
