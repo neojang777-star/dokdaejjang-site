@@ -29,6 +29,7 @@
   <script src="/data/site.js"></script>
   <script src="/data/branches.js"></script>
   <script src="/data/schools.js"></script>
+  <script src="/js/core/news-status.js"></script>
   <script src="/js/core/settings.js"></script>
   <script>document.documentElement.classList.add("js-anim");</script>
 </head>
@@ -126,7 +127,7 @@
       <div class="form__step">
         <h3 class="form__title">1. 지점과 학년</h3>
         <input type="hidden" name="branch" value="myeongji">
-          <p class="chip chip--brand" style="margin-bottom:1rem">장독대국어논술학원 명지점 상담</p>
+          <p class="chip chip--brand form__branch">장독대국어논술학원 명지점 상담</p>
         <fieldset class="field"><legend>학생 학년 *</legend>
           <div class="option-grid"><label class="option"><input type="radio" name="grade" value="초등" data-lv="elem"><span>초등</span></label><label class="option"><input type="radio" name="grade" value="중1·2" data-lv="mid"><span>중1·2</span></label><label class="option"><input type="radio" name="grade" value="중3" data-lv="mid"><span>중3</span></label><label class="option"><input type="radio" name="grade" value="고1" data-lv="high"><span>고1</span></label><label class="option"><input type="radio" name="grade" value="고2" data-lv="high"><span>고2</span></label><label class="option"><input type="radio" name="grade" value="고3·N수" data-lv="high"><span>고3·N수</span></label></div>
           <p class="field__error" data-err="grade"></p></fieldset>
@@ -137,18 +138,26 @@
       </div>
       <div class="form__step" hidden="">
         <h3 class="form__title">2. 연락받을 정보</h3>
-        <div class="field"><label for="f-name-myeongji">보호자(또는 학생) 성함 *</label><input type="text" id="f-name-myeongji" name="name" autocomplete="name"><p class="field__error" data-err="name"></p></div>
+        <div class="field"><label for="f-name-myeongji">신청자 성함 *</label><p class="field__hint" id="f-name-hint-myeongji">만 14세 미만 학생은 보호자 이름으로 신청해 주세요.</p><input type="text" id="f-name-myeongji" name="name" autocomplete="name" aria-describedby="f-name-hint-myeongji"><p class="field__error" data-err="name"></p></div>
         <div class="field"><label for="f-phone-myeongji">휴대폰 번호 *</label><input type="tel" id="f-phone-myeongji" name="phone" inputmode="numeric" autocomplete="tel" placeholder="010-0000-0000"><p class="field__error" data-err="phone"></p></div>
         <div class="field"><label for="f-time-myeongji">연락 편한 시간</label><select id="f-time-myeongji" name="time"><option>상관없음</option><option>오후 (15–18시)</option><option>저녁 (18–21시)</option><option>주말</option></select></div>
         <div class="field"><label for="f-msg-myeongji">궁금한 점 (선택)</label><textarea id="f-msg-myeongji" name="message" placeholder="아이의 현재 상황이나 궁금한 점을 편하게 적어 주세요."></textarea></div>
-        <div class="field"><label class="consent"><input type="checkbox" name="agree" value="동의"><span>개인정보 수집·이용에 동의합니다. (필수)
-          <details><summary>자세히 보기</summary>수집 항목: 성함, 연락처, 학생 학년·학교, 문의 내용 / 이용 목적: 상담 안내 연락 / 보유 기간: 상담 완료 후 지체 없이 파기 (관계 법령에 따라 보관이 필요한 경우 그 기간 동안 보관)</details></span></label>
+        <div class="field"><label class="consent"><input type="checkbox" name="agree" value="동의"><span>[필수] 개인정보 수집·이용에 동의합니다.</span></label>
+          <details class="consent__detail"><summary>동의 내용 보기</summary>
+            <dl>
+              <div><dt>수집 항목</dt><dd>필수: 보호자(또는 만 14세 이상 학생) 성함, 휴대폰 번호, 상담 지점, 학생 학년 · 선택: 관심 과정, 학교, 연락 편한 시간, 문의 내용</dd></div>
+              <div><dt>이용 목적</dt><dd>상담 신청 확인과 상담 안내 연락</dd></div>
+              <div><dt>보유 기간</dt><dd>상담이 끝나면 지체 없이 파기합니다. 상담이 이루어지지 않은 신청도 신청일로부터 1년이 지나면 파기합니다.</dd></div>
+              <div><dt>동의 거부</dt><dd>동의하지 않으실 수 있습니다. 동의하지 않으면 온라인 신청은 할 수 없으며, 전화 상담은 그대로 이용하실 수 있습니다.</dd></div>
+            </dl>
+            <a class="more-link" href="/privacy/">개인정보처리방침 전체 보기</a>
+          </details>
           <p class="field__error" data-err="agree"></p></div>
         <div class="form__nav"><button class="btn btn--ghost" type="button" data-prev="">이전</button><button class="btn btn--primary" type="submit">상담 신청하기</button></div>
         <div class="form__reply"></div>
       </div>
     </form>
-    <div class="form form__done" hidden="" role="status"><div class="form__done-icon"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg></div><h3 class="form__title">신청이 접수되었습니다</h3><p data-done-msg=""></p><p data-done-call="" style="margin-top:1rem"></p></div></div>
+    <div class="form form__done" hidden="" role="status"><div class="form__done-icon"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg></div><h3 class="form__title">신청이 접수되었습니다</h3><p data-done-msg=""></p><p class="form__done-call" data-done-call=""></p></div></div>
       </div>
     </section>
   </main>
@@ -158,7 +167,7 @@
       <div class="footer__grid" id="footer-grid">
     <div><a class="logo" href="/"><img class="logo__img logo__img--only is-loaded" src="/assets/img/logo-wide-dark.png" alt="장쌤이랑 독하게 공부해 대학가자 장독대국어논술학원" width="659" height="160"><span class="logo__branch">명지점</span></a>
       <p style="margin-top:1rem">장쌤이랑 독하게 공부해 대학가자</p>
-      <div class="footer__links"><a href="/">본원 홈</a><a href="https://blog.naver.com/dokdaejjang" target="_blank" rel="noopener">네이버 블로그</a><a href="https://naver.me/5OlcDngS" target="_blank" rel="noopener">네이버 플레이스</a></div></div>
+      <div class="footer__links"><a href="/">본원 홈</a><a href="https://blog.naver.com/dokdaejjang" target="_blank" rel="noopener">네이버 블로그</a><a href="https://naver.me/5OlcDngS" target="_blank" rel="noopener">네이버 플레이스</a><a class="footer__privacy" href="/privacy/">개인정보처리방침</a></div></div>
     <div><h4>장독대국어논술학원 명지점</h4><p>부산광역시 강서구 명지국제8로 271, 8층</p><p>초중고 상담 051-207-3578</p><p>학원 등록번호 제3155호</p><p>교습비(월) 초등 18만 원 · 중등 23만 원 · 고등A 30만 원 · 고등B 35만 원</p><p><a href="https://naver.me/5OlcDngS" target="_blank" rel="noopener">네이버 플레이스 →</a></p></div>
     <div><h4><a href="/sajik/">사직점 홈페이지 →</a></h4><p>부산광역시 연제구 종합운동장로 26, 대운빌딩 2층·8층</p><p>중고등 상담 051-504-3578</p><p>초등 상담 051-505-3578</p></div></div>
       <p class="footer__copy">© <span data-year></span> 장독대국어논술학원. All rights reserved.</p>
@@ -178,6 +187,7 @@
   <script src="/js/components/consult-character.js"></script>
   <script src="/js/components/faq-more.js"></script>
   <script src="/js/components/sections.js"></script>
+  <script src="/js/core/consult-options.js"></script>
   <script src="/js/components/consult.js"></script>
   <script src="/js/pages/branch.js"></script>
 </body>

@@ -248,7 +248,7 @@
   /* ---------- 공지 · 소식 ---------- */
   PAGES.news = () => listEditor({
     title: "공지 · 소식",
-    help: "개강 · 모집 · 설명회 · 특강 소식입니다. 위에 있을수록 먼저 보입니다. <b>슬라이드 색</b>을 고르면 메인·지점 첫 화면 홍보 슬라이드에도 나옵니다. 마감일이 지나면 자동으로 '마감'이 됩니다.",
+    help: "개강 · 모집 · 설명회 · 특강 소식입니다. 위에 있을수록 먼저 보입니다. <b>슬라이드 색</b>을 고르면 메인·지점 첫 화면 홍보 슬라이드에도 나옵니다. 마감일(비우면 마지막 일정 날짜)이 지나면 다음 날 0시에 자동으로 '마감'이 되고, 공개 파일도 매일 밤 자동으로 갱신됩니다.",
     items: () => S().news,
     filters: [["all", "전체"], ["open", "진행 중"], ["closed", "마감"], ...branchOpts().map(([v, l]) => [v, l + " 소식"])],
     filter: (n, f) => f === "open" ? n.status !== "마감" : f === "closed" ? n.status === "마감" : n.branch === f || n.branch === "all",
@@ -264,7 +264,7 @@
       { k: "kind", label: "종류", placeholder: "모집 · 개강 · 설명회 · 특강" },
       { k: "status", label: "상태", type: "select", options: [["진행 중", "진행 중"], ["마감", "마감"]] },
       { k: "date", label: "게시일", placeholder: "2026.12.01" },
-      { k: "until", label: "마감일 (지나면 자동 마감)", type: "date" },
+      { k: "until", label: "마감일 (지나면 자동 마감 · 비우면 마지막 일정 날짜)", type: "date" },
       { k: "id", label: "주소용 이름 (영문·숫자·-)", help: "공개 주소가 /news/이름/ 이 됩니다. 비우면 날짜로 자동 생성. 이미 공개된 공지는 바꾸지 마세요(검색 주소가 바뀜).", placeholder: "2026-12-sajik-winter" },
       { k: "sub", label: "한 줄 요약", type: "textarea", rows: 2 },
       { k: "body", label: "본문 (문단은 빈 줄로 구분)", type: "paras", rows: 8 },

@@ -7,17 +7,17 @@
    ========================================================= */
 const TABLE_URL = "https://rvccoogxneupvghppayg.supabase.co/rest/v1/web_inquiries";
 
+const OPTIONS = require("../public/js/core/consult-options.js");   // 화면 신청서와 같은 선택지
 const BRANCHES = { sajik: "사직점", myeongji: "명지점" };
-const GRADES = ["초등", "중1·2", "중3", "고1", "고2", "고3·N수"];
-const COURSES = ["독서논술", "내신 대비", "수능 국어", "특강 · 설명회", "잘 모르겠어요"];
-/* 홈페이지 화면 글자 → DB 값 (화면은 '오후 (15–18시)', DB는 괄호 앞 공백 없음) */
-const TIMES = { "상관없음": "상관없음", "오후 (15–18시)": "오후(15–18시)", "저녁 (18–21시)": "저녁(18–21시)", "주말": "주말" };
+const GRADES = OPTIONS.grades.map((g) => g.value);
+const COURSES = OPTIONS.courses.map((c) => c.value);
+const TIMES = Object.fromEntries(OPTIONS.times.map((t) => [t.label, t.value]));   // 화면 글자 → DB 값
 const PHONE = /^01[0-9]-?[0-9]{3,4}-?[0-9]{4}$/;
 
 const text = (v) => (typeof v === "string" ? v.trim() : "");
 const orNull = (v, max) => { const t = text(v); return t && t.length <= max ? t : null; };
 
-/* 신청서 값을 DB 9개 칸으로. 맞지 않으면 null */
+/* 신청서 값을 DB 9개 칸으로. 맞지 않는 칸 이름은 invalid 에 (값은 담지 않음) */
 function toRow(d) {
   const name = text(d.name), phone = text(d.phone);
   const courses = text(d.course).split(", ").filter(Boolean);
@@ -30,10 +30,10 @@ function toRow(d) {
     phone: PHONE.test(phone) ? phone : undefined,
     contact_time: TIMES[text(d.time) || "상관없음"],
     question: orNull(d.message, 2000),
-    agree: d.agree === "동의" || d.agree === true,
+    agree: d.agree === "동의" || d.agree === true ? true : undefined,
   };
-  const ok = row.agree && Object.values(row).every((v) => v !== undefined);
-  return ok ? row : null;
+  const invalid = Object.keys(row).filter((k) => row[k] === undefined);
+  return { row: invalid.length ? null : row, invalid };
 }
 
 module.exports = async function handler(req, res) {
@@ -43,8 +43,11 @@ module.exports = async function handler(req, res) {
 
   let body = req.body;
   if (typeof body === "string") { try { body = JSON.parse(body); } catch { body = null; } }
-  const row = body && typeof body === "object" ? toRow(body) : null;
-  if (!row) return res.status(400).json({ ok: false });
+  const { row, invalid } = body && typeof body === "object" ? toRow(body) : { row: null, invalid: ["body"] };
+  if (!row) {
+    console.error("consult: 맞지 않는 칸", invalid.join(","));   // Vercel › Logs 에서 확인. 값(이름 · 번호)은 남기지 않음
+    return res.status(400).json({ ok: false, invalid });
+  }
 
   /* 새 publishable 키(sb_publishable_…)는 apikey 헤더만, 옛 anon 키(eyJ…)는 Authorization 도 함께 */
   const headers = { apikey: key, "Content-Type": "application/json", Prefer: "return=minimal" };
@@ -58,8 +61,10 @@ module.exports = async function handler(req, res) {
       signal: AbortSignal.timeout(8000),
     });
     if (r.ok) return res.status(204).end();
-    return res.status(r.status === 429 || r.status === 400 ? r.status : 502).json({ ok: false });   // 같은 번호 1시간 5건 초과 등
-  } catch {
+    console.error("consult: 관리프로그램 저장 실패", r.status);   // 429 = 같은 번호 1시간 5건 초과 등
+    return res.status(r.status === 429 || r.status === 400 ? r.status : 502).json({ ok: false });
+  } catch (error) {
+    console.error("consult: 관리프로그램 응답 없음", error.name);
     return res.status(504).json({ ok: false });
   }
 };

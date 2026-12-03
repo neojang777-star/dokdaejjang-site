@@ -128,7 +128,7 @@
   $("#footer-grid").innerHTML = `
     <div><a class="logo" href="index.html">${window.logoImg("dark")}</a>
       <p style="margin-top:1rem">${esc(S.brand.slogan)}</p>
-      <div class="footer__links"><a href="about.html">학원 소개</a><a href="notice.html">공지 · 소식</a><a href="news.html">블로그</a></div></div>
+      <div class="footer__links"><a href="about.html">학원 소개</a><a href="notice.html">공지 · 소식</a><a href="news.html">블로그</a><a class="footer__privacy" href="privacy.html">개인정보처리방침</a></div></div>
     ${ids.map((id) => { const b = B[id]; return `<div><h4><a href="${id}.html">${esc(b.name)} →</a></h4><p>${esc(b.address)}</p>${b.phones.map((p) => `<p>${esc(p.label)} ${esc(p.number)}</p>`).join("")}<p>학원 등록번호 ${esc(b.regNo)}</p><p>교습비(월) ${esc(UI.feeLine(b))}</p><p><a href="${esc(b.place)}" target="_blank" rel="noopener">네이버 플레이스 →</a></p></div>`; }).join("")}`;
 
   /* ---------- 모바일 하단 바 ---------- */

@@ -16,6 +16,7 @@ window.prettyHref = function (h) {
     case "index": return "/" + hash;
     case "sajik": case "myeongji": return `/${page}/${hash}`;
     case "about": return "/about/" + hash;
+    case "privacy": return "/privacy/" + hash;
     case "news": return "/news/" + hash;
     case "school": return p.get("s") ? `/school/${p.get("s")}/${hash}` : "/#schools";
     case "notice": return p.get("id") ? `/news/${p.get("id")}/` : "/notice/" + (p.get("b") ? "?b=" + p.get("b") : "") + hash;

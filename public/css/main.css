@@ -734,7 +734,15 @@ mark { background: color-mix(in srgb, var(--brand) 25%, transparent); color: inh
 .field__error { margin-top: 0.3rem; font-size: var(--fs-xs); color: #d92d20; min-height: 1em; }
 .consent { display: flex; gap: 0.6rem; align-items: flex-start; font-size: var(--fs-sm); }
 .consent input { margin-top: 0.35rem; width: 18px; height: 18px; accent-color: var(--brand); }
-.consent details { margin-top: 0.3rem; font-size: var(--fs-xs); color: var(--ink-3); }
+.consent__detail { margin: 0.4rem 0 0 calc(18px + 0.6rem); font-size: var(--fs-xs); color: var(--ink-2); }
+.consent__detail summary { cursor: pointer; color: var(--ink-3); text-decoration: underline; text-underline-offset: 3px; }
+.consent__detail dl { display: grid; gap: 0.35rem; margin: 0.6rem 0; }
+.consent__detail dl > div { display: grid; grid-template-columns: 4.5rem 1fr; gap: 0.6rem; }
+.consent__detail dt { font-weight: 700; color: var(--ink); }
+.consent__detail dd { margin: 0; line-height: 1.6; }
+.field__hint { margin: -0.2rem 0 0.4rem; font-size: var(--fs-xs); color: var(--ink-2); }
+.form__branch { margin-bottom: 1rem; }
+.form__done-call { margin-top: 1rem; }
 .form__nav { display: flex; gap: 0.6rem; margin-top: 1.2rem; }
 .form__nav .btn { flex: 1; }
 .form__done { text-align: center; padding: 1.5rem 0; }
@@ -847,6 +855,7 @@ mark { background: color-mix(in srgb, var(--brand) 25%, transparent); color: inh
 .footer p + p { margin-top: 0.25rem; }
 .footer a:hover { color: #fff; }
 .footer__links { margin-top: 1rem; display: flex; flex-wrap: wrap; gap: 0.4rem 1rem; font-weight: 700; }
+.footer__links .footer__privacy { color: #fff; text-decoration: underline; text-underline-offset: 3px; }
 .footer__copy { margin-top: 2rem; padding-top: 1.2rem; border-top: 1px solid rgba(255, 255, 255, 0.12); font-size: var(--fs-xs); opacity: 0.75; }
 @media (max-width: 860px) { .footer__grid { grid-template-columns: 1fr; } }
 @media (min-width: 961px) { .footer { padding-bottom: 3rem; } }
@@ -992,6 +1001,19 @@ a.news-item:hover .news-item__title { color: var(--accent-text); text-decoration
 .notice-poster { aspect-ratio: 3 / 4; max-width: 420px; border-radius: var(--radius); }
 .notice-actions { display: flex; flex-wrap: wrap; gap: 0.6rem; }
 .notice-row .news-item__status { min-width: 4.2rem; text-align: center; }
+
+/* ---------- 개인정보처리방침: 휴대폰에서는 표를 칸별 카드로 ---------- */
+@media (max-width: 600px) {
+  .privacy .tbl-wrap { overflow: visible; }
+  .privacy .tbl, .privacy .tbl tbody, .privacy .tbl tr, .privacy .tbl th, .privacy .tbl td { display: block; width: 100%; min-width: 0; box-sizing: border-box; }
+  .privacy .tbl thead { display: none; }
+  .privacy .tbl tr { padding: 0.9rem 1rem; border-top: 1px solid var(--line); }
+  .privacy .tbl tr:first-child { border-top: 0; }
+  .privacy .tbl th, .privacy .tbl td { padding: 0.15rem 0; border: 0; }
+  .privacy .tbl td[data-label]::before { content: attr(data-label); display: block; font-size: var(--fs-xs); font-weight: 700; color: var(--ink-3); }
+  .privacy .tbl td + td { margin-top: 0.5rem; }
+}
+.privacy a[href^="mailto:"], .privacy .doc-card dd { overflow-wrap: anywhere; }
 
 /* 학원 소개 · 블로그 — css/pages/about.css */
 /* 학원 소개(about.html) · 블로그(news.html) */

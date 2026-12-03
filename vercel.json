@@ -3,5 +3,8 @@
   "buildCommand": "",
   "installCommand": "",
   "outputDirectory": "public",
-  "trailingSlash": true
+  "trailingSlash": true,
+  "regions": [
+    "icn1"
+  ]
 }

@@ -1,7 +1,7 @@
 /* 상세 페이지 공통 형식: 큰 제목, 따라오는 탭, '한눈에 보기' 표 → 카드, 맨 아래 상담 칸 */
 document.addEventListener("DOMContentLoaded", () => setTimeout(function detailPages() {
   const hero = document.querySelector("main > .p-hero");
-  if (!hero || document.querySelector(".lp-tabs")) return;
+  if (!hero || hero.dataset.detail === "off" || document.querySelector(".lp-tabs")) return;
   const esc = window.esc, B = window.BRANCHES || {}, S = window.SITE || {};
   document.body.classList.add("is-detail");
   /* ① 제목 */

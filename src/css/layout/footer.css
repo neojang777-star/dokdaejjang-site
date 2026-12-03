@@ -7,6 +7,7 @@
 .footer p + p { margin-top: 0.25rem; }
 .footer a:hover { color: #fff; }
 .footer__links { margin-top: 1rem; display: flex; flex-wrap: wrap; gap: 0.4rem 1rem; font-weight: 700; }
+.footer__links .footer__privacy { color: #fff; text-decoration: underline; text-underline-offset: 3px; }
 .footer__copy { margin-top: 2rem; padding-top: 1.2rem; border-top: 1px solid rgba(255, 255, 255, 0.12); font-size: var(--fs-xs); opacity: 0.75; }
 @media (max-width: 860px) { .footer__grid { grid-template-columns: 1fr; } }
 @media (min-width: 961px) { .footer { padding-bottom: 3rem; } }

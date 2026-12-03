@@ -23,6 +23,8 @@ HTML · CSS · JS로 만든 사이트입니다. 별도 프레임워크나 설치
 | 지점 주소 · 전화 · 등록번호 · 내신반 학교 · 지점 사진 · 지점 질문 | `data/branches.js` | 지점별 항목 |
 | 학교별 기출 분석 글 | `data/schools.js` | 학교 코드별 항목 |
 | 학원 소개 글 · 원장 인사말 | `data/about.js` | `sec` · `greeting` |
+| 개인정보처리방침 | `privacy.html` | 본문 그대로 (아래 7번 참고) |
+| 상담 신청서 학년 · 과정 · 연락 시간 선택지 | `js/core/consult-options.js` | 접수 서버와 같이 씀 (아래 6번) |
 
 사진은 `assets/img/photos/`에 넣고, 위 파일의 `img: "assets/img/photos/파일이름.webp"`처럼 경로만 적습니다.
 
@@ -67,6 +69,7 @@ HTML · CSS · JS로 만든 사이트입니다. 별도 프레임워크나 설치
 | 상담 칸 장쌤 캐릭터 | `js/components/consult-character.js` |
 | 질문 '더 보기' | `js/components/faq-more.js` |
 | 헤더 · 메뉴 · 지점 드롭다운 · 하단 바 · 등장 효과 | `js/core/layout.js` |
+| 소식 자동 마감 기준 (마감일 · 마지막 일정 날짜) | `js/core/news-status.js` (아래 9번) |
 | 주소 규칙 (/sajik/ 같은 공개 주소), 같은 페이지 칸 이동 | `js/core/links.js` |
 | 공통 도구 (전화 링크, 로고 등) | `js/core/utils.js` |
 | 아이콘 | `js/core/icons.js` |
@@ -114,27 +117,55 @@ HTML · CSS · JS로 만든 사이트입니다. 별도 프레임워크나 설치
 ## 5. 폴더
 
 ```
-index.html  about.html  notice.html  news.html  school.html  teacher.html
+index.html  about.html  privacy.html  notice.html  news.html  school.html  teacher.html
 sajik*.html  myeongji*.html     지점 페이지 (branch.html 틀로 자동 생성)
 branch.html                     지점 페이지 틀
 admin.html  content.html  intro-gallery.html   작업용 화면 (공개 빌드에서 제외)
+vercel.repo.json  auto-close.repo.yml   저장소 맨 위 vercel.json · .github/workflows/auto-close.yml 원본
 
 data/        글 · 숫자 · 사진 경로 (site · branches · schools · about)
 css/         main.css(진입) · base · layout · components · sections · pages
 js/          core(공통) · components(부품) · pages(페이지별) · dev(시안 전용) · admin
 assets/img/  로고 · 파비콘 · 사진 · 캐릭터
-tools/       build-site.py(공개용 빌드) · make-branch-pages.py(지점 페이지) · import-schools.py
+tools/       build-site.py(공개용 빌드) · make-branch-pages.py(지점 페이지) · import-schools.py · test-consult.js(상담 선택지 점검) · check-closed.js(자동 마감 점검)
 dist/        공개용 결과물 (build-site.py 가 만듦)
 ```
 
 ## 6. 상담 신청 접수 (api/consult.js)
 
 - 저장소 맨 위 `api/consult.js`는 Vercel 서버 함수입니다. 신청서를 관리프로그램으로 넘깁니다.
-- 접속 키는 Vercel 환경변수 `SUPABASE_ANON_KEY`에만 둡니다. 코드에는 넣지 않습니다.
+  - 서버 지역은 서울입니다(`vercel.json`의 `"regions": ["icn1"]`).
+  - 접속 키는 Vercel 환경변수 `SUPABASE_ANON_KEY`에만 둡니다. 코드에는 넣지 않습니다.
+- 신청서 선택지(학년 · 과정 · 연락 시간)는 `js/core/consult-options.js` 한 곳에만 있습니다. 화면과 접수 서버가 같이 읽습니다.
+  - `label`(화면 글자)만 바꾸는 것은 괜찮습니다.
+  - `value`를 바꾸거나 항목을 더하려면 관리프로그램 DB의 허용 값을 먼저 맞춰야 합니다.
+  - 바꾼 뒤에는 `node src/tools/test-consult.js`로 확인합니다. "점검 통과"가 나와야 합니다.
+- 접수가 실패하면 Vercel › dokdaejjang-site › Logs에 `consult:`로 시작하는 줄이 남습니다. 이름 · 번호 같은 개인정보는 남기지 않습니다.
+  - 학부모 화면에는 "전화 부탁" 안내가 나갑니다.
 
-## 7. 관리 화면 (admin.html)
+## 7. 개인정보처리방침 (privacy.html)
+
+- 아래가 바뀌면 `privacy.html`도 같은 날 고치고, 13조의 시행일과 이전 처리방침 목록을 갱신합니다.
+  - 받는 항목 · 보관 기간 · 위탁 업체 · 서버 지역 · 보호책임자
+  - 방문 통계(구글 · 네이버) 도입: 쿠키 사용 → 10조 수정
+- 신청서 동의 문구(`js/components/consult.js`의 '동의 내용 보기')와 처리방침 2 · 3조는 항상 같은 내용이어야 합니다.
+- 처리방침 3조의 보관 기간은 실제로 지켜야 합니다. 관리프로그램에서 상담이 끝난 신청과 1년 지난 신청을 지웁니다.
+
+## 8. 관리 화면 (admin.html)
 
 - 로그인 없는 내용 편집 화면입니다. 고친 내용은 그 브라우저에만 임시 저장됩니다.
 - 반영 순서: 내보내기 → data 파일을 내려받아 `data/`에 덮어쓰기 → 빌드 → 공개.
 - 공개 사이트에는 기본으로 들어가지 않습니다. `--with-admin`을 붙이면 `/jdd-admin/`에 검색 제외로 올라갑니다.
 - 상담 신청서는 숨은 칸과 3초 이내 제출 무시로 스팸을 막습니다.
+
+## 9. 소식 자동 마감
+
+- `data/site.js`의 `news` 항목은 마감 기준일 **다음 날 0시(한국 시간)**부터 '마감'이 됩니다.
+  - 기준일: `until`(마감일). 없으면 `events`의 마지막 일정 날짜(`end` 또는 `start`).
+  - 둘 다 없는 소식은 `status`를 손으로 "마감"으로 바꿉니다.
+- 마감되면 공지 목록 · 상세의 배지가 '마감'으로 바뀌고, 첫 화면 슬라이드와 네이버 폼 신청 버튼이 빠집니다.
+- 화면: 방문자 브라우저가 날짜를 보고 바로 바꿉니다(`js/core/news-status.js`).
+- 공개 파일(검색이 읽는 HTML): GitHub Actions '소식 자동 마감'(`.github/workflows/auto-close.yml`)이 매일 0시 10분에 점검합니다.
+  - 마감이 지났는데 `public/news/아이디/`에 아직 '진행 중'으로 남은 소식이 있을 때만 `public/`을 다시 만들어 올립니다. 없으면 아무것도 하지 않습니다.
+  - 실행 기록: GitHub 저장소 › Actions › 소식 자동 마감. 바로 돌리려면 Run workflow.
+  - 자동으로 올라간 커밋이 있으니, PC에서 올리기 전에는 꼭 `git pull`을 먼저 합니다.

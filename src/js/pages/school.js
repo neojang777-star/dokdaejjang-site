@@ -38,7 +38,7 @@
   const lvName = { high: "고등부", mid: "중등부", elem: "초등부" }[d.level];
   const phones = b.phones.filter((p) => !p.for || p.for.includes(d.level));
   const fee = S.fees.filter((f) => (d.level === "high" ? f.k.startsWith("고등") : f.k === (d.level === "mid" ? "중등" : "초등")));
-  document.title = `${d.title} | 장독대국어논술학원`;
+  document.title = `${d.title || d.h1 || d.name} | ${S.brand.full} ${b.name}`;   // tools/build-site.py 의 제목 규칙과 같게
 
   const others = [...(b.schools.high || []), ...(b.schools.mid || [])].filter((s) => s.url && window.UI.schoolSlug(s.url) !== slug);
 

@@ -56,3 +56,16 @@ a.news-item:hover .news-item__title { color: var(--accent-text); text-decoration
 .notice-poster { aspect-ratio: 3 / 4; max-width: 420px; border-radius: var(--radius); }
 .notice-actions { display: flex; flex-wrap: wrap; gap: 0.6rem; }
 .notice-row .news-item__status { min-width: 4.2rem; text-align: center; }
+
+/* ---------- 개인정보처리방침: 휴대폰에서는 표를 칸별 카드로 ---------- */
+@media (max-width: 600px) {
+  .privacy .tbl-wrap { overflow: visible; }
+  .privacy .tbl, .privacy .tbl tbody, .privacy .tbl tr, .privacy .tbl th, .privacy .tbl td { display: block; width: 100%; min-width: 0; box-sizing: border-box; }
+  .privacy .tbl thead { display: none; }
+  .privacy .tbl tr { padding: 0.9rem 1rem; border-top: 1px solid var(--line); }
+  .privacy .tbl tr:first-child { border-top: 0; }
+  .privacy .tbl th, .privacy .tbl td { padding: 0.15rem 0; border: 0; }
+  .privacy .tbl td[data-label]::before { content: attr(data-label); display: block; font-size: var(--fs-xs); font-weight: 700; color: var(--ink-3); }
+  .privacy .tbl td + td { margin-top: 0.5rem; }
+}
+.privacy a[href^="mailto:"], .privacy .doc-card dd { overflow-wrap: anywhere; }

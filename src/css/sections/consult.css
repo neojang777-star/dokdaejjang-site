@@ -36,7 +36,15 @@
 .field__error { margin-top: 0.3rem; font-size: var(--fs-xs); color: #d92d20; min-height: 1em; }
 .consent { display: flex; gap: 0.6rem; align-items: flex-start; font-size: var(--fs-sm); }
 .consent input { margin-top: 0.35rem; width: 18px; height: 18px; accent-color: var(--brand); }
-.consent details { margin-top: 0.3rem; font-size: var(--fs-xs); color: var(--ink-3); }
+.consent__detail { margin: 0.4rem 0 0 calc(18px + 0.6rem); font-size: var(--fs-xs); color: var(--ink-2); }
+.consent__detail summary { cursor: pointer; color: var(--ink-3); text-decoration: underline; text-underline-offset: 3px; }
+.consent__detail dl { display: grid; gap: 0.35rem; margin: 0.6rem 0; }
+.consent__detail dl > div { display: grid; grid-template-columns: 4.5rem 1fr; gap: 0.6rem; }
+.consent__detail dt { font-weight: 700; color: var(--ink); }
+.consent__detail dd { margin: 0; line-height: 1.6; }
+.field__hint { margin: -0.2rem 0 0.4rem; font-size: var(--fs-xs); color: var(--ink-2); }
+.form__branch { margin-bottom: 1rem; }
+.form__done-call { margin-top: 1rem; }
 .form__nav { display: flex; gap: 0.6rem; margin-top: 1.2rem; }
 .form__nav .btn { flex: 1; }
 .form__done { text-align: center; padding: 1.5rem 0; }

@@ -132,10 +132,9 @@ window.BG30 = [
   }
   apply();
 
-  /* ---------- 소식: 마감일(until)이 지나면 자동으로 '마감' ---------- */
-  if (window.SITE && window.SITE.news) {
-    const today = new Date(); const ymd = today.getFullYear() + "-" + String(today.getMonth() + 1).padStart(2, "0") + "-" + String(today.getDate()).padStart(2, "0");
-    window.SITE.news.forEach((n) => { if (n.until && n.until < ymd) n.status = "마감"; });
+  /* ---------- 소식: 마감일(없으면 마지막 일정 날짜)이 지나면 자동으로 '마감' — js/core/news-status.js ---------- */
+  if (window.SITE && window.SITE.news && window.NewsStatus) {
+    window.NewsStatus.apply(window.SITE.news, window.NewsStatus.ymd(new Date()));
   }
 
   /* ---------- 내용 입력 화면(content.html)에서 고친 내용 덮어쓰기 ---------- */

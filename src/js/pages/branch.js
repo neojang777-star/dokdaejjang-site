@@ -177,7 +177,7 @@
   $("#footer-grid").innerHTML = `
     <div><a class="logo" href="index.html">${window.logoImg("dark")}<span class="logo__branch">${esc(b.name)}</span></a>
       <p style="margin-top:1rem">${esc(S.brand.slogan)}</p>
-      <div class="footer__links"><a href="index.html">본원 홈</a><a href="${esc(S.brand.blog)}" target="_blank" rel="noopener">네이버 블로그</a><a href="${esc(b.place)}" target="_blank" rel="noopener">네이버 플레이스</a></div></div>
+      <div class="footer__links"><a href="index.html">본원 홈</a><a href="${esc(S.brand.blog)}" target="_blank" rel="noopener">네이버 블로그</a><a href="${esc(b.place)}" target="_blank" rel="noopener">네이버 플레이스</a><a class="footer__privacy" href="privacy.html">개인정보처리방침</a></div></div>
     <div><h4>${esc(b.full)}</h4><p>${esc(b.address)}</p>${b.phones.map((p) => `<p>${esc(p.label)} ${esc(p.number)}</p>`).join("")}<p>학원 등록번호 ${esc(b.regNo)}</p><p>교습비(월) ${esc(UI.feeLine(b))}</p><p><a href="${esc(b.place)}" target="_blank" rel="noopener">네이버 플레이스 →</a></p></div>
     ${others.map((k) => `<div><h4><a href="${k}.html">${esc(BR[k].name)} 홈페이지 →</a></h4><p>${esc(BR[k].address)}</p>${BR[k].phones.map((p) => `<p>${esc(p.label)} ${esc(p.number)}</p>`).join("")}</div>`).join("")}`;
 

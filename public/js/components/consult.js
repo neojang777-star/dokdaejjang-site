@@ -3,14 +3,14 @@
    - 메인: 1단계에서 지점(사직점 · 명지점)부터 고릅니다.
    - 지점 홈페이지: 그 지점이 미리 선택되고, 학년에 맞는 상담 번호를 보여 줍니다.
    - 접수 주소: data/site.js 의 consultEndpoint (비우면 실제 전송 안 함) → /api/consult 가 관리프로그램으로 넘김
+   - 학년 · 과정 · 연락 시간 선택지: js/core/consult-options.js (접수 서버와 같은 파일)
    사용: Consult.init(상자, { branch: "sajik" | null, grade: "초등" … })
    ========================================================= */
 window.Consult = { init(root, opts = {}) {
-  const esc = window.esc, I = window.ICONS, B = window.BRANCHES, S = window.SITE;
+  const esc = window.esc, I = window.ICONS, B = window.BRANCHES, S = window.SITE, O = window.CONSULT_OPTIONS;
   const ids = Object.keys(B);
   const fixed = opts.branch && B[opts.branch] ? opts.branch : null;
-  /* 공개 사이트에서도 시안과 같은 신청서를 보여 줌(원장님 요청). 접수 주소가 비어 있으면 보낸 뒤 '전화 부탁' 안내로 바뀜 */
-  const grades = [["초등", "elem"], ["중1·2", "mid"], ["중3", "mid"], ["고1", "high"], ["고2", "high"], ["고3·N수", "high"]];
+  const uid = fixed || "main";
 
   root.innerHTML = `
     <form class="form" novalidate>
@@ -19,32 +19,40 @@ window.Consult = { init(root, opts = {}) {
       <div class="form__step">
         <h3 class="form__title">1. 지점과 학년</h3>
         ${fixed ? `<input type="hidden" name="branch" value="${fixed}">
-          <p class="chip chip--brand" style="margin-bottom:1rem">${esc(B[fixed].full)} 상담</p>` : `
+          <p class="chip chip--brand form__branch">${esc(B[fixed].full)} 상담</p>` : `
         <fieldset class="field"><legend>상담 받을 지점 *</legend>
           <div class="option-grid option-grid--wide">${ids.map((id) => `<label class="option"><input type="radio" name="branch" value="${id}"><span>${esc(B[id].name)}<small>${esc(B[id].address.split(" ").slice(1, 3).join(" "))}</small></span></label>`).join("")}</div>
           <p class="field__error" data-err="branch"></p></fieldset>`}
         <fieldset class="field"><legend>학생 학년 *</legend>
-          <div class="option-grid">${grades.map(([g, lv]) => `<label class="option"><input type="radio" name="grade" value="${g}" data-lv="${lv}"><span>${g}</span></label>`).join("")}</div>
+          <div class="option-grid">${O.grades.map((g) => `<label class="option"><input type="radio" name="grade" value="${esc(g.value)}" data-lv="${g.level}"><span>${esc(g.label || g.value)}</span></label>`).join("")}</div>
           <p class="field__error" data-err="grade"></p></fieldset>
         <fieldset class="field"><legend>관심 과정 (여러 개 선택 가능)</legend>
-          <div class="option-grid">${["독서논술", "내신 대비", "수능 국어", "특강 · 설명회", "잘 모르겠어요"].map((c) => `<label class="option"><input type="checkbox" name="course" value="${c}"><span>${c}</span></label>`).join("")}</div></fieldset>
-        <div class="field"><label for="f-school-${fixed || "main"}">학교 (선택)</label><input type="text" id="f-school-${fixed || "main"}" name="school" placeholder="${fixed === "myeongji" ? "예: 명지중" : "예: 사직중"}"></div>
+          <div class="option-grid">${O.courses.map((c) => `<label class="option"><input type="checkbox" name="course" value="${esc(c.value)}"><span>${esc(c.label || c.value)}</span></label>`).join("")}</div></fieldset>
+        <div class="field"><label for="f-school-${uid}">학교 (선택)</label><input type="text" id="f-school-${uid}" name="school" placeholder="${fixed === "myeongji" ? "예: 명지중" : "예: 사직중"}"></div>
         <div class="form__nav"><button class="btn btn--primary" type="button" data-next>다음</button></div>
       </div>
       <div class="form__step" hidden>
         <h3 class="form__title">2. 연락받을 정보</h3>
-        <div class="field"><label for="f-name-${fixed || "main"}">보호자(또는 학생) 성함 *</label><input type="text" id="f-name-${fixed || "main"}" name="name" autocomplete="name"><p class="field__error" data-err="name"></p></div>
-        <div class="field"><label for="f-phone-${fixed || "main"}">휴대폰 번호 *</label><input type="tel" id="f-phone-${fixed || "main"}" name="phone" inputmode="numeric" autocomplete="tel" placeholder="010-0000-0000"><p class="field__error" data-err="phone"></p></div>
-        <div class="field"><label for="f-time-${fixed || "main"}">연락 편한 시간</label><select id="f-time-${fixed || "main"}" name="time"><option>상관없음</option><option>오후 (15–18시)</option><option>저녁 (18–21시)</option><option>주말</option></select></div>
-        <div class="field"><label for="f-msg-${fixed || "main"}">궁금한 점 (선택)</label><textarea id="f-msg-${fixed || "main"}" name="message" placeholder="아이의 현재 상황이나 궁금한 점을 편하게 적어 주세요."></textarea></div>
-        <div class="field"><label class="consent"><input type="checkbox" name="agree" value="동의"><span>개인정보 수집·이용에 동의합니다. (필수)
-          <details><summary>자세히 보기</summary>수집 항목: 성함, 연락처, 학생 학년·학교, 문의 내용 / 이용 목적: 상담 안내 연락 / 보유 기간: 상담 완료 후 지체 없이 파기 (관계 법령에 따라 보관이 필요한 경우 그 기간 동안 보관)</details></span></label>
+        <div class="field"><label for="f-name-${uid}">신청자 성함 *</label><p class="field__hint" id="f-name-hint-${uid}">만 14세 미만 학생은 보호자 이름으로 신청해 주세요.</p><input type="text" id="f-name-${uid}" name="name" autocomplete="name" aria-describedby="f-name-hint-${uid}"><p class="field__error" data-err="name"></p></div>
+        <div class="field"><label for="f-phone-${uid}">휴대폰 번호 *</label><input type="tel" id="f-phone-${uid}" name="phone" inputmode="numeric" autocomplete="tel" placeholder="010-0000-0000"><p class="field__error" data-err="phone"></p></div>
+        <div class="field"><label for="f-time-${uid}">연락 편한 시간</label><select id="f-time-${uid}" name="time">${O.times.map((t) => `<option>${esc(t.label)}</option>`).join("")}</select></div>
+        <div class="field"><label for="f-msg-${uid}">궁금한 점 (선택)</label><textarea id="f-msg-${uid}" name="message" placeholder="아이의 현재 상황이나 궁금한 점을 편하게 적어 주세요."></textarea></div>
+        <div class="field"><label class="consent"><input type="checkbox" name="agree" value="동의"><span>[필수] 개인정보 수집·이용에 동의합니다.</span></label>
+          <details class="consent__detail"><summary>동의 내용 보기</summary>
+            <dl>
+              <div><dt>수집 항목</dt><dd>필수: 보호자(또는 만 14세 이상 학생) 성함, 휴대폰 번호, 상담 지점, 학생 학년 · 선택: 관심 과정, 학교, 연락 편한 시간, 문의 내용</dd></div>
+              <div><dt>이용 목적</dt><dd>상담 신청 확인과 상담 안내 연락</dd></div>
+              <div><dt>보유 기간</dt><dd>상담이 끝나면 지체 없이 파기합니다. 상담이 이루어지지 않은 신청도 신청일로부터 1년이 지나면 파기합니다.</dd></div>
+              <div><dt>동의 거부</dt><dd>동의하지 않으실 수 있습니다. 동의하지 않으면 온라인 신청은 할 수 없으며, 전화 상담은 그대로 이용하실 수 있습니다.</dd></div>
+            </dl>
+            <a class="more-link" href="privacy.html">개인정보처리방침 전체 보기</a>
+          </details>
           <p class="field__error" data-err="agree"></p></div>
         <div class="form__nav"><button class="btn btn--ghost" type="button" data-prev>이전</button><button class="btn btn--primary" type="submit">상담 신청하기</button></div>
         <div class="form__reply">${window.UI.replyNote()}</div>
       </div>
     </form>
-    <div class="form form__done" hidden role="status"><div class="form__done-icon">${I.check}</div><h3 class="form__title">신청이 접수되었습니다</h3><p data-done-msg></p><p data-done-call style="margin-top:1rem"></p></div>`;
+    <div class="form form__done" hidden role="status"><div class="form__done-icon">${I.check}</div><h3 class="form__title">신청이 접수되었습니다</h3><p data-done-msg></p><p class="form__done-call" data-done-call></p></div>`;
 
   const form = root.querySelector("form");
   const steps = [...form.querySelectorAll(".form__step")];
@@ -90,7 +98,18 @@ window.Consult = { init(root, opts = {}) {
     const btn = form.querySelector('[type="submit"]'); btn.disabled = true; btn.textContent = "보내는 중…";
     let sent = false;
     if (S.consultEndpoint) {
-      try { const r = await fetch(S.consultEndpoint, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(data) }); sent = r.ok; } catch (er) {}
+      try {
+        const r = await fetch(S.consultEndpoint, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(data),
+          signal: AbortSignal.timeout ? AbortSignal.timeout(10000) : undefined,
+        });
+        sent = r.ok;
+        if (!sent) console.warn("[상담 신청] 접수 실패", r.status, await r.text().catch(() => ""));
+      } catch (error) {
+        console.warn("[상담 신청] 접수 서버에 연결하지 못함", error.name);
+      }
     }
     const done = root.querySelector(".form__done");
     form.hidden = true; done.hidden = false;

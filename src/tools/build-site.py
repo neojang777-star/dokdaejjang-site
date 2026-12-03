@@ -59,6 +59,8 @@ def pretty_href(h):
         return f"/{page}/{hash_}"
     if page == "about":
         return "/about/" + hash_
+    if page == "privacy":
+        return "/privacy/" + hash_
     if page == "news":
         return "/news/" + hash_
     if page == "school":
@@ -156,6 +158,8 @@ def routes(S, B, SC, BP=()):
         dict(src="index.html", out="/", title=seo["home"]["title"], desc=seo["home"]["desc"], ld=[org]),
         dict(src="about.html", out="/about/", title=seo["about"]["title"], desc=seo["about"]["desc"],
              ld=[{"@type": "AboutPage", "name": seo["about"]["title"], "url": url + "/about/"}, org, crumbs(url, [("홈", "/"), ("학원 소개", "/about/")])]),
+        dict(src="privacy.html", out="/privacy/", title=seo["privacy"]["title"], desc=seo["privacy"]["desc"],
+             ld=[crumbs(url, [("홈", "/"), ("개인정보처리방침", "/privacy/")])]),
         dict(src="notice.html", out="/notice/", title=seo["notice"]["title"], desc=seo["notice"]["desc"], ld=[{"@type": "CollectionPage", "name": "주요 안내", "url": url + "/notice/"}]),
         dict(src="news.html", out="/news/", title=seo["news"]["title"], desc=seo["news"]["desc"], ld=[{"@type": "CollectionPage", "name": "블로그 최신 글", "url": url + "/news/"}]),
     ]
