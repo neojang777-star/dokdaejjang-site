@@ -33,4 +33,5 @@
 @import url("sections/results.css");
 @import url("pages/branch.css");
 @import url("pages/landing.css");
+@import url("components/image-load.css");
 @import url("base/accent2.css");   /* 두 번째 포인트 색 — 항상 맨 마지막 */

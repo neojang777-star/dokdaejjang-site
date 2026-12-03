@@ -1,0 +1,26 @@
+/* =========================================================
+   사진 불러오기: 도착 전에는 사진 자리에 연한 바탕 + 은은한 빛이 지나가고,
+   도착하면 부드럽게 나타남. 'img-fx' · 'is-loaded' 는 js/core/common.js 가 붙임
+   (자바스크립트가 안 돌면 아무 효과 없이 평소대로 보임)
+   ========================================================= */
+html.img-fx :is(.slot-img.has-img, .pv-photo, .b-hero__photo, .b-loc__photo, .lp-poster) > img:not(.pv-photo__sig),
+html.img-fx .res-career__photo { transition: opacity 0.45s ease; }
+
+html.img-fx :is(.slot-img.has-img, .pv-photo, .b-hero__photo, .b-loc__photo, .lp-poster) > img:not(.pv-photo__sig, .is-loaded),
+html.img-fx .res-career__photo:not(.is-loaded) { opacity: 0; }
+
+html.img-fx :is(.slot-img.has-img, .b-hero__photo, .b-loc__photo, .lp-poster):has(> img:not(.is-loaded)),
+html.img-fx .pv-photo:has(> img:first-child:not(.is-loaded)) {
+  --img-wait: color-mix(in srgb, var(--surface-2) 86%, var(--brand) 14%);
+  background: linear-gradient(100deg, var(--img-wait) 40%, color-mix(in srgb, var(--img-wait) 45%, #fff) 50%, var(--img-wait) 60%) 0 0 / 250% 100%;
+  animation: imgWait 1.4s linear infinite;
+}
+html.img-fx .lp-poster:has(> img:not(.is-loaded)) { aspect-ratio: 3 / 4; }   /* 포스터는 크기가 제각각이라 도착 전 자리만 잡아 둠 */
+html.img-fx .res-career__photo:not(.is-loaded) { background: color-mix(in srgb, var(--surface-2) 86%, var(--brand) 14%); }
+
+@keyframes imgWait { to { background-position: -150% 0; } }
+
+@media (prefers-reduced-motion: reduce) {
+  html.img-fx :is(.slot-img.has-img, .pv-photo, .b-hero__photo, .b-loc__photo, .lp-poster) { animation: none !important; }
+  html.img-fx :is(.slot-img.has-img, .pv-photo, .b-hero__photo, .b-loc__photo, .lp-poster) > img, html.img-fx .res-career__photo { transition: none; }
+}

@@ -1852,3 +1852,47 @@ html[data-branch="myeongji"] .hero__slide--orange { background: #231815 !importa
   #greeting .sig-line--about { margin-top: 0.2rem; }
   #greeting .sig-line--about svg { height: 52px; width: auto; }
 }
+
+/* 2026-12-02 휴대폰 학원 소개: 긴 첫 제목이 7줄로 커지던 문제 → 4~5줄로 단정하게, 버튼 · 탭 정리 */
+@media (max-width: 600px) {
+  .is-detail .p-hero:has(.p-hero__title--long) { padding: calc(var(--header-h) + 1.6rem) 0 2rem; }
+  .is-detail .p-hero__title--long { font-size: 1.42rem; font-weight: 800; line-height: 1.5; letter-spacing: -0.02em; }
+  .is-detail .p-hero:has(.p-hero__title--long) .p-hero__cta { display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; }
+  .is-detail .p-hero:has(.p-hero__title--long) .p-hero__cta .btn { justify-content: center; padding-inline: 0.8rem; }
+  .is-detail .p-hero:has(.p-hero__title--long) + .lp-tabs::after { content: ""; position: absolute; inset: 0 0 0 auto; width: 2.2rem; pointer-events: none; background: linear-gradient(to right, transparent, var(--ink)); }
+  .is-detail .p-hero:has(.p-hero__title--long) + .lp-tabs a { padding: 0.8rem 0.85rem; font-size: 0.82rem; }
+}
+
+/* 2026-12-03 휴대폰 시작 화면 버벅임 줄이기: 시작 화면이 도는 동안 뒤의 본문은 계산 · 그리기 생략, 번짐 효과 가볍게 */
+@media (max-width: 760px) {
+  body.is-intro > main, body.is-intro > footer { content-visibility: hidden; }
+  .fx-face { filter: none; }
+  .fx-glow { filter: none; }
+}
+
+/* =========================================================
+   사진 불러오기: 도착 전에는 사진 자리에 연한 바탕 + 은은한 빛이 지나가고,
+   도착하면 부드럽게 나타남. 'img-fx' · 'is-loaded' 는 js/core/common.js 가 붙임
+   (자바스크립트가 안 돌면 아무 효과 없이 평소대로 보임)
+   ========================================================= */
+html.img-fx :is(.slot-img.has-img, .pv-photo, .b-hero__photo, .b-loc__photo, .lp-poster) > img:not(.pv-photo__sig),
+html.img-fx .res-career__photo { transition: opacity 0.45s ease; }
+
+html.img-fx :is(.slot-img.has-img, .pv-photo, .b-hero__photo, .b-loc__photo, .lp-poster) > img:not(.pv-photo__sig, .is-loaded),
+html.img-fx .res-career__photo:not(.is-loaded) { opacity: 0; }
+
+html.img-fx :is(.slot-img.has-img, .b-hero__photo, .b-loc__photo, .lp-poster):has(> img:not(.is-loaded)),
+html.img-fx .pv-photo:has(> img:first-child:not(.is-loaded)) {
+  --img-wait: color-mix(in srgb, var(--surface-2) 86%, var(--brand) 14%);
+  background: linear-gradient(100deg, var(--img-wait) 40%, color-mix(in srgb, var(--img-wait) 45%, #fff) 50%, var(--img-wait) 60%) 0 0 / 250% 100%;
+  animation: imgWait 1.4s linear infinite;
+}
+html.img-fx .lp-poster:has(> img:not(.is-loaded)) { aspect-ratio: 3 / 4; }   /* 포스터는 크기가 제각각이라 도착 전 자리만 잡아 둠 */
+html.img-fx .res-career__photo:not(.is-loaded) { background: color-mix(in srgb, var(--surface-2) 86%, var(--brand) 14%); }
+
+@keyframes imgWait { to { background-position: -150% 0; } }
+
+@media (prefers-reduced-motion: reduce) {
+  html.img-fx :is(.slot-img.has-img, .pv-photo, .b-hero__photo, .b-loc__photo, .lp-poster) { animation: none !important; }
+  html.img-fx :is(.slot-img.has-img, .pv-photo, .b-hero__photo, .b-loc__photo, .lp-poster) > img, html.img-fx .res-career__photo { transition: none; }
+}

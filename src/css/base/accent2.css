@@ -479,3 +479,13 @@ html[data-branch="myeongji"] .hero__slide--orange { background: #231815 !importa
   #greeting .sig-line--about { margin-top: 0.2rem; }
   #greeting .sig-line--about svg { height: 52px; width: auto; }
 }
+
+/* 2026-12-02 휴대폰 학원 소개: 긴 첫 제목이 7줄로 커지던 문제 → 4~5줄로 단정하게, 버튼 · 탭 정리 */
+@media (max-width: 600px) {
+  .is-detail .p-hero:has(.p-hero__title--long) { padding: calc(var(--header-h) + 1.6rem) 0 2rem; }
+  .is-detail .p-hero__title--long { font-size: 1.42rem; font-weight: 800; line-height: 1.5; letter-spacing: -0.02em; }
+  .is-detail .p-hero:has(.p-hero__title--long) .p-hero__cta { display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; }
+  .is-detail .p-hero:has(.p-hero__title--long) .p-hero__cta .btn { justify-content: center; padding-inline: 0.8rem; }
+  .is-detail .p-hero:has(.p-hero__title--long) + .lp-tabs::after { content: ""; position: absolute; inset: 0 0 0 auto; width: 2.2rem; pointer-events: none; background: linear-gradient(to right, transparent, var(--ink)); }
+  .is-detail .p-hero:has(.p-hero__title--long) + .lp-tabs a { padding: 0.8rem 0.85rem; font-size: 0.82rem; }
+}

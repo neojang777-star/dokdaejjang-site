@@ -12,6 +12,15 @@ window.logoImg = (variant = "auto") => {
   const dark = `<img class="logo__img logo__img--dark" src="${R}assets/img/logo-wide-dark.png" alt="${variant === "dark" ? "장쌤이랑 독하게 공부해 대학가자 장독대국어논술학원" : ""}" width="659" height="160">`;
   return variant === "dark" ? dark.replace("logo__img--dark", "logo__img--only") : light + dark;
 };
+/* 사진 불러오기 표시: 도착한 사진에 is-loaded (모양은 css/components/image-load.css) */
+(function () {
+  const done = (e) => { if (e.target.tagName === "IMG") e.target.classList.add("is-loaded"); };
+  document.addEventListener("load", done, true);
+  document.addEventListener("error", done, true);
+  for (const img of document.images) if (img.complete) img.classList.add("is-loaded");
+  document.documentElement.classList.add("img-fx");
+})();
+
 /* 이미 HTML 로 바뀐 글 안의 "[예시]" 를 작은 '예시' 표시로 */
 window.exTag = (html) => String(html ?? "").replace(/\[예시\]\s?/g, '<span class="ex-tag">예시</span>');
 

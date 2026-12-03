@@ -2,7 +2,7 @@
    상담 신청서 (메인 · 지점 공용)
    - 메인: 1단계에서 지점(사직점 · 명지점)부터 고릅니다.
    - 지점 홈페이지: 그 지점이 미리 선택되고, 학년에 맞는 상담 번호를 보여 줍니다.
-   - 접수 주소: data/site.js 의 consultEndpoint (비우면 실제 전송 안 함)
+   - 접수 주소: data/site.js 의 consultEndpoint (비우면 실제 전송 안 함) → /api/consult 가 관리프로그램으로 넘김
    사용: Consult.init(상자, { branch: "sajik" | null, grade: "초등" … })
    ========================================================= */
 window.Consult = { init(root, opts = {}) {
@@ -95,7 +95,7 @@ window.Consult = { init(root, opts = {}) {
     const done = root.querySelector(".form__done");
     form.hidden = true; done.hidden = false;
     done.querySelector("[data-done-msg]").textContent = sent
-      ? `${data.branchName}에서 확인 후 남겨 주신 번호로 연락드리겠습니다.${S.consult && S.consult.replyTime ? " (" + S.consult.replyTime + ")" : ""}`
+      ? "상담 신청이 접수되었습니다. 확인 후 연락드리겠습니다."
       : (S.consultEndpoint ? "전송 중 문제가 생겼습니다. 아래 번호로 연락 부탁드립니다." : (window.PROD ? "온라인 접수를 준비하고 있습니다. 번거로우시겠지만 아래 번호로 전화 주시면 바로 안내해 드리겠습니다." : "[시안 안내] 아직 접수 주소가 연결되지 않아 실제로 전송되지는 않았습니다."));
     if (!sent) done.querySelector(".form__title").textContent = window.PROD ? "전화로 안내해 드릴게요" : "신청이 접수되었습니다";
     if (b) {

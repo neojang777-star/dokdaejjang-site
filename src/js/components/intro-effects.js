@@ -84,12 +84,14 @@
   }
   const hideText = (L, t, dur = 300) => [L.s, L.name].forEach((e) => A2(e, [{ opacity: 1 }, { opacity: 0 }], { duration: dur, delay: t }));
 
-  function build3D(logoEl, depth, u) {
+  /* span: 두께(겹 수 기준). 겹 수(depth)를 줄여도 두께는 span 만큼 유지 */
+  function build3D(logoEl, depth, u, span = depth) {
     logoEl.innerHTML = "";
     const inner = E("div", "fx-3d", logoEl);
+    const gap = (u * 0.28 * span) / depth;
     for (let d = depth; d >= 1; d--) {
       const l = E("span", "fx-layer", inner, window.ICONS.logo);
-      l.style.transform = `translateZ(${-d * u * 0.28}px)`;
+      l.style.transform = `translateZ(${-d * gap}px)`;
     }
     E("span", "fx-face", inner, window.ICONS.logo);
     return inner;
@@ -249,7 +251,7 @@
       id: 1, name: "3D 비행 + 입자 폭발", tag: "화려함 ★★★★★",
       desc: "빛 입자가 모이는 가운데 로고가 화면 깊은 곳에서 회전하며 날아와 '쿵' 찍힙니다. 충격파와 함께 입자가 터지고, 주황 원이 화면을 덮으며 메인으로 넘어갑니다.",
       run(root, o = {}) {
-        /* o.intensity: "soft"(약하게, 약 1.9초) | "full"(강하게, 약 2.7초) · o.theme: "beige" 면 밝은 바탕 */
+        /* o.intensity: "soft"(약하게, 약 1.9초) | "full"(강하게, 약 2.7초) · o.theme: "beige" 면 밝은 바탕 · o.lite: 휴대폰(겹 수 줄임) */
         const soft = o.intensity === "soft", light = o.theme === "beige";
         const { u } = setup(root, light ? "light" : "dark");
         const L = lockup(root, { logoHtml: "" });
@@ -261,7 +263,8 @@
           A(rays, [{ opacity: 0, transform: "rotate(0)" }, { opacity: 1, offset: 0.3 }, { opacity: 1, transform: "rotate(40deg)" }], { duration: 2600, delay: 400, easing: "linear" });
         }
         particles(root, c, soft ? 1450 : 1900, soft ? 1900 : 2700, { density: soft ? 0.45 : 1, light });
-        const inner = build3D(L.logo, soft ? 10 : 16, u);
+        const depth = soft ? 10 : 16;
+        const inner = build3D(L.logo, o.lite ? 4 : depth, u, depth);
         const wv = E("span", "fx-wave", L.logo);
         const fly = soft ? 900 : 1150;
         A(L.logo, [{ transform: soft ? "translateZ(-700px) rotateY(360deg) rotateX(15deg)" : "translateZ(-1400px) rotateY(720deg) rotateX(30deg)", opacity: 0 }, { opacity: 1, offset: 0.2 }, { transform: "none", opacity: 1 }], { duration: fly, easing: "cubic-bezier(.2,.8,.2,1)" });

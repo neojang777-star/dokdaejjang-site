@@ -118,3 +118,10 @@
 .fx-portrait .kn-bento { grid-template-columns: 1fr; grid-template-rows: 1.4fr 1fr 1fr; padding: calc(var(--u) * 22) calc(var(--u) * 5); }
 .fx-portrait .kn-card.is-main { grid-row: auto; }
 .fx-portrait .kn-card span { font-size: calc(var(--u) * 3.4); }
+
+/* 2026-12-03 휴대폰 시작 화면 버벅임 줄이기: 시작 화면이 도는 동안 뒤의 본문은 계산 · 그리기 생략, 번짐 효과 가볍게 */
+@media (max-width: 760px) {
+  body.is-intro > main, body.is-intro > footer { content-visibility: hidden; }
+  .fx-face { filter: none; }
+  .fx-glow { filter: none; }
+}
