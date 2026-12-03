@@ -45,7 +45,7 @@
   main.innerHTML = `
     <section class="p-hero">
       <div class="container">
-        <p class="crumb">${inBranch ? `<a href="index.html">본원 홈</a> › <a href="${b.id}.html">${esc(b.name)}</a> › <a href="${b.id}-schools.html">학교별 내신반</a>` : `<a href="index.html">홈</a> › <a href="index.html#schools">학교별 기출</a>`} › ${esc(d.name)}</p>
+        <p class="crumb">${inBranch ? `<a href="index.html">본원 홈</a> › <a href="${b.id}.html">${esc(b.name)}</a> › <a href="${b.id}-schools.html">학교별 내신반</a>` : `<a href="index.html">홈</a> › <a href="index.html#schools">학교별 기출 분석</a>`} › ${esc(d.name)}</p>
         <span class="eyebrow">${esc(b.name)} · ${lvName} 내신반</span>
         <h1 class="p-hero__title">${esc(d.h1)}</h1>
         <p class="p-hero__lead">${window.boldMd(esc(d.lead))}</p>
