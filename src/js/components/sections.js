@@ -113,12 +113,13 @@
     return slug && window.SCHOOLS && window.SCHOOLS[slug] ? { href: "school.html?s=" + slug, ext: false } : { href: s.url, ext: true };
   }
 
-  /* 학교별 기출 분석: ids = 보여 줄 지점 목록 */
+  /* 학교별 기출 분석: ids = 보여 줄 지점 목록, opts.initial = 처음 선택할 지점(없으면 전체) */
   function schools(root, ids, opts = {}) {
     const multi = ids.length > 1;
+    const first = ids.includes(opts.initial) ? opts.initial : "all";
     root.innerHTML = `
       <div class="school-tools">
-        ${multi ? `<div class="seg" role="group" aria-label="지점 선택"><button type="button" data-b="all" aria-pressed="true">전체</button>${ids.map((id) => `<button type="button" data-b="${id}" aria-pressed="false">${esc(B[id].name)}</button>`).join("")}</div>` : `<div class="seg" role="group" aria-label="학년 선택"><button type="button" data-l="all" aria-pressed="true">전체</button><button type="button" data-l="high" aria-pressed="false">고등부</button><button type="button" data-l="mid" aria-pressed="false">중등부</button></div>`}
+        ${multi ? `<div class="seg" role="group" aria-label="지점 선택"><button type="button" data-b="all" aria-pressed="${first === "all"}">전체</button>${ids.map((id) => `<button type="button" data-b="${id}" aria-pressed="${id === first}">${esc(B[id].name)}</button>`).join("")}</div>` : `<div class="seg" role="group" aria-label="학년 선택"><button type="button" data-l="all" aria-pressed="true">전체</button><button type="button" data-l="high" aria-pressed="false">고등부</button><button type="button" data-l="mid" aria-pressed="false">중등부</button></div>`}
         <label class="search"><span class="sr-only">학교 이름 검색</span>${I.search}<input type="search" placeholder="우리 아이 학교 찾기" autocomplete="off"></label>
       </div>
       <div class="school-groups">${ids.map((id) => ["high", "mid"].map((lv) => {
@@ -134,12 +135,12 @@
       <p class="school-empty" hidden>찾는 학교가 없나요? 상담으로 문의해 주세요.</p>`;
     const groups = [...root.querySelectorAll(".school-group")];
     const input = root.querySelector("input");
-    let fb = "all", fl = "all";
+    let fb = first, fl = "all";
     function update() {
       const q = input.value.trim();
       let any = false;
       groups.forEach((g) => {
-        const okGroup = (fb === "all" || g.dataset.b === fb) && (fl === "all" || g.dataset.l === fl);
+        const okGroup = (q || fb === "all" || g.dataset.b === fb) && (fl === "all" || g.dataset.l === fl);   // 학교 이름으로 찾을 때는 모든 지점에서
         let shown = 0;
         g.querySelectorAll(".school").forEach((s) => {
           const ok = !q || s.dataset.name.includes(q);

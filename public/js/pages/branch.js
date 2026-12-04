@@ -105,7 +105,8 @@
   /* ---------- 학교별 기출 ---------- */
   if (has("#school-box")) {
   $("#school-title").innerHTML = `${esc(b.name)} <em>학교별 내신반</em> · 기출 분석`;
-  UI.schools($("#school-box"), [b.id]);
+  /* 이 지점 학교 먼저, 다른 지점도 지점별로 나눠 함께 표시. 휴대폰은 목록이 길어 처음엔 이 지점만 */
+  UI.schools($("#school-box"), [b.id, ...others], { initial: window.matchMedia("(max-width: 600px)").matches ? b.id : "all" });
   }
 
   /* ---------- 시간 · 교습비 ---------- */
