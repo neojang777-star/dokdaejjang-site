@@ -173,13 +173,14 @@ def routes(S, B, SC, BP=()):
                           desc=f"{b['full']} {sp['name']}. {sp['lead']} {b['address']}, {b['phones'][0]['number']}.",
                           ld=[branch_ld(S, b, url), crumbs(url, [("홈", "/"), (b["name"], f"/{bid}/"), (sp["name"], f"/{bid}/{sp['id']}/")])]))
     for slug, d in SC.items():
-        b = B[d["branch"]]
+        b = B.get(d["branch"])   # 수능 분석처럼 지점 공통(branch "all")이면 없음
         qa = [(x["q"], strip_md(x["a"])) for s in d["sec"] for x in s["b"] if x["t"] == "qa"]
-        R.append(dict(src=f"school.html?s={slug}", out=f"/school/{slug}/", title=f"{d.get('title') or d.get('h1') or d['name']} | {S['brand']['full']} {b['name']}",
+        trail = [(b["name"], f"/{b['id']}/"), ("학교별 내신반", f"/{b['id']}/schools/")] if b else [("학교별 기출 분석", "/#schools")]
+        R.append(dict(src=f"school.html?s={slug}", out=f"/school/{slug}/", title=f"{d.get('title') or d.get('h1') or d['name']} | {S['brand']['full']}" + (f" {b['name']}" if b else ""),
                       desc=d.get("desc") or strip_md(d["lead"])[:160],
                       ld=[{"@type": "Article", "headline": d["h1"], "description": strip_md(d["lead"]), "inLanguage": "ko", "dateModified": TODAY,
                            "author": {"@id": url + "/#org"}, "publisher": {"@id": url + "/#org"}, "mainEntityOfPage": f"{url}/school/{slug}/"},
-                          crumbs(url, [("홈", "/"), (b["name"], f"/{b['id']}/"), ("학교별 내신반", f"/{b['id']}/schools/"), (d["name"], f"/school/{slug}/")]), faq_ld(qa)]))
+                          crumbs(url, [("홈", "/"), *trail, (d["name"], f"/school/{slug}/")]), faq_ld(qa)]))
     for n in S["news"]:
         if n.get("demo"):
             continue

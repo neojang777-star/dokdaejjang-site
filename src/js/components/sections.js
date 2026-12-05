@@ -117,7 +117,17 @@
   function schools(root, ids, opts = {}) {
     const multi = ids.length > 1;
     const first = ids.includes(opts.initial) ? opts.initial : "all";
+    /* 수능 · 모의고사 분석: 지점 공통(branch "all") 항목은 학교 목록과 따로, 최신 것부터 */
+    const exams = Object.entries(window.SCHOOLS || {}).filter(([, d]) => d.branch === "all").reverse();
     root.innerHTML = `
+      ${exams.length ? `<div class="exam-feature">
+        <h3><b>수능 · 모의고사 분석</b> 고등부 공통</h3>
+        <ul class="exam-list">${exams.map(([slug, d]) => `<li><a class="exam-card" href="school.html?s=${esc(slug)}">
+          <span class="exam-card__label">${esc(d.tag || "수능")}</span>
+          <strong class="exam-card__title">${esc(d.h1)}</strong>
+          ${d.card ? `<span class="exam-card__meta">${esc(d.card)}</span>` : ""}
+          <span class="exam-card__more">분석 보기 →</span></a></li>`).join("")}</ul>
+      </div>` : ""}
       <div class="school-tools">
         ${multi ? `<div class="seg" role="group" aria-label="지점 선택"><button type="button" data-b="all" aria-pressed="${first === "all"}">전체</button>${ids.map((id) => `<button type="button" data-b="${id}" aria-pressed="${id === first}">${esc(B[id].name)}</button>`).join("")}</div>` : `<div class="seg" role="group" aria-label="학년 선택"><button type="button" data-l="all" aria-pressed="true">전체</button><button type="button" data-l="high" aria-pressed="false">고등부</button><button type="button" data-l="mid" aria-pressed="false">중등부</button></div>`}
         <label class="search"><span class="sr-only">학교 이름 검색</span>${I.search}<input type="search" placeholder="우리 아이 학교 찾기" autocomplete="off"></label>
