@@ -105,7 +105,7 @@ window.BRANCHES = {
         { name: "학장중" },
         { name: "명지중", url: "https://dokdaejjang.kr/school/myeongjijung/" },
         { name: "경일중", url: "https://dokdaejjang.kr/school/gyeongiljung/" },
-        { name: "가락중" },
+        { name: "가락중", url: "https://dokdaejjang.kr/school/garakjung/" },
         { name: "명호중", url: "https://dokdaejjang.kr/school/myeonghojung/" },
         { name: "하남중" },
         { name: "부산국제중", url: "https://dokdaejjang.kr/school/busangukjejung-myeongji/" },   // 2026-11-29 새로 추가
