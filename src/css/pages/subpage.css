@@ -94,3 +94,16 @@ a.news-item:hover .news-item__title { color: var(--accent-text); text-decoration
   .exam-switch__btn strong { font-size: var(--fs-md); }
   .exam-switch__meta { font-size: var(--fs-xs); }
 }
+
+/* 학년별로 나눠 보기 (한 시험 안에 학년이 둘 이상일 때) */
+.grade-switch { display: flex; flex-wrap: wrap; gap: 0.35rem; width: fit-content; margin-top: 1.6rem; padding: 0.3rem; border-radius: 999px; background: var(--surface-2); border: 1px solid var(--line); }
+.grade-switch__btn { min-height: 44px; padding: 0.5rem 1.35rem; border: 0; border-radius: 999px; background: transparent; color: var(--ink-2); font: inherit; font-weight: 800; cursor: pointer; transition: background-color .2s, color .2s; }
+.grade-switch__btn:hover { color: var(--ink); }
+.grade-switch__btn[aria-selected="true"] { background: var(--ink); color: #fff; }
+.grade-switch__btn:focus-visible { outline: 3px solid var(--brand); outline-offset: 2px; }
+.grade-switch ~ .doc-sec { margin-top: 2.2rem; }
+.doc-sec[hidden] { display: none; }
+@media (max-width: 600px) {
+  .grade-switch { width: 100%; }
+  .grade-switch__btn { flex: 1; padding: 0.5rem 0.8rem; }
+}

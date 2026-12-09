@@ -96,7 +96,7 @@
       default: return "";
     }
   }
-  const docSections = (sec) => sec.map((s) => `<section class="doc-sec reveal"${s.id ? ` id="${esc(s.id)}"` : ""}><h2>${window.boldMd(esc(s.h))}</h2>${s.b.map(docBlock).join("")}</section>`).join("");
+  const docSections = (sec) => sec.map((s) => `<section class="doc-sec reveal"${s.id ? ` id="${esc(s.id)}"` : ""}${s.gr ? ` data-gr="${esc(s.gr)}"` : ""}><h2>${window.boldMd(esc(s.h))}</h2>${s.b.map(docBlock).join("")}</section>`).join("");
 
   /* 지점 교습비 한 줄 (대상 학년만) */
   function feeLine(b) {
