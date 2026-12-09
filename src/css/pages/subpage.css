@@ -69,3 +69,28 @@ a.news-item:hover .news-item__title { color: var(--accent-text); text-decoration
   .privacy .tbl td + td { margin-top: 0.5rem; }
 }
 .privacy a[href^="mailto:"], .privacy .doc-card dd { overflow-wrap: anywhere; }
+
+/* 시험별로 나눠 보기 (학교 분석: 2학기 기말 · 2학기 중간 …) */
+.exam-switch { padding: 1rem; border-radius: var(--radius); background: var(--surface-2); border: 1px solid var(--line); }
+.exam-switch__head { font-size: var(--fs-xs); font-weight: 800; color: var(--ink-3); margin: 0 0 0.6rem 0.2rem; }
+.exam-switch__list { display: grid; grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr)); gap: 0.6rem; }
+.exam-switch__btn { display: grid; gap: 0.15rem; text-align: left; padding: 0.9rem 1rem; border-radius: var(--radius-sm); border: 1.5px solid var(--line); background: var(--surface); color: var(--ink); font: inherit; cursor: pointer; transition: border-color .2s, box-shadow .2s, transform .2s var(--ease); }
+.exam-switch__btn:hover { border-color: var(--brand); transform: translateY(-1px); }
+.exam-switch__btn strong { font-size: var(--fs-lg); line-height: 1.35; }
+.exam-switch__year { font-size: var(--fs-xs); font-weight: 800; color: var(--ink-3); }
+.exam-switch__year em { font-style: normal; margin-left: 0.3rem; padding: 0.05rem 0.45rem; border-radius: 999px; background: var(--brand); color: #fff; font-size: 0.72rem; }
+.exam-switch__meta { font-size: var(--fs-sm); color: var(--ink-2); font-weight: 600; }
+.exam-switch__btn[aria-selected="true"] { border-color: var(--brand); background: var(--brand-btn); color: #fff; box-shadow: 0 8px 20px rgba(204, 72, 0, 0.22); }
+.exam-switch__btn[aria-selected="true"] .exam-switch__year,
+.exam-switch__btn[aria-selected="true"] .exam-switch__meta { color: rgba(255, 255, 255, 0.85); }
+.exam-switch__btn[aria-selected="true"] .exam-switch__year em { background: #fff; color: var(--brand-btn); }
+.exam-switch__btn:focus-visible { outline: 3px solid var(--brand); outline-offset: 2px; }
+.exam-panel[hidden] { display: none; }
+.doc > .exam-panel + .doc-sec { margin-top: 2.6rem; }
+@media (max-width: 600px) {
+  .exam-switch { padding: 0.75rem; }
+  .exam-switch__list { grid-template-columns: 1fr 1fr; gap: 0.5rem; }
+  .exam-switch__btn { padding: 0.75rem 0.8rem; }
+  .exam-switch__btn strong { font-size: var(--fs-md); }
+  .exam-switch__meta { font-size: var(--fs-xs); }
+}

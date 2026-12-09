@@ -7,7 +7,24 @@
   const d = SC[slug];
   const main = document.getElementById("main");
   if (!d) {
-    main.innerHTML = `<section class="p-hero"><div class="container"><h1 class="p-hero__title">학교 분석을 찾을 수 없습니다</h1><p class="p-hero__lead"><a class="more-link" href="index.html#schools">학교 목록으로</a></p></div></section>`;
+    /* 시험별로 나눠 보기: d.exams = [{ k, y, t, d, g }], 각 칸(sec)의 ex = 시험 k. ex 가 없는 칸(자주 묻는 질문)은 항상 아래에 보임 */
+  const EX = d.exams || [], exKeys = EX.map((e) => e.k);
+  const asked = new URLSearchParams(location.search).get("exam");
+  let cur = exKeys.includes(asked) ? asked : exKeys[0];
+  function examHtml() {
+    if (EX.length < 2) return window.UI.docSections(d.sec);
+    return `<div class="exam-switch" role="tablist" aria-label="시험 선택">
+        <p class="exam-switch__head">시험을 골라 보세요</p>
+        <div class="exam-switch__list">${EX.map((e, i) => `<button type="button" role="tab" class="exam-switch__btn" data-ex="${esc(e.k)}" aria-selected="${e.k === cur}">
+          <span class="exam-switch__year">${esc(e.y)}${i === 0 ? ' <em>최신</em>' : ""}</span>
+          <strong>${esc(e.t)}</strong>
+          <span class="exam-switch__meta">${esc(e.d)} · ${esc(e.g)}</span></button>`).join("")}</div>
+      </div>
+      ${EX.map((e) => `<div class="exam-panel" role="tabpanel" data-ex="${esc(e.k)}"${e.k === cur ? "" : " hidden"}>${window.UI.docSections(d.sec.filter((x) => x.ex === e.k))}</div>`).join("")}
+      ${window.UI.docSections(d.sec.filter((x) => !exKeys.includes(x.ex)))}`;
+  }
+
+  main.innerHTML = `<section class="p-hero"><div class="container"><h1 class="p-hero__title">학교 분석을 찾을 수 없습니다</h1><p class="p-hero__lead"><a class="more-link" href="index.html#schools">학교 목록으로</a></p></div></section>`;
     return;
   }
   const b = B[d.branch];   // 지점 공통 분석이면 없음
@@ -46,6 +63,23 @@
     ? [...(b.schools.high || []), ...(b.schools.mid || [])].filter((s) => s.url && window.UI.schoolSlug(s.url) !== slug)
     : Object.entries(SC).filter(([k, x]) => k !== slug && !B[x.branch]).map(([k, x]) => ({ name: x.name, url: `/school/${k}/` }));
 
+  /* 시험별로 나눠 보기: d.exams = [{ k, y, t, d, g }], 각 칸(sec)의 ex = 시험 k. ex 가 없는 칸(자주 묻는 질문)은 항상 아래에 보임 */
+  const EX = d.exams || [], exKeys = EX.map((e) => e.k);
+  const asked = new URLSearchParams(location.search).get("exam");
+  let cur = exKeys.includes(asked) ? asked : exKeys[0];
+  function examHtml() {
+    if (EX.length < 2) return window.UI.docSections(d.sec);
+    return `<div class="exam-switch" role="tablist" aria-label="시험 선택">
+        <p class="exam-switch__head">시험을 골라 보세요</p>
+        <div class="exam-switch__list">${EX.map((e, i) => `<button type="button" role="tab" class="exam-switch__btn" data-ex="${esc(e.k)}" aria-selected="${e.k === cur}">
+          <span class="exam-switch__year">${esc(e.y)}${i === 0 ? ' <em>최신</em>' : ""}</span>
+          <strong>${esc(e.t)}</strong>
+          <span class="exam-switch__meta">${esc(e.d)} · ${esc(e.g)}</span></button>`).join("")}</div>
+      </div>
+      ${EX.map((e) => `<div class="exam-panel" role="tabpanel" data-ex="${esc(e.k)}"${e.k === cur ? "" : " hidden"}>${window.UI.docSections(d.sec.filter((x) => x.ex === e.k))}</div>`).join("")}
+      ${window.UI.docSections(d.sec.filter((x) => !exKeys.includes(x.ex)))}`;
+  }
+
   main.innerHTML = `
     <section class="p-hero">
       <div class="container">
@@ -61,7 +95,7 @@
     </section>
     <div class="container doc-layout">
       <article class="doc">
-        ${window.UI.docSections(d.sec)}
+        ${examHtml()}
       </article>
       <aside class="doc-side">
         ${b ? `<div class="doc-card">
@@ -87,4 +121,14 @@
       </aside>
     </div>`;
   if (window.observeReveal) window.observeReveal(main);
+  main.querySelectorAll(".exam-switch__btn").forEach((btn) => btn.addEventListener("click", () => {
+    cur = btn.dataset.ex;
+    main.querySelectorAll(".exam-switch__btn").forEach((x) => x.setAttribute("aria-selected", String(x === btn)));
+    main.querySelectorAll(".exam-panel").forEach((x) => { x.hidden = x.dataset.ex !== cur; x.querySelectorAll(".reveal").forEach((r) => r.classList.add("is-visible")); });
+    const u = new URL(location.href); if (cur === exKeys[0]) u.searchParams.delete("exam"); else u.searchParams.set("exam", cur);
+    history.replaceState(null, "", u);
+    if (window.detailTabs) window.detailTabs();
+    const sw = main.querySelector(".exam-switch"), top = sw.getBoundingClientRect().top;
+    if (top < 0) window.scrollTo({ top: window.scrollY + top - 140, behavior: "smooth" });
+  }));
 })();

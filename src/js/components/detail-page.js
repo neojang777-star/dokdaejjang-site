@@ -23,13 +23,18 @@ document.addEventListener("DOMContentLoaded", () => setTimeout(function detailPa
     ul.innerHTML = rows.map(([k, v], i) => `<li><span class="lp-key__no">${String(i + 1).padStart(2, "0")}</span><span class="lp-key__k">${k.innerHTML}</span><strong>${v.innerHTML}</strong></li>`).join("");
     (tbl.closest(".tbl-wrap, .scroll") || tbl).replaceWith(ul);
   });
-  /* ② 탭: 제목(h2)이 있는 칸 */
-  const targets = [];
-  document.querySelectorAll("main .doc-sec, main > section[id]:not(#top):not(#info):not(#consult), main > section.section:not(.section--band)").forEach((el) => {
-    const h = el.querySelector("h2"); if (!h || targets.some((t) => t.el === el)) return;
-    if (!el.id) el.id = "sec-" + (targets.length + 1);
-    targets.push({ el, label: h.textContent.replace(/\s+/g, " ").trim() });
-  });
+  /* ② 탭: 제목(h2)이 있는 칸 (시험별로 나눠 보기에서 숨긴 칸은 빼고, 시험을 바꾸면 다시 만듦) */
+  let n = 0;
+  document.querySelectorAll("main .doc-sec").forEach((el) => { if (!el.id) el.id = "sec-" + (++n); });
+  const findTargets = () => {
+    const targets = [];
+    document.querySelectorAll("main .doc-sec, main > section[id]:not(#top):not(#info):not(#consult), main > section.section:not(.section--band)").forEach((el) => {
+      const h = el.querySelector("h2"); if (!h || el.closest("[hidden]") || targets.some((t) => t.el === el)) return;
+      if (!el.id) el.id = "sec-" + (++n);
+      targets.push({ el, label: h.textContent.replace(/\s+/g, " ").trim() });
+    });
+    return targets;
+  };
   /* ④ 맨 아래 상담 (없으면 만듦) */
   let consult = document.getElementById("consult") || document.querySelector("main > .section--band");
   const bid = document.documentElement.dataset.branch;
@@ -47,7 +52,11 @@ document.addEventListener("DOMContentLoaded", () => setTimeout(function detailPa
     document.getElementById("main").appendChild(consult);
     if (window.Consult) window.Consult.init(consult.querySelector(".consult-form-slot"), { branch: bid && B[bid] ? bid : null });
   } else if (!consult.id) consult.id = "consult";
-  if (targets.length >= 2) {
+  let io;
+  function buildTabs() {
+    const targets = findTargets();
+    document.querySelector(".lp-tabs")?.remove(); if (io) io.disconnect();
+    if (targets.length < 2) return;
     /* 탭 이름: '…' 로 자르지 않고 앞 두 낱말(최대 10자)로 짧게 */
     const short = (t) => { t = t.replace(/[.,!?]$/, ""); if (t.length <= 10) return t; const w = t.split(" "); let o = w[0]; for (let i = 1; i < w.length && (o + " " + w[i]).length <= 10; i++) o += " " + w[i]; return o; };
     const nav = document.createElement("nav"); nav.className = "lp-tabs"; nav.setAttribute("aria-label", "이 페이지 바로가기");
@@ -55,8 +64,10 @@ document.addEventListener("DOMContentLoaded", () => setTimeout(function detailPa
     hero.after(nav);
     const tabs = [...nav.querySelectorAll("a")];
     if ("IntersectionObserver" in window) {
-      const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) tabs.forEach((a) => a.classList.toggle("is-on", a.getAttribute("href") === "#" + e.target.id)); }), { rootMargin: "-40% 0px -55% 0px" });
+      io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) tabs.forEach((a) => a.classList.toggle("is-on", a.getAttribute("href") === "#" + e.target.id)); }), { rootMargin: "-40% 0px -55% 0px" });
       targets.forEach((t) => io.observe(t.el)); io.observe(consult);
     }
   }
+  buildTabs();
+  window.detailTabs = buildTabs;
 }, 30));
