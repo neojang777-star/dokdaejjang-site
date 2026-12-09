@@ -109,6 +109,7 @@ window.BRANCHES = {
         { name: "명호중", url: "https://dokdaejjang.kr/school/myeonghojung/" },
         { name: "하남중" },
         { name: "부산국제중", url: "https://dokdaejjang.kr/school/busangukjejung-myeongji/" },   // 2026-11-29 새로 추가
+        { name: "김해서중", url: "https://dokdaejjang.kr/school/gimhaeseojung/" },   // 2026-12-09 새로 추가
       ],
     },
     /* 학년별 시간표 — 칸에 "중2 · 사직중" 처럼 반 이름을 적으세요. 비어 있으면 '원장님 확인 필요' 자리로 보입니다. */
