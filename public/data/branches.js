@@ -44,7 +44,7 @@ window.BRANCHES = {
         { name: "사직중", url: "https://dokdaejjang.kr/school/sajikjung/" },
         { name: "사직여중", url: "https://dokdaejjang.kr/school/sajikyeojung/" },
         { name: "온천중", url: "https://dokdaejjang.kr/school/oncheon/" },
-        { name: "만덕중" }, { name: "동의중" }, { name: "동래중" }, { name: "충렬중" },
+        { name: "만덕중" }, { name: "동의중" }, { name: "동래중" }, { name: "충렬중", url: "https://dokdaejjang.kr/school/chungnyeoljung/" },
         { name: "유락여중", url: "https://dokdaejjang.kr/school/yurakyeojung/" },
         { name: "내성중" }, { name: "연산중" },
         { name: "거제여중", url: "https://dokdaejjang.kr/school/geojeyeojung/" },
