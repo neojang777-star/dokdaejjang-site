@@ -126,12 +126,29 @@
     return slug && window.SCHOOLS && window.SCHOOLS[slug] ? { href: "school.html?s=" + slug, ext: false } : { href: s.url, ext: true };
   }
 
+  /* 학교 분석에 들어 있는 학년: 섹션 학년 표시(gr) + 제목의 'N학년'. 학년마다 그 학년이 있는 첫 시험(exam) */
+  function schoolGrades(slug) {
+    const d = window.SCHOOLS && window.SCHOOLS[slug];
+    if (!d) return {};
+    const out = {}, keys = (d.exams || []).map((e) => e.k);
+    (d.sec || []).forEach((x) => { if (x.gr && !(x.gr in out)) out[x.gr] = x.ex || ""; });
+    const m = /([1-3])학년/.exec(d.h1 || "");
+    if (m && !(m[1] in out)) out[m[1]] = "";
+    Object.keys(out).forEach((g) => { const k = keys.find((k) => d.sec.some((x) => x.gr === g && x.ex === k)); out[g] = k || ""; });
+    return out;
+  }
+
   /* 학교별 기출 분석: ids = 보여 줄 지점 목록, opts.initial = 처음 선택할 지점(없으면 전체) */
   function schools(root, ids, opts = {}) {
     const multi = ids.length > 1;
     const first = ids.includes(opts.initial) ? opts.initial : "all";
     /* 수능 · 모의고사 분석: 지점 공통(branch "all") 항목은 학교 목록과 따로, 최신 것부터 */
     const exams = Object.entries(window.SCHOOLS || {}).filter(([, d]) => d.branch === "all").reverse();
+    /* 학년별 보기: 기출 분석이 있는 학년만 (중1~중3 · 고1~고3) */
+    const have = new Set();
+    ids.forEach((id) => ["mid", "high"].forEach((lv) => (B[id].schools[lv] || []).forEach((x) => { if (x.url) Object.keys(schoolGrades(schoolSlug(x.url))).forEach((g) => have.add(lv + g)); })));
+    const GL = [["mid1", "중1"], ["mid2", "중2"], ["mid3", "중3"], ["high1", "고1"], ["high2", "고2"], ["high3", "고3"]].filter(([k]) => have.has(k));
+    const gradeRow = GL.length ? `<div class="grade-filter" role="group" aria-label="학년별로 보기"><span class="grade-filter__label">학년별</span><button type="button" data-g="all" aria-pressed="true">전체</button>${GL.map(([k, t]) => `<button type="button" data-g="${k}" aria-pressed="false">${t}</button>`).join("")}</div>` : "";
     root.innerHTML = `
       ${exams.length ? `<div class="exam-feature">
         <h3><b>수능 · 모의고사 분석</b> 고등부 공통</h3>
@@ -145,38 +162,55 @@
         ${multi ? `<div class="seg" role="group" aria-label="지점 선택"><button type="button" data-b="all" aria-pressed="${first === "all"}">전체</button>${ids.map((id) => `<button type="button" data-b="${id}" aria-pressed="${id === first}">${esc(B[id].name)}</button>`).join("")}</div>` : `<div class="seg" role="group" aria-label="학년 선택"><button type="button" data-l="all" aria-pressed="true">전체</button><button type="button" data-l="high" aria-pressed="false">고등부</button><button type="button" data-l="mid" aria-pressed="false">중등부</button></div>`}
         <label class="search"><span class="sr-only">학교 이름 검색</span>${I.search}<input type="search" placeholder="우리 아이 학교 찾기" autocomplete="off"></label>
       </div>
+      ${gradeRow}
       <div class="school-groups">${ids.map((id) => ["high", "mid"].map((lv) => {
         const list = B[id].schools[lv] || [];
         const n = list.filter((s) => s.url).length;
         return `<div class="school-group" data-b="${id}" data-l="${lv}">
           <h3><b>${multi ? esc(B[id].name) + " · " : ""}${lv === "high" ? "고등부" : "중등부"}</b> ${list.length}개 학교 · 기출 분석 ${n}곳</h3>
           <ul class="school-list">${list.map((s) => s.url
-            ? `<li><a class="school" href="${esc(schoolHref(s).href)}"${schoolHref(s).ext ? ' target="_blank" rel="noopener"' : ""} data-name="${esc(s.name)}"><span>${esc(s.name)}</span><span class="school__tag">기출 분석 →</span></a></li>`
+            ? `<li><a class="school" href="${esc(schoolHref(s).href)}"${schoolHref(s).ext ? ' target="_blank" rel="noopener"' : ""} data-name="${esc(s.name)}" data-grades="${esc(Object.keys(schoolGrades(schoolSlug(s.url))).map((g) => lv + g).join(" "))}"><span>${esc(s.name)}</span><span class="school__tag">기출 분석 →</span></a></li>`
             : `<li><div class="school" data-name="${esc(s.name)}"><span>${esc(s.name)}</span><span class="school__tag school__tag--plain">내신반</span></div></li>`).join("")}</ul>
         </div>`;
       }).join("")).join("")}</div>
       <p class="school-empty" hidden>찾는 학교가 없나요? 상담으로 문의해 주세요.</p>`;
     const groups = [...root.querySelectorAll(".school-group")];
     const input = root.querySelector("input");
-    let fb = first, fl = "all";
+    let fb = first, fl = "all", fg = "all";
+    /* 학년을 고르면 그 학년 분석으로 바로 열리게 주소에 ?grade= (그 학년이 다른 시험에만 있으면 &exam=) */
+    root.querySelectorAll("a.school").forEach((a) => { a.dataset.base = a.getAttribute("href"); });
     function update() {
       const q = input.value.trim();
       let any = false;
       groups.forEach((g) => {
-        const okGroup = (q || fb === "all" || g.dataset.b === fb) && (fl === "all" || g.dataset.l === fl);   // 학교 이름으로 찾을 때는 모든 지점에서
+        const okGroup = (q || fb === "all" || g.dataset.b === fb) && (fl === "all" || g.dataset.l === fl) && (fg === "all" || fg.startsWith(g.dataset.l));   // 학교 이름으로 찾을 때는 모든 지점에서
         let shown = 0;
         g.querySelectorAll(".school").forEach((s) => {
-          const ok = !q || s.dataset.name.includes(q);
+          const ok = (!q || s.dataset.name.includes(q)) && (fg === "all" || (s.dataset.grades || "").split(" ").includes(fg));
           s.parentElement.hidden = !ok; if (ok) shown++;
+          if (s.dataset.base) {
+            const slug = schoolSlug(s.dataset.base) || (/[?&]s=([\w-]+)/.exec(s.dataset.base) || [])[1], gs = schoolGrades(slug), n = fg.slice(-1);
+            const keys = ((window.SCHOOLS[slug] || {}).exams || []).map((e) => e.k);
+            s.setAttribute("href", fg !== "all" && Object.keys(gs).length > 1 && n in gs ? s.dataset.base + (s.dataset.base.includes("?") ? "&" : "?") + "grade=" + n + (gs[n] && gs[n] !== keys[0] ? "&exam=" + gs[n] : "") : s.dataset.base);
+          }
         });
         g.hidden = !okGroup || shown === 0;
         if (!g.hidden) any = true;
       });
       root.querySelector(".school-empty").hidden = any;
     }
+    const press = (sel, b) => root.querySelectorAll(sel).forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
     root.querySelectorAll(".seg button").forEach((b) => b.addEventListener("click", () => {
-      root.querySelectorAll(".seg button").forEach((x) => x.setAttribute("aria-pressed", x === b));
-      if (b.dataset.b) fb = b.dataset.b; else fl = b.dataset.l;
+      press(".seg button", b);
+      if (b.dataset.b) fb = b.dataset.b;
+      else { fl = b.dataset.l; fg = "all"; press(".grade-filter button", root.querySelector('.grade-filter button[data-g="all"]')); }   // 고등부/중등부를 고르면 학년은 전체로
+      update();
+    }));
+    root.querySelectorAll(".grade-filter button").forEach((b) => b.addEventListener("click", () => {
+      press(".grade-filter button", b);
+      fg = b.dataset.g;
+      const lvBtn = root.querySelector('.seg button[data-l="all"]');   // 지점 페이지: 학년을 고르면 고등부/중등부 버튼은 전체로
+      if (lvBtn) { fl = "all"; press(".seg button", lvBtn); }
       update();
     }));
     input.addEventListener("input", update);
