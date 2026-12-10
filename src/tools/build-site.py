@@ -182,7 +182,7 @@ def routes(S, B, SC, BP=()):
                            "author": {"@id": url + "/#org"}, "publisher": {"@id": url + "/#org"}, "mainEntityOfPage": f"{url}/school/{slug}/"},
                           crumbs(url, [("홈", "/"), *trail, (d["name"], f"/school/{slug}/")]), faq_ld(qa)]))
     for n in S["news"]:
-        if n.get("demo"):
+        if n.get("demo") or n.get("hold"):   # hold: 공개 대기 소식은 페이지를 만들지 않음
             continue
         t = " ".join(n["title"])
         R.append(dict(src=f"notice.html?id={n['id']}", out=f"/news/{n['id']}/", title=f"{t} | {S['brand']['full']}",

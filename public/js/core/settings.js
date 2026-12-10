@@ -133,6 +133,11 @@ window.BG30 = [
   apply();
 
   /* ---------- 소식: 마감일(없으면 마지막 일정 날짜)이 지나면 자동으로 '마감' — js/core/news-status.js ---------- */
+  /* 공개 대기(hold: true) 소식 · 교습비 변경은 화면에 내보내지 않음 */
+  if (window.SITE) {
+    window.SITE.news = (window.SITE.news || []).filter((n) => !n.hold);
+    if (window.SITE.feesNext && window.SITE.feesNext.hold) window.SITE.feesNext = null;
+  }
   if (window.SITE && window.SITE.news && window.NewsStatus) {
     window.NewsStatus.apply(window.SITE.news, window.NewsStatus.ymd(new Date()));
   }

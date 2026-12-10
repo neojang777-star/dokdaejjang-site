@@ -13,8 +13,30 @@ window.HeroSlider = { init(promos) {
   if (!hero || !track) return;
 
   /* ---------- 홍보물 슬라이드 그리기 ---------- */
-  const visual = (v) => {
+  const won = (x) => `${(x / 10000).toLocaleString("ko-KR")}만 원`;
+  const visual = (v, p) => {
     if (!v) return "";
+    /* 수강료 안내: 공지 카드뉴스(notice.html)와 같은 카드 2장(월 수강료 · 선납 혜택)을 겹쳐 보여 줌 */
+    if (v.type === "tuition" && p.tuition) {
+      const T = p.tuition, P = T.prepay || {}, u = P.until || "";
+      return `
+      <div class="pv-tc" data-tc>
+        <div class="tc tc--pre pv-tc__back">
+          <span class="tc__tag">재원생 선납 혜택</span>
+          <p class="tc__date">~${Number(u.slice(5, 7))}월 ${Number(u.slice(8))}일</p>
+          <h3 class="tc__title">2개월 이상 미리 내면<br><em>인상 전 회비 그대로</em></h3>
+          <p class="pv-tc__note">1월분 포함 연속 선납 · 재원생 1회</p>
+          <span class="tc__brand">장독대국어논술학원</span>
+        </div>
+        <div class="tc tc--fee pv-tc__front">
+          <span class="tc__tag">${esc(T.from)}</span>
+          <h3 class="tc__title">월 수강료</h3>
+          <ul class="tc__fees">${T.rows.map((r) => `<li><span class="tc__k">${esc(r.k)}</span><span class="tc__old">${won(r.before)}</span><span class="tc__new">${won(r.after)}</span>${r.note ? `<small>${esc(r.note)}</small>` : ""}</li>`).join("")}</ul>
+          <span class="tc__brand">장독대국어논술학원</span>
+        </div>
+        <div class="pv-tc__dots" aria-hidden="true"><i></i><i></i></div>
+      </div>`;
+    }
     if (v.type === "emblem") return `
       <div class="pv-emblem"><span class="pv-emblem__ring"></span>
         <span class="pv-emblem__seal">${window.ICONS.logo}</span>
@@ -58,9 +80,18 @@ window.HeroSlider = { init(promos) {
             ${p.note ? `<span class="promo__note">${esc(p.note)}</span>` : ""}
           </div>
         </div>
-        <div class="promo__visual" aria-hidden="true">${visual(p.visual)}</div>
+        <div class="promo__visual" aria-hidden="true">${visual(p.visual, p)}</div>
       </div></div>`;
     track.appendChild(el);
+  });
+
+  /* 휴대폰: 수강료 카드 2장은 한 장씩 자동으로 바꿔 보여 줌 (PC 는 2장 나란히) */
+  track.querySelectorAll("[data-tc]").forEach((box) => {
+    const cards = [box.querySelector(".pv-tc__front"), box.querySelector(".pv-tc__back")], dots = [...box.querySelectorAll(".pv-tc__dots i")];
+    let k = 0;
+    const show = () => { cards.forEach((c, i) => c.classList.toggle("is-on", i === k)); dots.forEach((d, i) => d.classList.toggle("is-on", i === k)); };
+    show();
+    setInterval(() => { if (window.matchMedia("(max-width: 600px)").matches && !document.hidden) { k = 1 - k; show(); } }, 3500);
   });
 
   const slides = [...track.children];
