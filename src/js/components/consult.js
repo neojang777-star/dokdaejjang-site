@@ -3,13 +3,13 @@
    - 메인: 1단계에서 지점(사직점 · 명지점)부터 고릅니다.
    - 지점 홈페이지: 그 지점이 미리 선택되고, 학년에 맞는 상담 번호를 보여 줍니다.
    - 접수 주소: data/site.js 의 consultEndpoint (비우면 실제 전송 안 함) → /api/consult 가 관리프로그램으로 넘김
-   - 학년 · 과정 · 연락 시간 선택지: js/core/consult-options.js (접수 서버와 같은 파일)
+   - 학년 · 과정 · 연락 시간 선택지, 상담 희망 일시(상담 가능 시간): js/core/consult-options.js (접수 서버와 같은 파일)
    - 유입 경로(js/core/visit-source.js)를 함께 보내면 접수 서버가 문의 내용 끝에 붙여 관리프로그램에 남깁니다.
    사용: Consult.init(상자, { branch: "sajik" | null, grade: "초등" … })
    ========================================================= */
 window.Consult = { init(root, opts = {}) {
   const esc = window.esc, I = window.ICONS, B = window.BRANCHES, S = window.SITE, O = window.CONSULT_OPTIONS;
-  const ids = Object.keys(B);
+  const ids = Object.keys(B), T = O.slotTools, MAX = O.slots.max;
   const fixed = opts.branch && B[opts.branch] ? opts.branch : null;
   const uid = fixed || "main";
 
@@ -37,6 +37,14 @@ window.Consult = { init(root, opts = {}) {
         <div class="field"><label for="f-name-${uid}">신청자 성함 *</label><p class="field__hint" id="f-name-hint-${uid}">만 14세 미만 학생은 보호자 이름으로 신청해 주세요.</p><input type="text" id="f-name-${uid}" name="name" autocomplete="name" aria-describedby="f-name-hint-${uid}"><p class="field__error" data-err="name"></p></div>
         <div class="field"><label for="f-phone-${uid}">휴대폰 번호 *</label><input type="tel" id="f-phone-${uid}" name="phone" inputmode="numeric" autocomplete="tel" placeholder="010-0000-0000"><p class="field__error" data-err="phone"></p></div>
         <div class="field"><label for="f-time-${uid}">연락 편한 시간</label><select id="f-time-${uid}" name="time">${O.times.map((t) => `<option>${esc(t.label)}</option>`).join("")}</select></div>
+        <fieldset class="field slot-pick">
+          <legend>상담 희망 일시 <small>(선택 · ${MAX === 1 ? "1개" : `최대 ${MAX}개`})</small></legend>
+          <p class="slot-pick__note">고르신 시간은 희망 시간입니다. 학원에서 전화로 확인한 뒤 확정됩니다.</p>
+          <div class="slot-pick__row" role="group" aria-label="날짜">${T.dates().map((d) => { const [md, dow] = T.dayLabel(d.date).split("("); return `<button type="button" class="slot-day${d.dow === 6 ? " is-sat" : ""}" data-date="${d.date}" aria-label="${esc(T.dayLabel(d.date))}" aria-pressed="false"${d.open ? "" : " disabled"}><b>${esc(md)}</b><small>${esc(dow.replace(")", ""))}</small></button>`; }).join("")}</div>
+          <div class="slot-pick__times" role="group" aria-label="시간" data-times><p class="slot-pick__empty">날짜를 고르면 시간이 나와요.</p></div>
+          <div class="slot-pick__picked" data-picked hidden><span class="slot-pick__label">고른 시간</span><span data-picked-list></span></div>
+          <p class="slot-pick__msg" data-slot-msg role="status"></p>
+        </fieldset>
         <div class="field"><label for="f-msg-${uid}">궁금한 점 (선택)</label><textarea id="f-msg-${uid}" name="message" placeholder="아이의 현재 상황이나 궁금한 점을 편하게 적어 주세요."></textarea></div>
         <div class="field"><label class="consent"><input type="checkbox" name="agree" value="동의"><span>[필수] 개인정보 수집·이용에 동의합니다.</span></label>
           <details class="consent__detail"><summary>동의 내용 보기</summary>
@@ -53,7 +61,7 @@ window.Consult = { init(root, opts = {}) {
         <div class="form__reply">${window.UI.replyNote()}</div>
       </div>
     </form>
-    <div class="form form__done" hidden role="status"><div class="form__done-icon">${I.check}</div><h3 class="form__title">신청이 접수되었습니다</h3><p data-done-msg></p><p class="form__done-call" data-done-call></p></div>`;
+    <div class="form form__done" hidden role="status"><div class="form__done-icon">${I.check}</div><h3 class="form__title">신청이 접수되었습니다</h3><p data-done-msg></p><p class="form__done-slots" data-done-slots hidden></p><p class="form__done-call" data-done-call></p></div>`;
 
   const form = root.querySelector("form");
   const steps = [...form.querySelectorAll(".form__step")];
@@ -84,6 +92,35 @@ window.Consult = { init(root, opts = {}) {
     if (e.target.closest("[data-next]") && valid(0)) show(1, true);
     if (e.target.closest("[data-prev]")) show(0, true);
   });
+  /* 상담 희망 일시: 날짜 → 시간 칩, 고른 순서대로 최대 MAX 개 (1개면 새로 누른 시간으로 바뀜) */
+  const picked = [];
+  let day = "";
+  const slotBox = form.querySelector(".slot-pick");
+  const say = (m) => { slotBox.querySelector("[data-slot-msg]").textContent = m || ""; };
+  const has = (date, time) => picked.some((x) => x.date === date && x.time === time);
+  function drawSlots() {
+    slotBox.querySelectorAll("[data-date]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.date === day)));
+    const box = slotBox.querySelector("[data-times]");
+    if (day) box.innerHTML = T.timesFor(day).map((t) => `<button type="button" class="slot-chip slot-chip--time" data-time="${t}" aria-pressed="${has(day, t)}">${t}</button>`).join("");
+    const wrap = slotBox.querySelector("[data-picked]");
+    wrap.hidden = !picked.length;
+    wrap.querySelector("[data-picked-list]").innerHTML = picked.map((x, i) => `<button type="button" class="slot-picked" data-rm="${i}" aria-label="${esc(T.label(x))} 빼기">${esc(T.label(x))} <span aria-hidden="true">✕</span></button>`).join("");
+  }
+  slotBox.addEventListener("click", (e) => {
+    const d = e.target.closest("[data-date]"), t = e.target.closest("[data-time]"), rm = e.target.closest("[data-rm]");
+    if (d && !d.disabled) day = d.dataset.date;
+    else if (t) {
+      const i = picked.findIndex((x) => x.date === day && x.time === t.dataset.time);
+      if (i >= 0) picked.splice(i, 1);
+      else if (MAX === 1) picked.splice(0, 1, { date: day, time: t.dataset.time });
+      else if (picked.length >= MAX) return say(`최대 ${MAX}개까지 고를 수 있어요.`);
+      else picked.push({ date: day, time: t.dataset.time });
+      say();
+    } else if (rm) { picked.splice(Number(rm.dataset.rm), 1); say(); }
+    else return;
+    drawSlots();
+  });
+
   if (opts.grade) { const g = form.querySelector(`[name="grade"][value="${opts.grade}"]`); if (g) g.checked = true; }
 
   const openedAt = Date.now();
@@ -97,6 +134,8 @@ window.Consult = { init(root, opts = {}) {
     if (window.VisitSource) data.source = window.VisitSource.get();
     const b = B[data.branch];
     data.branchName = b ? b.name : "";
+    const slots = picked.slice();
+    data.pref_slots = slots;
     const btn = form.querySelector('[type="submit"]'); btn.disabled = true; btn.textContent = "보내는 중…";
     let sent = false;
     if (S.consultEndpoint) {
@@ -118,6 +157,11 @@ window.Consult = { init(root, opts = {}) {
     done.querySelector("[data-done-msg]").textContent = sent
       ? "상담 신청이 접수되었습니다. 확인 후 연락드리겠습니다."
       : (S.consultEndpoint ? "전송 중 문제가 생겼습니다. 아래 번호로 연락 부탁드립니다." : (window.PROD ? "온라인 접수를 준비하고 있습니다. 번거로우시겠지만 아래 번호로 전화 주시면 바로 안내해 드리겠습니다." : "[시안 안내] 아직 접수 주소가 연결되지 않아 실제로 전송되지는 않았습니다."));
+    if (sent && slots.length) {
+      const line = done.querySelector("[data-done-slots]");
+      line.textContent = `희망 시간: ${T.label(slots[0])}${slots.length > 1 ? ` 외 ${slots.length - 1}개` : ""} — 학원에서 전화로 확인해 드릴게요.`;
+      line.hidden = false;
+    }
     if (!sent) done.querySelector(".form__title").textContent = window.PROD ? "전화로 안내해 드릴게요" : "신청이 접수되었습니다";
     if (b) {
       const lv = form.querySelector('[name="grade"]:checked')?.dataset.lv;

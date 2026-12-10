@@ -4,6 +4,8 @@
    - 공개 키(publishable 또는 옛 anon)는 Vercel 환경변수 SUPABASE_ANON_KEY 에만 둠 (코드 · 커밋에 쓰지 않음, secret · service_role 키 금지)
    - 표는 '넣기만' 권한이라 Prefer: return=minimal 필수
    - 학부모 이름 · 번호는 어디에도 기록하지 않음
+   - 상담 희망 일시(pref_slots): 관리프로그램 DB에 칸이 아직 없으면(400 · PGRST204) 그 칸을 빼고
+     문의 내용 끝에 '[상담 희망 일시] …' 한 줄로 붙여 한 번만 다시 보냄
    ========================================================= */
 const TABLE_URL = "https://rvccoogxneupvghppayg.supabase.co/rest/v1/web_inquiries";
 
@@ -17,15 +19,19 @@ const PHONE = /^01[0-9]-?[0-9]{3,4}-?[0-9]{4}$/;
 const text = (v) => (typeof v === "string" ? v.trim() : "");
 const orNull = (v, max) => { const t = text(v); return t && t.length <= max ? t : null; };
 
-/* 유입 경로(검색 · 블로그 · QR 등)는 관리프로그램에 따로 칸이 없어 문의 내용 끝에 한 줄로 붙입니다. */
+/* 유입 경로(검색 · 블로그 · QR 등)는 관리프로그램에 따로 칸이 없어 문의 내용 끝에 한 줄로 붙입니다.
+   상담 희망 일시 칸이 DB에 없을 때도 그 아래 한 줄로 붙입니다. 합쳐서 2000자를 넘지 않게 문의 내용을 줄입니다. */
 const QUESTION_MAX = 2000;
-function withSource(message, source) {
+function compose(message, source, extra = "") {
   const src = text(source).replace(/\s+/g, " ").slice(0, 150);
+  const tail = [src && `[유입] ${src}`, extra].filter(Boolean).join("\n");
   const msg = orNull(message, QUESTION_MAX);
-  if (!src) return msg;
-  const line = `[유입] ${src}`;
-  return msg ? `${msg.slice(0, QUESTION_MAX - line.length - 2)}\n\n${line}` : line;
+  if (!tail) return msg;
+  return msg ? `${msg.slice(0, QUESTION_MAX - tail.length - 2)}\n\n${tail}` : tail;
 }
+const slotLine = (slots) => (slots.length ? `[상담 희망 일시] ${slots.map(OPTIONS.slotTools.label).join(", ")}` : "");
+/* DB에 pref_slots 칸이 아직 없을 때의 오류인지 */
+const missingSlotsColumn = (status, detail) => status === 400 && /PGRST204|pref_slots|column/i.test(detail);
 
 /* 신청서 값을 DB 9개 칸으로. 맞지 않는 칸 이름은 invalid 에 (값은 담지 않음) */
 function toRow(d) {
@@ -39,8 +45,9 @@ function toRow(d) {
     name: name.length >= 1 && name.length <= 30 ? name : undefined,
     phone: PHONE.test(phone) ? phone : undefined,
     contact_time: TIMES[text(d.time) || "상관없음"],
-    question: withSource(d.message, d.source),
+    question: compose(d.message, d.source),
     agree: d.agree === "동의" || d.agree === true ? true : undefined,
+    pref_slots: OPTIONS.slotTools.clean(d.pref_slots),   // 모양이 틀리거나 상담 시간이 아닌 것은 빼고 받음
   };
   const invalid = Object.keys(row).filter((k) => row[k] === undefined);
   return { row: invalid.length ? null : row, invalid };
@@ -63,13 +70,14 @@ module.exports = async function handler(req, res) {
   const headers = { apikey: key, "Content-Type": "application/json", Prefer: "return=minimal" };
   if (key.startsWith("eyJ")) headers.Authorization = `Bearer ${key}`;
 
+  const send = (data) => fetch(TABLE_URL, { method: "POST", headers, body: JSON.stringify(data), signal: AbortSignal.timeout(8000) });
   try {
-    const r = await fetch(TABLE_URL, {
-      method: "POST",
-      headers,
-      body: JSON.stringify(row),
-      signal: AbortSignal.timeout(8000),
-    });
+    let r = await send(row);
+    if (!r.ok && missingSlotsColumn(r.status, await r.text().catch(() => ""))) {
+      const { pref_slots: slots, ...rest } = row;
+      console.warn("consult: pref_slots 칸 없음 → 문의 내용에 붙여 다시 보냄");
+      r = await send({ ...rest, question: compose(body.message, body.source, slotLine(slots)) });
+    }
     if (r.ok) return res.status(204).end();
     console.error("consult: 관리프로그램 저장 실패", r.status);   // 429 = 같은 번호 1시간 5건 초과 등
     return res.status(r.status === 429 || r.status === 400 ? r.status : 502).json({ ok: false });
@@ -80,3 +88,5 @@ module.exports = async function handler(req, res) {
 };
 
 module.exports.toRow = toRow;
+module.exports.compose = compose;
+module.exports.slotLine = slotLine;

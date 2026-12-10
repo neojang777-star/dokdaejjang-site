@@ -43,4 +43,41 @@ assert.strictEqual(question({ source: "QR · 전단지" }), "[유입] QR · 전�
 assert.strictEqual(question({}), null); count++;
 assert.ok(question({ message: "가".repeat(2000), source: "구글 검색" }).length <= 2000); count++;
 
-console.log(`상담 신청 점검 통과 (${count}건)`);
+/* 상담 희망 일시: 상담 가능 시간만, 중복 없이 최대 3개, 아무것도 없으면 [] */
+const T = OPTIONS.slotTools;
+const open = T.dates().filter((d) => d.open);
+const [d1, d2] = open, t1 = T.timesFor(d1.date)[0], t2 = T.timesFor(d2.date)[1];
+const slots = (v) => toRow({ ...base, pref_slots: v }).row.pref_slots;
+assert.deepStrictEqual(slots(undefined), []); count++;
+assert.deepStrictEqual(slots([{ date: d1.date, time: t1 }, { date: d1.date, time: t1 }, { date: d2.date, time: t2 }]), [{ date: d1.date, time: t1 }, { date: d2.date, time: t2 }].slice(0, OPTIONS.slots.max)); count++;
+assert.strictEqual(slots(T.timesFor(d1.date).slice(0, 5).map((time) => ({ date: d1.date, time }))).length, OPTIONS.slots.max); count++;
+const sunday = T.dates().find((d) => d.dow === 0).date;
+assert.deepStrictEqual(slots([{ date: sunday, time: "14:00" }, { date: d1.date, time: "23:00" }, "x"]), []); count++;
+assert.ok(T.dates().every((d) => d.date > T.todayKST()), "오늘이나 지난 날짜가 나옴"); count++;
+
+/* DB에 pref_slots 칸이 없을 때: 칸을 빼고 문의 내용 끝에 붙여 한 번만 다시 보냄 */
+(async () => {
+  const handler = require(path.join(repo, "api/consult.js"));
+  const run = async (replies, body) => {
+    const sent = [];
+    global.fetch = async (url, o) => { sent.push(JSON.parse(o.body)); const [status, text] = replies[sent.length - 1] || [500, ""]; return { ok: status < 300, status, text: async () => text }; };
+    let code; const res = { setHeader() {}, status(c) { code = c; return { end() {}, json() {} }; } };
+    process.env.SUPABASE_ANON_KEY = "sb_publishable_test";
+    const err = console.error, warn = console.warn; console.error = console.warn = () => {};
+    await handler({ method: "POST", body: { ...base, message: "질문", source: "네이버 검색", pref_slots: [{ date: d1.date, time: t1 }, { date: d2.date, time: t2 }] } }, res);
+    console.error = err; console.warn = warn;
+    return { code, sent };
+  };
+  const ok = await run([[201, ""]]);
+  assert.strictEqual(ok.sent.length, 1); assert.strictEqual(ok.sent[0].pref_slots.length, Math.min(2, OPTIONS.slots.max)); assert.strictEqual(ok.code, 204); count++;
+  const fb = await run([[400, '{"code":"PGRST204","message":"Could not find the \'pref_slots\' column"}'], [201, ""]]);
+  assert.strictEqual(fb.sent.length, 2); assert.ok(!("pref_slots" in fb.sent[1]));
+  const want = [{ date: d1.date, time: t1 }, { date: d2.date, time: t2 }].slice(0, OPTIONS.slots.max).map(T.label).join(", ");
+  assert.strictEqual(fb.sent[1].question, `질문\n\n[유입] 네이버 검색\n[상담 희망 일시] ${want}`);
+  assert.strictEqual(fb.code, 204); count++;
+  const other = await run([[429, "rate"]]);
+  assert.strictEqual(other.sent.length, 1); assert.strictEqual(other.code, 429); count++;
+  const twice = await run([[400, "PGRST204"], [400, "PGRST204"]]);
+  assert.strictEqual(twice.sent.length, 2); assert.strictEqual(twice.code, 400); count++;
+  console.log(`상담 신청 점검 통과 (${count}건)`);
+})().catch((e) => { console.error(e.message); process.exit(1); });

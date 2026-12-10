@@ -27,4 +27,56 @@
     { label: "저녁 (18–21시)", value: "저녁(18–21시)" },
     { label: "주말", value: "주말" },
   ],
+  /* 상담 희망 일시 (선택 · 1개) — 상담 가능 시간은 여기 한 곳만 바꾸면 화면과 접수 서버에 함께 적용됩니다.
+     hours: 요일(0 일요일 ~ 6 토요일)별 [첫 시작, 마지막 시작], 없으면 그날은 고를 수 없음 · 한국 시간 기준
+     holidays: 고를 수 없는 공휴일. 설날 · 추석처럼 해마다 날짜가 바뀌는 날은 미리 넣어 주세요. */
+  slots: {
+    days: 14,
+    stepMin: 30,
+    max: 1,
+    hours: { 1: ["15:00", "21:30"], 2: ["15:00", "21:30"], 3: ["15:00", "21:30"], 4: ["15:00", "21:30"], 5: ["15:00", "21:30"], 6: ["10:00", "17:30"] },
+    holidays: ["2026-12-25", "2027-01-01", "2027-03-01", "2027-05-05", "2027-06-06", "2027-08-15", "2027-10-03", "2027-10-09", "2027-12-25"],
+  },
 });
+
+/* 상담 희망 일시 계산 (화면 · 접수 서버 공용) */
+(function (root) {
+  const O = typeof module === "object" && module.exports ? module.exports : root.CONSULT_OPTIONS;
+  const C = O.slots;
+  const DOW = "일월화수목금토";
+  const pad = (n) => String(n).padStart(2, "0");
+  const ymd = (t) => `${t.getUTCFullYear()}-${pad(t.getUTCMonth() + 1)}-${pad(t.getUTCDate())}`;
+  const parse = (date) => { const [y, m, d] = date.split("-").map(Number); return new Date(Date.UTC(y, m - 1, d)); };
+  const toMin = (hm) => { const [h, m] = hm.split(":").map(Number); return h * 60 + m; };
+  /* 한국 시간 기준 오늘 (기기 시간대와 상관없이) */
+  function todayKST(now = new Date()) { return ymd(new Date(now.getTime() + 9 * 3600 * 1000)); }
+  function timesFor(date) {
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(date) || C.holidays.includes(date)) return [];
+    const range = C.hours[parse(date).getUTCDay()];
+    if (!range) return [];
+    const out = [];
+    for (let m = toMin(range[0]); m <= toMin(range[1]); m += C.stepMin) out.push(`${pad(Math.floor(m / 60))}:${pad(m % 60)}`);
+    return out;
+  }
+  /* 내일부터 days 일 */
+  function dates(now) {
+    const base = parse(todayKST(now));
+    return Array.from({ length: C.days }, (_, i) => { const date = ymd(new Date(base.getTime() + (i + 1) * 86400000)); return { date, dow: parse(date).getUTCDay(), open: timesFor(date).length > 0 }; });
+  }
+  const dayLabel = (date) => { const t = parse(date); return `${t.getUTCMonth() + 1}/${t.getUTCDate()}(${DOW[t.getUTCDay()]})`; };
+  const label = (s) => `${dayLabel(s.date)} ${s.time}`;
+  /* 받은 값 정리: 모양이 맞고 상담 가능 시간인 것만, 중복 없이 max 개까지 */
+  function clean(list) {
+    if (!Array.isArray(list)) return [];
+    const seen = new Set(), out = [];
+    for (const s of list) {
+      if (!s || typeof s.date !== "string" || typeof s.time !== "string" || !timesFor(s.date).includes(s.time)) continue;
+      const k = `${s.date} ${s.time}`;
+      if (seen.has(k)) continue;
+      seen.add(k); out.push({ date: s.date, time: s.time });
+      if (out.length === C.max) break;
+    }
+    return out;
+  }
+  O.slotTools = { todayKST, dates, timesFor, dayLabel, label, clean };
+})(typeof self !== "undefined" ? self : this);
