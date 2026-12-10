@@ -18,7 +18,7 @@ window.BRANCHES = {
     place: "https://naver.me/x52o7zCa",
     phones: [
       { label: "중고등 상담", number: "051-504-3578", for: ["mid", "high"] },
-      { label: "초등 상담", number: "051-505-3578", for: ["elem"] },
+      { label: "초등 상담", number: "051-505-3578", for: ["elem"], noConsult: true },   /* 초등은 명지점에서만 상담 → 상담 신청 칸의 전화 카드에서는 뺌 */
     ],
     /* 부서(학년) 구분 — 지점 홈페이지의 '초등부 / 중등부 / 고등부' 탭 */
     divisions: [

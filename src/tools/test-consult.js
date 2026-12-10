@@ -20,12 +20,16 @@ Module._resolveFilename = function (request, parent, ...rest) {
 const OPTIONS = require(optionsFile);
 const { toRow } = require(path.join(repo, "api/consult.js"));
 
-const base = { branch: "sajik", grade: OPTIONS.grades[0].value, course: "", name: "홍길동", phone: "010-1234-5678", time: OPTIONS.times[0].label, agree: "동의" };
+const base = { branch: "sajik", grade: "고1", course: "", name: "홍길동", phone: "010-1234-5678", time: OPTIONS.times[0].label, agree: "동의" };
 let count = 0;
 const accepts = (d, label) => { const r = toRow({ ...base, ...d }); assert.ok(r.row, `${label} 이(가) 접수 서버에서 거절됨: ${r.invalid}`); count++; };
 const rejects = (d, field) => { const r = toRow({ ...base, ...d }); assert.ok(!r.row && r.invalid.includes(field), `${field} 오류를 잡지 못함`); count++; };
 
-OPTIONS.grades.forEach((g) => accepts({ grade: g.value }, `학년 '${g.value}'`));
+OPTIONS.grades.forEach((g) => accepts({ grade: g.value, branch: g.only || "sajik" }, `학년 '${g.value}'`));
+rejects({ grade: "초등", branch: "sajik" }, "grade_band");   // 초등은 명지점만
+assert.strictEqual(toRow({ ...base, grade: "중2", message: "질문" }).row.grade_band, "중1·2"); count++;
+assert.strictEqual(toRow({ ...base, grade: "중2", message: "질문", source: "QR" }).row.question, "질문\n\n[학년] 중2\n[유입] QR"); count++;
+assert.strictEqual(toRow({ ...base, grade: "고1" }).row.question, null); count++;
 OPTIONS.courses.forEach((c) => accepts({ course: c.value }, `과정 '${c.value}'`));
 accepts({ course: OPTIONS.courses.map((c) => c.value).join(", ") }, "과정 여러 개");
 OPTIONS.times.forEach((t) => accepts({ time: t.label }, `연락 시간 '${t.label}'`));

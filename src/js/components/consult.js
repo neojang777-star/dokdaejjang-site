@@ -25,7 +25,8 @@ window.Consult = { init(root, opts = {}) {
           <div class="option-grid option-grid--wide">${ids.map((id) => `<label class="option"><input type="radio" name="branch" value="${id}"><span>${esc(B[id].name)}<small>${esc(B[id].address.split(" ").slice(1, 3).join(" "))}</small></span></label>`).join("")}</div>
           <p class="field__error" data-err="branch"></p></fieldset>`}
         <fieldset class="field"><legend>학생 학년 *</legend>
-          <div class="option-grid">${O.grades.map((g) => `<label class="option"><input type="radio" name="grade" value="${esc(g.value)}" data-lv="${g.level}"><span>${esc(g.label || g.value)}</span></label>`).join("")}</div>
+          <div class="option-grid">${O.grades.map((g) => `<label class="option"><input type="radio" name="grade" value="${esc(g.value)}" data-lv="${g.level}"${g.only ? ` data-only="${g.only}"` : ""}><span>${esc(g.label || g.value)}</span></label>`).join("")}</div>
+          <p class="field__note" data-grade-note hidden></p>
           <p class="field__error" data-err="grade"></p></fieldset>
         <fieldset class="field"><legend>관심 과정 (여러 개 선택 가능)</legend>
           <div class="option-grid">${O.courses.map((c) => `<label class="option"><input type="checkbox" name="course" value="${esc(c.value)}"><span>${esc(c.label || c.value)}</span></label>`).join("")}</div></fieldset>
@@ -76,7 +77,10 @@ window.Consult = { init(root, opts = {}) {
     let ok = true;
     if (n === 0) {
       if (!fixed && !form.querySelector('[name="branch"]:checked')) { err("branch", "지점을 선택해 주세요."); ok = false; } else err("branch");
-      if (!form.querySelector('[name="grade"]:checked')) { err("grade", "학년을 선택해 주세요."); ok = false; } else err("grade");
+      const gr = form.querySelector('[name="grade"]:checked'), br = fixed || form.querySelector('[name="branch"]:checked')?.value;
+      if (!gr) { err("grade", "학년을 선택해 주세요."); ok = false; }
+      else if (gr.dataset.only && br && br !== gr.dataset.only) { err("grade", `${gr.value}은 ${B[gr.dataset.only].name}에서만 상담할 수 있습니다.`); ok = false; }
+      else err("grade");
     } else {
       if (!form.name.value.trim()) { err("name", "성함을 입력해 주세요."); ok = false; } else err("name");
       if (!/^01[016789]\d{7,8}$/.test(form.phone.value.replace(/\D/g, ""))) { err("phone", "휴대폰 번호를 확인해 주세요."); ok = false; } else err("phone");
@@ -121,7 +125,19 @@ window.Consult = { init(root, opts = {}) {
     drawSlots();
   });
 
-  if (opts.grade) { const g = form.querySelector(`[name="grade"][value="${opts.grade}"]`); if (g) g.checked = true; }
+  /* 지점 한정 학년(초등 → 명지점): 누르면 안내, 지점 선택 화면이면 그 지점을 골라 줌 */
+  const gradeNote = form.querySelector("[data-grade-note]");
+  function onlyNote() {
+    const gr = form.querySelector('[name="grade"]:checked');
+    const only = gr && gr.dataset.only, opt = only && O.grades.find((g) => g.value === gr.value);
+    gradeNote.hidden = !only;
+    if (!only) return;
+    if (!fixed) { const r = form.querySelector(`[name="branch"][value="${only}"]`); if (r) r.checked = true; err("branch"); }
+    gradeNote.innerHTML = `${esc(opt.note)}${fixed && fixed !== only ? ` <a class="more-link" href="${only}.html#consult">${esc(B[only].name)} 상담 신청으로 가기</a>` : fixed ? "" : ` ${esc(B[only].name)}을 선택했습니다.`}`;
+  }
+  form.addEventListener("change", (e) => { if (e.target.name === "grade" || e.target.name === "branch") { onlyNote(); err("grade"); } });
+
+  if (opts.grade) { const g = form.querySelector(`[name="grade"][value="${opts.grade}"]`); if (g) { g.checked = true; onlyNote(); } }
 
   const openedAt = Date.now();
   form.addEventListener("submit", async (e) => {
@@ -170,5 +186,5 @@ window.Consult = { init(root, opts = {}) {
     }
   });
   show(0, false);
-  return { setGrade(g) { const r = form.querySelector(`[name="grade"][value="${g}"]`); if (r) r.checked = true; } };
+  return { setGrade(g) { const r = form.querySelector(`[name="grade"][value="${g}"]`); if (r) { r.checked = true; onlyNote(); } } };
 } };

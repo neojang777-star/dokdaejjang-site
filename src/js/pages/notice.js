@@ -39,7 +39,92 @@
 
   /* ---------- 모집 안내 한 장 페이지 ----------
      첫 화면(큰 제목) → 붙어 따라오는 탭 → 핵심 3가지 → 모집요강(원문) → 진행 순서 → 맨 아래 신청 */
+  /* ---------- 수강료 조정 안내 (news.tuition) — 카드뉴스형 ----------
+     넘겨 보는 카드 5장(표지 · 금액 · 선납 혜택 · 조건 · 문의) + 아래 원장님 글. 휴대폰은 손가락으로 넘기고 PC는 화살표 */
+  function won(v) { return `${(v / 10000).toLocaleString("ko-KR")}만 원`; }
+  function tuitionPage(n) {
+    const T = n.tuition, P = T.prepay, t = n.title || [];
+    const today = new Date(Date.now() + 9 * 3600 * 1000).toISOString().slice(0, 10);
+    const left = Math.round((Date.parse(P.until) - Date.parse(today)) / 86400000);
+    const closed = n.status === "마감" || left < 0;
+    const until = `${Number(P.until.slice(5, 7))}월 ${Number(P.until.slice(8))}일`;
+    const ex3 = 3;
+    const cards = [
+      `<div class="tc tc--cover">
+        <span class="tc__tag">${esc(n.date)} · 전체 지점</span>
+        <p class="tc__year">2027</p>
+        <h2 class="tc__big">수강료<br><span>조정 안내</span></h2>
+        <p class="tc__lead">${esc(T.from)} 월 수강료가 조정됩니다.<br>재원생 선납 혜택을 꼭 확인해 주세요.</p>
+        <span class="tc__brand">장독대국어논술학원</span></div>`,
+      `<div class="tc tc--fee">
+        <span class="tc__tag">${esc(T.from)}</span>
+        <h2 class="tc__title">월 수강료</h2>
+        <ul class="tc__fees">${T.rows.map((r) => `<li><span class="tc__k">${esc(r.k)}</span><span class="tc__old">${won(r.before)}</span><span class="tc__new">${won(r.after)}</span>${r.note ? `<small>${esc(r.note)}</small>` : ""}</li>`).join("")}</ul>
+        <p class="tc__foot">${esc(T.note)}</p></div>`,
+      `<div class="tc tc--pre">
+        <span class="tc__tag">재원생 선납 혜택${closed ? " · 마감" : left >= 0 ? ` · D-${left}` : ""}</span>
+        <p class="tc__date">~${until}</p>
+        <h2 class="tc__title">2개월 이상 미리 내면<br><em>인상 전 회비 그대로</em></h2>
+        <div class="tc__ex"><p>예) 1~${ex3}월분을 한 번에 내면</p>
+          <ul>${T.rows.map((r) => `<li><span>${esc(r.k)}</span><b>${won(r.before * ex3)}</b><em>${won((r.after - r.before) * ex3)} 아낌</em></li>`).join("")}</ul></div></div>`,
+      `<div class="tc tc--rule">
+        <span class="tc__tag">선납 혜택 조건</span>
+        <h2 class="tc__title">꼭 확인해 주세요</h2>
+        <ol class="tc__rules">${P.rules.map((x) => `<li>${esc(x)}</li>`).join("")}</ol>
+        <p class="tc__foot">※ ${esc(P.refund)}</p></div>`,
+      `<div class="tc tc--ask">
+        <span class="tc__tag">문의</span>
+        <h2 class="tc__title">궁금한 점은<br>다니시는 지점으로</h2>
+        <div class="tc__calls">${Object.values(B).map((b) => `<div><p>${esc(b.name)}</p>${b.phones.map((ph) => `<a href="${window.telHref(ph.number)}">${esc(ph.label.replace(" 상담", ""))} <b>${esc(ph.number)}</b></a>`).join("")}</div>`).join("")}</div>
+        <span class="tc__brand">장독대국어논술학원</span></div>`,
+    ];
+    main.innerHTML = `
+      <section class="tc-page">
+        <div class="tc-layout">
+          <div class="tc-side">
+            <p class="crumb"><a href="index.html">홈</a> › <a href="notice.html">공지 · 소식</a> › 안내</p>
+            <figure class="tc-side__logo" aria-hidden="true"><img src="${window.ROOT || ""}assets/img/logo-emblem.svg" alt="" width="62" height="60"></figure>
+            <h1 class="tc-page__title">${esc(t.join(" "))}</h1>
+            <p class="tc-page__sub">${esc(n.date)} · 사직점 · 명지점 공통<span class="tc-page__hint"> · 카드를 넘겨 보세요</span></p>
+            <img class="tc-side__wordmark" src="${window.ROOT || ""}assets/img/logo-wide.png" alt="장독대국어논술학원" width="659" height="160">
+          </div>
+          <div class="tc-deck" role="region" aria-roledescription="카드뉴스" aria-label="수강료 조정 안내 카드">
+            <ol class="tc-track" tabindex="0">${cards.map((c, i) => `<li class="tc-slide" aria-label="${i + 1} / ${cards.length}">${c}<span class="tc__page">${i + 1} / ${cards.length}</span></li>`).join("")}</ol>
+            <div class="tc-ctrl">
+              <button type="button" class="tc-nav tc-nav--prev" aria-label="이전 카드">‹</button>
+              <div class="tc-dots" role="group" aria-label="카드 고르기">${cards.map((_, i) => `<button type="button" aria-label="${i + 1}번 카드" aria-current="${i === 0}"></button>`).join("")}</div>
+              <button type="button" class="tc-nav tc-nav--next" aria-label="다음 카드">›</button>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="section tc-letter-sec"><div class="container">
+        <article class="tc-letter reveal"><h2>학부모님께 드리는 글</h2>${n.body.map((p) => { const [txt, sign] = p.split(" — "); return `<p>${ex(esc(txt))}</p>${sign ? `<p class="tc-letter__sign">${esc(sign)}</p>` : ""}`; }).join("")}</article>
+      </div></section>`;
+    const track = main.querySelector(".tc-track"), slides = [...track.children], dots = [...main.querySelectorAll(".tc-dots button")];
+    /* 카드 k 를 첫 카드 자리로 (휴대폰은 가운데, PC 는 왼쪽 맞춤 — 자리는 CSS 여백이 정함) */
+    const pos = (k) => slides[k].offsetLeft - slides[0].offsetLeft;
+    const go = (i) => { const k = Math.max(0, Math.min(slides.length - 1, i)); track.scrollTo({ left: pos(k), behavior: "smooth" }); };
+    const cur = () => slides.reduce((best, _, i) => (Math.abs(pos(i) - track.scrollLeft) < Math.abs(pos(best) - track.scrollLeft) ? i : best), 0);
+    /* 화면에 다 보이는 카드(휴대폰 1장 · PC 2장)의 점을 켬 */
+    const mark = () => {
+      const t = track.getBoundingClientRect();
+      const shown = slides.map((sl) => { const r = sl.getBoundingClientRect(); return r.left >= t.left - 2 && r.right <= t.right + 2; });
+      dots.forEach((d, i) => d.setAttribute("aria-current", String(shown[i])));
+      main.querySelector(".tc-nav--prev").disabled = track.scrollLeft <= 2;
+      main.querySelector(".tc-nav--next").disabled = track.scrollLeft >= track.scrollWidth - track.clientWidth - 2;
+    };
+    main.querySelector(".tc-nav--prev").addEventListener("click", () => go(cur() - 1));
+    main.querySelector(".tc-nav--next").addEventListener("click", () => go(cur() + 1));
+    dots.forEach((d, i) => d.addEventListener("click", () => go(i)));
+    track.addEventListener("keydown", (e) => { if (e.key === "ArrowRight") { e.preventDefault(); go(cur() + 1); } if (e.key === "ArrowLeft") { e.preventDefault(); go(cur() - 1); } });
+    let raf; track.addEventListener("scroll", () => { cancelAnimationFrame(raf); raf = requestAnimationFrame(mark); });
+    mark();
+    if (window.observeReveal) window.observeReveal(main);
+  }
+
   function landing(n, cta) {
+    if (n.tuition) return tuitionPage(n);
     if (n.branch && B[n.branch]) {   /* 지점 모집이면 그 지점 색으로 */
       const h = document.documentElement, rv = window.REVIEW && window.REVIEW.get();
       h.dataset.branch = n.branch;

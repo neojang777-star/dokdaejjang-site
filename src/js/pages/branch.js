@@ -71,7 +71,7 @@
       const c = courseOf(d.course);
       const phone = b.phones.find((p) => p.for.includes(d.id)) || b.phones[0];
       const sch = d.id === "elem" ? [] : (b.schools[d.id] || []);
-      const grade = d.id === "elem" ? "초등" : d.id === "mid" ? "중1·2" : "고1";
+      const grade = d.id === "elem" ? "초등" : d.id === "mid" ? "중1" : "고1";
       return `<div class="division__panel" role="tabpanel" id="dp-${d.id}" aria-labelledby="dt-${d.id}" ${i ? "hidden" : ""}>
         <div class="division__main">
           ${UI.slotImg(c.img, `${b.name} ${d.name} 수업 사진`, "division__media", `사진 · ${b.name} ${d.name}`)}

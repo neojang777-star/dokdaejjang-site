@@ -137,6 +137,13 @@ window.BG30 = [
     window.NewsStatus.apply(window.SITE.news, window.NewsStatus.ymd(new Date()));
   }
 
+  /* ---------- 교습비: feesNext.from(한국 날짜)부터 새 금액으로 ---------- */
+  const F = window.SITE && window.SITE.feesNext;
+  if (F && F.from && F.rows) {
+    const kst = new Date(Date.now() + 9 * 3600 * 1000).toISOString().slice(0, 10);
+    if (kst >= F.from) { window.SITE.fees = F.rows; window.SITE.feesNext = null; }
+  }
+
   /* ---------- 내용 입력 화면(content.html)에서 고친 내용 덮어쓰기 ---------- */
   const CK = "jdd_content";
   const S = window.SITE, B = window.BRANCHES || {};

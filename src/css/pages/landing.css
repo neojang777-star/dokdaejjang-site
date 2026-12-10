@@ -101,3 +101,89 @@ html[data-branch] .b-proof__stats strong.pen-o, .lp-key__grid strong.pen-o { dis
   .is-detail .p-hero:has(.p-hero__title--long) + .lp-tabs::after { content: ""; position: absolute; inset: 0 0 0 auto; width: 2.2rem; pointer-events: none; background: linear-gradient(to right, transparent, var(--ink)); }
   .is-detail .p-hero:has(.p-hero__title--long) + .lp-tabs a { padding: 0.8rem 0.85rem; font-size: 0.82rem; }
 }
+
+/* ---------- 수강료 조정 안내 (news.tuition) — 카드뉴스형 ---------- */
+.tc-page { padding: calc(var(--header-h) + clamp(1.8rem, 4vw, 3rem)) 0 clamp(2rem, 4vw, 3rem); background: var(--hero-bg); overflow: hidden; }
+.tc-side { text-align: center; padding-inline: var(--gutter, 1.25rem); }
+.tc-side .crumb { justify-content: center; }
+.tc-side__logo, .tc-side__wordmark { display: none; }
+.tc-page__title { margin-top: 0.8rem; font-size: clamp(1.5rem, 1.1rem + 1.4vw, 2.1rem); font-weight: 900; letter-spacing: -0.03em; }
+.tc-page__sub { margin-top: 0.4rem; font-size: var(--fs-sm); color: var(--ink-2); font-weight: 600; }
+.tc-deck { position: relative; margin-top: clamp(1.4rem, 3vw, 2.2rem); min-width: 0; }
+.tc-track { --card: min(86vw, 460px); display: flex; gap: clamp(0.8rem, 2vw, 1.4rem); margin: 0; padding: 0.4rem calc((100% - var(--card)) / 2) 3rem; list-style: none; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; outline: none; }
+.tc-track::-webkit-scrollbar { display: none; }
+.tc-slide { position: relative; flex: none; width: var(--card); min-height: calc(var(--card) * 1.25); scroll-snap-align: center; }
+.tc { position: relative; height: 100%; display: flex; flex-direction: column; padding: clamp(1.5rem, 5vw, 2.2rem); border-radius: 22px; overflow: hidden; box-shadow: 0 26px 50px -30px rgba(80, 40, 10, 0.55); }
+.tc__page { position: absolute; right: 1.1rem; bottom: 1rem; font-size: 0.72rem; font-weight: 800; letter-spacing: 0.04em; opacity: 0.55; color: inherit; }
+.tc__tag { align-self: flex-start; padding: 0.3rem 0.8rem; border-radius: 999px; font-size: 0.78rem; font-weight: 800; background: rgba(255, 255, 255, 0.18); }
+.tc__title { margin-top: 1rem; font-size: clamp(1.6rem, 1.2rem + 1.6vw, 2.1rem); font-weight: 900; line-height: 1.25; letter-spacing: -0.035em; }
+.tc__title em { font-style: normal; color: var(--brand); }
+.tc__foot { margin-top: auto; font-size: 0.78rem; line-height: 1.6; opacity: 0.75; padding-right: 2.6rem; }
+.tc__brand { margin-top: auto; font-size: 0.8rem; font-weight: 900; letter-spacing: 0.02em; opacity: 0.85; }
+/* 모든 카드: 흰색 → 베이지 바탕 + 주황 테두리 */
+.tc { background: linear-gradient(160deg, #fff 0%, #fff0e4 100%); color: var(--ink); border: 2px solid var(--brand); }
+.tc__tag { background: var(--brand); color: #fff; }
+.tc__brand { color: var(--brand); }
+/* 1 표지 */
+.tc__year { margin-top: auto; font-size: clamp(4.4rem, 3rem + 7vw, 6.4rem); font-weight: 900; line-height: 0.9; letter-spacing: -0.06em; color: color-mix(in srgb, var(--brand) 20%, transparent); }
+.tc__big { margin-top: 0.2rem; font-size: clamp(2.4rem, 1.7rem + 3vw, 3.3rem); font-weight: 900; line-height: 1.12; letter-spacing: -0.045em; }
+.tc__big span { color: var(--brand); }
+.tc__lead { margin: 1rem 0 1.4rem; font-size: 0.95rem; line-height: 1.6; font-weight: 600; color: var(--ink-2); }
+/* 2 금액 */
+.tc__fees { display: grid; gap: 0; margin: 1.4rem 0 1rem; padding: 0; list-style: none; }
+.tc__fees li { display: grid; grid-template-columns: 3.2rem 1fr auto; align-items: baseline; column-gap: 0.6rem; padding: 0.95rem 0; border-top: 1px solid color-mix(in srgb, var(--brand) 22%, transparent); font-variant-numeric: tabular-nums; }
+.tc__k { font-weight: 900; font-size: 1.05rem; }
+.tc__old { justify-self: end; font-size: 0.85rem; color: var(--ink-3); text-decoration: line-through; }
+.tc__new { font-size: clamp(1.6rem, 1.2rem + 1.4vw, 2rem); font-weight: 900; letter-spacing: -0.03em; color: var(--brand); }
+.tc__fees small { grid-column: 2 / -1; justify-self: end; font-size: 0.72rem; color: var(--ink-3); }
+/* 3 선납 */
+.tc__date { margin-top: 1rem; font-size: clamp(2.6rem, 1.8rem + 3.4vw, 3.6rem); font-weight: 900; line-height: 1; letter-spacing: -0.05em; color: var(--brand); }
+.tc--pre .tc__title { margin-top: 0.6rem; font-size: clamp(1.35rem, 1.05rem + 1.2vw, 1.7rem); }
+.tc__ex { margin-top: auto; padding: 1rem 1.1rem; border-radius: 16px; background: #fff; border: 1px solid color-mix(in srgb, var(--brand) 25%, transparent); }
+.tc__ex p { font-size: 0.8rem; font-weight: 800; color: var(--ink-2); }
+.tc__ex ul { display: grid; gap: 0.35rem; margin: 0.5rem 0 0; padding: 0; list-style: none; }
+.tc__ex li { display: grid; grid-template-columns: 2.6rem 1fr auto; align-items: center; gap: 0.5rem; font-variant-numeric: tabular-nums; }
+.tc__ex li span, .tc__ex li b { font-weight: 900; }
+.tc__ex li em { font-style: normal; padding: 0.15rem 0.55rem; border-radius: 999px; background: var(--brand); color: #fff; font-size: 0.75rem; font-weight: 900; }
+/* 4 조건 */
+.tc__rules { display: grid; gap: 0.8rem; margin: 1.3rem 0 1rem; padding: 0; list-style: none; counter-reset: r; }
+.tc__rules li { position: relative; padding-left: 2.1rem; font-size: 0.92rem; line-height: 1.55; font-weight: 600; counter-increment: r; }
+.tc__rules li::before { content: counter(r); position: absolute; left: 0; top: 0.05rem; width: 1.5rem; height: 1.5rem; border-radius: 50%; display: grid; place-items: center; background: var(--brand); color: #fff; font-size: 0.75rem; font-weight: 900; }
+/* 5 문의 */
+.tc__calls { display: grid; gap: 0.9rem; margin: 1.4rem 0 1rem; }
+.tc__calls p { font-size: 0.82rem; font-weight: 900; color: var(--accent-text); margin-bottom: 0.3rem; }
+.tc__calls a { display: flex; justify-content: space-between; gap: 0.6rem; align-items: center; min-height: 46px; padding: 0.55rem 0.9rem; margin-top: 0.35rem; border-radius: 12px; background: #fff; border: 1px solid var(--line); color: var(--ink); font-size: 0.88rem; font-weight: 700; }
+.tc__calls a b { font-weight: 900; font-variant-numeric: tabular-nums; }
+/* 넘기기 */
+.tc-ctrl { position: relative; z-index: 1; display: flex; justify-content: center; align-items: center; gap: 1rem; margin-top: -1.4rem; }
+.tc-nav { width: 44px; height: 44px; border-radius: 50%; border: 0; background: var(--surface); color: var(--ink); font-size: 1.8rem; line-height: 1; box-shadow: var(--shadow); cursor: pointer; display: grid; place-items: center; }
+.tc-nav:disabled { opacity: 0.3; cursor: default; }
+.tc-nav:focus-visible, .tc-dots button:focus-visible, .tc-track:focus-visible { outline: 3px solid var(--brand); outline-offset: 3px; }
+.tc-dots { display: flex; justify-content: center; gap: 0.45rem; }
+.tc-dots button { width: 9px; height: 9px; padding: 0; border-radius: 999px; border: 0; background: color-mix(in srgb, var(--ink) 22%, transparent); cursor: pointer; transition: width 0.25s var(--ease), background-color 0.25s; }
+.tc-dots button[aria-current="true"] { width: 26px; background: var(--brand); }
+/* 원장님 글 */
+.tc-letter { max-width: 720px; margin: 0 auto; display: grid; gap: 0.9rem; font-size: var(--fs-md); line-height: 1.9; color: var(--ink-2); }
+.tc-letter h2 { font-size: var(--fs-lg); font-weight: 900; color: var(--ink); }
+.tc-letter__sign { text-align: right; font-weight: 900; color: var(--ink); }
+@media (prefers-reduced-motion: reduce) { .tc-dots button { transition: none; } }
+/* PC: 왼쪽에 로고 · 제목, 오른쪽에 카드 (빈 공간 없이) */
+@media (min-width: 1000px) {
+  .tc-layout { display: grid; grid-template-columns: minmax(300px, 0.85fr) minmax(0, 1.6fr); gap: clamp(2rem, 4vw, 4rem); align-items: center; max-width: 1320px; margin: 0 auto; padding-left: clamp(1.5rem, 4vw, 3rem); }
+  .tc-side { position: relative; text-align: center; padding: 0; display: grid; justify-items: center; }
+  .tc-side .crumb { justify-content: center; }
+  .tc-side__logo { display: block; margin: 1.6rem 0 0; width: clamp(110px, 9vw, 150px); filter: drop-shadow(0 18px 28px rgba(233, 85, 3, 0.28)); }
+  .tc-side__logo img { width: 100%; height: auto; display: block; }
+  .tc-side__wordmark { display: block; width: min(100%, 280px); height: auto; margin-top: 2.2rem; opacity: 0.9; }
+  .tc-page__title { margin-top: 1.4rem; font-size: clamp(2rem, 1.2rem + 1.6vw, 2.8rem); line-height: 1.2; }
+  .tc-page__hint { display: none; }
+  .tc-side::after { content: ""; position: absolute; right: -2rem; top: 50%; width: 520px; height: 520px; transform: translate(40%, -50%); background: url("../../assets/img/logo-emblem.svg") center / contain no-repeat; opacity: 0.06; pointer-events: none; z-index: -1; }
+  .tc-deck { margin-top: 0; }
+  .tc-layout { padding-right: clamp(5rem, 8vw, 7.5rem); }   /* 오른쪽 빠른 메뉴 자리 */
+  /* 두 장씩: 카드 두 장이 칸에 꼭 맞게 (흐림·잘림 없이), 한 장씩 넘김 */
+  .tc-deck { container-type: inline-size; }
+  .tc-track { --gap: 1.2rem; --card: calc((100cqw - 1.2rem - var(--gap)) / 2); gap: var(--gap); padding: 0.6rem 0.6rem 3.4rem; scroll-padding-inline: 0.6rem; }
+  .tc-slide { scroll-snap-align: start; }
+  .tc__big { font-size: clamp(2.1rem, 1.4rem + 1.8vw, 2.9rem); }
+  .tc__year { font-size: clamp(3.8rem, 2.6rem + 3.6vw, 5.6rem); }
+}

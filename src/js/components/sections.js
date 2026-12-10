@@ -72,7 +72,8 @@
         <div class="info-box reveal"><h3>수업 운영</h3>
           <dl class="kv" data-slot="문구 · site.js schedule">${S.schedule.map((r) => `<div><dt>${esc(r.k)}</dt><dd>${esc(r.v)}</dd></div>`).join("")}</dl></div>
         <div class="info-box reveal"><h3>교습비 (월)</h3>
-          <dl class="fee-list" data-slot="문구 · site.js fees">${S.fees.map((r) => `<div><dt>${esc(r.k)}</dt><dd>${esc(r.v)}</dd></div>`).join("")}</dl>
+          <dl class="fee-list" data-slot="문구 · site.js fees">${S.fees.map((r) => `<div><dt>${esc(r.k)}</dt><dd>${esc(r.v)}${r.note ? `<small>${esc(r.note)}</small>` : ""}</dd></div>`).join("")}</dl>
+          ${feeNext()}
           <p class="info-note">${esc(opts.regNote || "사직점 등록번호 제5621호, 명지점 등록번호 제3155호")}</p></div>
       </div>
       <ol class="steps">${S.steps.map((s) => `<li class="step reveal"><h3>${esc(s.title)}</h3><p>${esc(s.text)}</p></li>`).join("")}</ol>`;
@@ -98,12 +99,24 @@
   }
   const docSections = (sec) => sec.map((s) => `<section class="doc-sec reveal"${s.id ? ` id="${esc(s.id)}"` : ""}${s.gr ? ` data-gr="${esc(s.gr)}"` : ""}><h2>${window.boldMd(esc(s.h))}</h2>${s.b.map(docBlock).join("")}</section>`).join("");
 
+  /* 바뀔 교습비 미리 알림 (feesNext 가 있고 아직 그날이 안 됐을 때) */
+  function feeNext() {
+    const F = S.feesNext;
+    if (!F) return "";
+    const n = (S.news || []).find((x) => x.id === F.notice);
+    return `<div class="fee-next">
+      <p class="fee-next__head"><span class="fee-next__chip">${esc(F.label)}</span>교습비가 조정됩니다</p>
+      <dl class="fee-next__list">${F.rows.map((r) => `<div><dt>${esc(r.k)}</dt><dd>${esc(r.v.replace("월 ", ""))}${r.note ? `<small>${esc(r.note)}</small>` : ""}</dd></div>`).join("")}</dl>
+      ${n ? `<a class="more-link" href="notice.html?id=${esc(n.id)}">조정 안내 · 재원생 선납 혜택 보기</a>` : ""}
+    </div>`;
+  }
+
   /* 지점 교습비 한 줄 (대상 학년만) */
   function feeLine(b) {
     const ids = (b.divisions || []).map((d) => d.id);
-    const map = { elem: ["초등"], mid: ["중등"], high: ["고등A", "고등B"] };
+    const map = { elem: ["초등"], mid: ["중등"], high: ["고등"] };
     const keys = ids.flatMap((id) => map[id] || []);
-    return S.fees.filter((f) => keys.includes(f.k)).map((f) => `${f.k} ${f.v.replace("월 ", "")}`).join(" · ");
+    return S.fees.filter((f) => keys.some((k) => f.k.startsWith(k))).map((f) => `${f.k} ${f.v.replace("월 ", "")}`).join(" · ");
   }
 
   /* 학교 분석 주소: 새 홈페이지로 옮긴 학교(data/schools.js)는 school.html, 아니면 현재 홈페이지 */
@@ -292,7 +305,7 @@
   }
 
   /* 전화 버튼 목록 */
-  const calls = (phones, branchName, b) => phones.map((p) => `
+  const calls = (phones, branchName, b) => phones.filter((p) => !p.noConsult).map((p) => `
     <a class="call" href="${window.telHref(p.number)}"><span class="call__icon">${I.phone}</span>
       <span><small>${esc(branchName ? branchName + " " : "")}${esc(p.label)}</small><strong>${esc(p.number)}</strong></span></a>`).join("") + (b !== undefined ? kakao(b, "call") : "");
 

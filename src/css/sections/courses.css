@@ -43,3 +43,14 @@
   .step { padding: 0.9rem; }
   .step p { font-size: 0.8rem; }
 }
+
+/* 교습비 비고(교재비 포함) · 바뀔 교습비 미리 알림 */
+.fee-list dd small { display: block; font-size: 0.72rem; font-weight: 700; color: var(--ink-3); text-align: right; }
+.fee-next { margin-top: 1rem; padding: 1rem 1.1rem; border-radius: var(--radius-sm); background: color-mix(in srgb, var(--brand) 8%, var(--surface)); border: 1px dashed color-mix(in srgb, var(--brand) 45%, transparent); }
+.fee-next__head { margin: 0 0 0.4rem; display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem; font-weight: 800; font-size: var(--fs-sm); }
+.fee-next__chip { padding: 0.15rem 0.6rem; border-radius: 999px; background: var(--brand); color: #fff; font-size: 0.75rem; font-weight: 900; }
+.fee-next__list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.4rem; margin: 0.4rem 0 0.6rem; }
+.fee-next__list > div { padding: 0.55rem 0.4rem; border-radius: var(--radius-sm); background: var(--surface); text-align: center; }
+.fee-next__list dt { font-size: var(--fs-xs); font-weight: 800; color: var(--ink-2); }
+.fee-next__list dd { margin: 0.15rem 0 0; font-weight: 900; font-variant-numeric: tabular-nums; }
+.fee-next__list dd small { display: block; font-size: 0.68rem; font-weight: 700; color: var(--ink-3); }

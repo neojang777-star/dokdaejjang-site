@@ -11,7 +11,6 @@ const TABLE_URL = "https://rvccoogxneupvghppayg.supabase.co/rest/v1/web_inquirie
 
 const OPTIONS = require("../public/js/core/consult-options.js");   // 화면 신청서와 같은 선택지
 const BRANCHES = { sajik: "사직점", myeongji: "명지점" };
-const GRADES = OPTIONS.grades.map((g) => g.value);
 const COURSES = OPTIONS.courses.map((c) => c.value);
 const TIMES = Object.fromEntries(OPTIONS.times.map((t) => [t.label, t.value]));   // 화면 글자 → DB 값
 const PHONE = /^01[0-9]-?[0-9]{3,4}-?[0-9]{4}$/;
@@ -19,12 +18,15 @@ const PHONE = /^01[0-9]-?[0-9]{3,4}-?[0-9]{4}$/;
 const text = (v) => (typeof v === "string" ? v.trim() : "");
 const orNull = (v, max) => { const t = text(v); return t && t.length <= max ? t : null; };
 
-/* 유입 경로(검색 · 블로그 · QR 등)는 관리프로그램에 따로 칸이 없어 문의 내용 끝에 한 줄로 붙입니다.
-   상담 희망 일시 칸이 DB에 없을 때도 그 아래 한 줄로 붙입니다. 합쳐서 2000자를 넘지 않게 문의 내용을 줄입니다. */
+/* 관리프로그램에 따로 칸이 없는 정보는 문의 내용 끝에 한 줄씩 붙입니다:
+   [학년] 고른 학년이 DB 학년 칸 값과 다를 때 · [유입] 검색 · 블로그 · QR 등 · [상담 희망 일시] DB에 그 칸이 없을 때.
+   합쳐서 2000자를 넘지 않게 문의 내용을 줄입니다. */
 const QUESTION_MAX = 2000;
-function compose(message, source, extra = "") {
+const gradeOf = (v) => OPTIONS.grades.find((g) => g.value === text(v));
+const gradeLine = (v) => { const g = gradeOf(v); return g && g.value !== g.band ? `[학년] ${g.value}` : ""; };
+function compose(message, source, extra = "", grade = "") {
   const src = text(source).replace(/\s+/g, " ").slice(0, 150);
-  const tail = [src && `[유입] ${src}`, extra].filter(Boolean).join("\n");
+  const tail = [gradeLine(grade), src && `[유입] ${src}`, extra].filter(Boolean).join("\n");
   const msg = orNull(message, QUESTION_MAX);
   if (!tail) return msg;
   return msg ? `${msg.slice(0, QUESTION_MAX - tail.length - 2)}\n\n${tail}` : tail;
@@ -37,15 +39,16 @@ const missingSlotsColumn = (status, detail) => status === 400 && /PGRST204|pref_
 function toRow(d) {
   const name = text(d.name), phone = text(d.phone);
   const courses = text(d.course).split(", ").filter(Boolean);
+  const g = gradeOf(d.grade);
   const row = {
     branch_site: BRANCHES[d.branch],
-    grade_band: GRADES.includes(d.grade) ? d.grade : undefined,
+    grade_band: g && (!g.only || g.only === d.branch) ? g.band : undefined,   // 초등은 명지점만
     courses: courses.every((c) => COURSES.includes(c)) ? courses : undefined,
     school: orNull(d.school, 40),
     name: name.length >= 1 && name.length <= 30 ? name : undefined,
     phone: PHONE.test(phone) ? phone : undefined,
     contact_time: TIMES[text(d.time) || "상관없음"],
-    question: compose(d.message, d.source),
+    question: compose(d.message, d.source, "", d.grade),
     agree: d.agree === "동의" || d.agree === true ? true : undefined,
     pref_slots: OPTIONS.slotTools.clean(d.pref_slots),   // 모양이 틀리거나 상담 시간이 아닌 것은 빼고 받음
   };
@@ -76,7 +79,7 @@ module.exports = async function handler(req, res) {
     if (!r.ok && missingSlotsColumn(r.status, await r.text().catch(() => ""))) {
       const { pref_slots: slots, ...rest } = row;
       console.warn("consult: pref_slots 칸 없음 → 문의 내용에 붙여 다시 보냄");
-      r = await send({ ...rest, question: compose(body.message, body.source, slotLine(slots)) });
+      r = await send({ ...rest, question: compose(body.message, body.source, slotLine(slots), body.grade) });
     }
     if (r.ok) return res.status(204).end();
     console.error("consult: 관리프로그램 저장 실패", r.status);   // 429 = 같은 번호 1시간 5건 초과 등
