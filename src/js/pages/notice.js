@@ -85,7 +85,7 @@
             <p class="crumb"><a href="index.html">홈</a> › <a href="notice.html">공지 · 소식</a> › 안내</p>
             <figure class="tc-side__logo" aria-hidden="true"><img src="${window.ROOT || ""}assets/img/logo-emblem.svg" alt="" width="62" height="60"></figure>
             <h1 class="tc-page__title">${esc(t.join(" "))}</h1>
-            <p class="tc-page__sub">${esc(n.date)} · 사직점 · 명지점 공통<span class="tc-page__hint"> · 카드를 넘겨 보세요</span></p>
+            <p class="tc-page__sub">${esc(n.date)} · 사직본원 · 명지본원 공통<span class="tc-page__hint"> · 카드를 넘겨 보세요</span></p>
             <img class="tc-side__wordmark" src="${window.ROOT || ""}assets/img/logo-wide.png" alt="장독대국어논술학원" width="659" height="160">
           </div>
           <div class="tc-deck" role="region" aria-roledescription="카드뉴스" aria-label="수강료 조정 안내 카드">

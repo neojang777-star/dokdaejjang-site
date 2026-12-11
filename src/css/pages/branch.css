@@ -95,7 +95,7 @@
 /* 사진·지도 없는 칸을 지운 뒤 배치 */
 .b-loc { grid-template-columns: minmax(0, 1fr); max-width: 760px; }
 .division__main:not(:has(.division__media)) { grid-template-columns: 1fr; }
-/* 사직점 외관 사진은 세로라서 간판이 보이게 위쪽 기준으로 자름 */
+/* 사직본원 외관 사진은 세로라서 간판이 보이게 위쪽 기준으로 자름 */
 .b-hero__photo img[src*="sajik-exterior"], .branch-card__media img[src*="sajik-exterior"] { object-position: 50% 18%; }
 
 /* ---------- 지점 첫 화면: 학년별 과정 · 숫자 ---------- */

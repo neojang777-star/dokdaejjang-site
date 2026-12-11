@@ -1,6 +1,6 @@
 /* =========================================================
    상담 신청서 (메인 · 지점 공용)
-   - 메인: 1단계에서 지점(사직점 · 명지점)부터 고릅니다.
+   - 메인: 1단계에서 지점(사직본원 · 명지본원)부터 고릅니다.
    - 지점 홈페이지: 그 지점이 미리 선택되고, 학년에 맞는 상담 번호를 보여 줍니다.
    - 접수 주소: data/site.js 의 consultEndpoint (비우면 실제 전송 안 함) → /api/consult 가 관리프로그램으로 넘김
    - 학년 · 과정 · 연락 시간 선택지, 상담 희망 일시(상담 가능 시간): js/core/consult-options.js (접수 서버와 같은 파일)
@@ -125,7 +125,7 @@ window.Consult = { init(root, opts = {}) {
     drawSlots();
   });
 
-  /* 지점 한정 학년(초등 → 명지점): 누르면 안내, 지점 선택 화면이면 그 지점을 골라 줌 */
+  /* 지점 한정 학년(초등 → 명지본원): 누르면 안내, 지점 선택 화면이면 그 지점을 골라 줌 */
   const gradeNote = form.querySelector("[data-grade-note]");
   function onlyNote() {
     const gr = form.querySelector('[name="grade"]:checked');
@@ -163,6 +163,7 @@ window.Consult = { init(root, opts = {}) {
           signal: AbortSignal.timeout ? AbortSignal.timeout(10000) : undefined,
         });
         sent = r.ok;
+        if (sent) document.dispatchEvent(new CustomEvent("consult:sent"));   /* 상담 칸 배지 숫자 +1 (consult-count.js) */
         if (!sent) console.warn("[상담 신청] 접수 실패", r.status, await r.text().catch(() => ""));
       } catch (error) {
         console.warn("[상담 신청] 접수 서버에 연결하지 못함", error.name);

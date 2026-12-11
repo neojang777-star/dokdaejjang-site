@@ -272,11 +272,11 @@
       { k: "phone", label: "전화 신청 번호", placeholder: "051-504-3578" },
       { k: "poster", label: "포스터 이미지 경로", placeholder: "/news/이름/poster.webp 또는 assets/img/…" },
       { k: "theme", label: "슬라이드 색 (고르면 첫 화면 슬라이드에 나옴)", type: "select", options: [["", "슬라이드에 안 넣음"], ["orange", "주황"], ["dark", "어두운색"], ["paper", "밝은 종이색"]] },
-      { k: "badge", label: "슬라이드 작은 제목", placeholder: "명지점 · 모집" },
+      { k: "badge", label: "슬라이드 작은 제목", placeholder: "명지본원 · 모집" },
       { k: "facts", label: "슬라이드 핵심 정보 (한 줄에 '항목 | 내용')", conv: pairs(["k", "v"]), rows: 3 },
       { k: "ctaLabel", label: "슬라이드 버튼 글자", get: (n) => n.cta && n.cta.label, set: (n, v) => { if (v) n.cta = Object.assign({}, n.cta, { label: v }); else delete n.cta; } },
       { k: "ctaHref", label: "슬라이드 버튼 연결", get: (n) => n.cta && n.cta.href, set: (n, v) => { if (n.cta) n.cta.href = v || "#consult"; }, placeholder: "sajik.html#consult" },
-      { k: "events", label: "행사 일정 (검색용, 한 줄에 '이름 | 시작 | 끝')", conv: pairs(["name", "start", "end"]), rows: 2, help: "예: 사직점 설명회 | 2026-12-10T19:00:00+09:00" },
+      { k: "events", label: "행사 일정 (검색용, 한 줄에 '이름 | 시작 | 끝')", conv: pairs(["name", "start", "end"]), rows: 2, help: "예: 사직본원 설명회 | 2026-12-10T19:00:00+09:00" },
     ],
     onSave(n, old, isNew, idx) {
       if (!(n.title || [])[0]) return "제목을 입력하세요.";
@@ -423,7 +423,7 @@
       mount() { main.querySelector("#ad-branch").onchange = (e) => { bid = e.target.value; draw(); }; },
       preview: `${bid}.html`,
       fields: [
-        { k: "full", label: "지점 정식 이름", placeholder: "장독대국어논술학원 사직점" },
+        { k: "full", label: "지점 정식 이름", placeholder: "장독대국어논술학원 사직본원" },
         { k: "area", label: "지역 (첫 화면 큰 글자)", placeholder: "사직" },
         { k: "tagline", label: "첫 화면 작은 제목", wide: true },
         { k: "lead", label: "첫 화면 소개 문장", type: "textarea", rows: 2 },

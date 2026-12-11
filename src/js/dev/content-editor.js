@@ -87,7 +87,7 @@
     const ok = C.save(collect());
     const left = out();
     msg.innerHTML = ok
-      ? `저장했습니다. <a class="more-link" href="index.html#faq">메인에서 보기</a> <a class="more-link" href="sajik.html#timetable">사직점 시간표</a>${left ? ` · [예시] ${left}곳 남음` : ""}`
+      ? `저장했습니다. <a class="more-link" href="index.html#faq">메인에서 보기</a> <a class="more-link" href="sajik.html#timetable">사직본원 시간표</a>${left ? ` · [예시] ${left}곳 남음` : ""}`
       : "이 브라우저에서는 저장할 수 없습니다. ‘보낼 내용 복사’로 보내 주세요.";
   });
   document.getElementById("ce-reset").addEventListener("click", () => {

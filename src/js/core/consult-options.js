@@ -8,9 +8,9 @@
 })(typeof self !== "undefined" ? self : this, {
   /* 학년: value = 화면에 보이고 신청서가 보내는 값, band = 관리프로그램 DB 학년 칸 값(허용 6가지: 초등 · 중1·2 · 중3 · 고1 · 고2 · 고3·N수).
      value 와 band 가 다르면 접수 서버가 문의 내용 끝에 '[학년] 중2' 처럼 한 줄로 남깁니다.
-     only: 그 지점에서만 상담 (초등관은 명지점) */
+     only: 그 지점에서만 상담 (초등관은 명지본원) */
   grades: [
-    { value: "초등", band: "초등", level: "elem", only: "myeongji", note: "초등은 명지점(초등관)에서만 상담·수업합니다." },
+    { value: "초등", band: "초등", level: "elem", only: "myeongji", note: "초등은 명지본원(초등관)에서만 상담·수업합니다." },
     { value: "예중1", band: "초등", level: "mid" },
     { value: "중1", band: "중1·2", level: "mid" },
     { value: "중2", band: "중1·2", level: "mid" },

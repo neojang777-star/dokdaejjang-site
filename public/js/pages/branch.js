@@ -44,7 +44,7 @@
   $("#b-facts").innerHTML = [[nSch, "개 학교", "학교별 내신반"], yrs ? [yrs.value, yrs.suffix, yrs.label] : null, [b.divisions.length, "개 과정", "초 · 중 · 고"]]
     .filter(Boolean).map(([n, u, l]) => `<li><strong>${esc(n)}<small>${esc(u)}</small></strong><span>${esc(l)}</span></li>`).join("");
   window.HeroSlider.init(S.news.filter((n) => n.status !== "마감" && n.theme && (n.branch === b.id || n.branch === "all"))
-    .map((n) => Object.assign({}, n, { cta: n.cta && { label: n.cta.label.replace(/^(사직점|명지점) /, ""), href: "#consult" } })));
+    .map((n) => Object.assign({}, n, { cta: n.cta && { label: n.cta.label.replace(/^(사직본원|명지본원) /, ""), href: "#consult" } })));
   }
 
   /* ---------- 지점 정보 ---------- */
