@@ -49,6 +49,7 @@ window.BRANCHES = {
         { name: "내성중" }, { name: "연산중" },
         { name: "거제여중", url: "https://dokdaejjang.kr/school/geojeyeojung/" },
         { name: "부산국제중", url: "https://dokdaejjang.kr/school/busangukjejung-sajik/" },   // 2026-11-29 새로 추가
+        { name: "브니엘예중", url: "https://dokdaejjang.kr/school/bnielyejung/" },   // 2026-12-11 새로 추가
         { name: "이사벨중", url: "https://dokdaejjang.kr/school/isabeljung/" },
         { name: "여명중", url: "https://dokdaejjang.kr/school/yeomyeong/" },
         { name: "동해중", url: "https://dokdaejjang.kr/school/donghaejung/" },
