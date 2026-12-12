@@ -60,7 +60,7 @@
 
   const effects = (window.IntroFX && window.IntroFX.effects) || [];
   const seg = (key, opts) => `<div class="rv-seg" data-key="${key}">${opts.map(([v, l]) => `<button type="button" data-v="${v}">${l}</button>`).join("")}</div>`;
-  const pages = [["index.html", "본원 홈", "main"], ["sajik.html", "사직본원", "sajik"], ["myeongji.html", "명지본원", "myeongji"], ["about.html", "학원 소개", "about"], ["notice.html", "공지", "notice"], ["news.html", "블로그", "news"], ["school.html?s=jinyeogo", "학교 분석", "school"], ["intro-gallery.html", "인트로 비교", "gallery"], ["content.html", "✎ 내용 입력", "content"], ["admin.html", "⚙ 관리 화면", "admin"]];
+  const pages = [["index.html", "본원 홈", "main"], ["sajik.html", "사직본원", "sajik"], ["myeongji.html", "명지분원", "myeongji"], ["about.html", "학원 소개", "about"], ["notice.html", "공지", "notice"], ["news.html", "블로그", "news"], ["school.html?s=jinyeogo", "학교 분석", "school"], ["intro-gallery.html", "인트로 비교", "gallery"], ["content.html", "✎ 내용 입력", "content"], ["admin.html", "⚙ 관리 화면", "admin"]];
 
   const fab = document.createElement("div");
   fab.className = "rv-fab";

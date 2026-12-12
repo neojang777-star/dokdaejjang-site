@@ -74,7 +74,7 @@
         <div class="info-box reveal"><h3>교습비 (월)</h3>
           <dl class="fee-list" data-slot="문구 · site.js fees">${S.fees.map((r) => `<div><dt>${esc(r.k)}</dt><dd>${esc(r.v)}${r.note ? `<small>${esc(r.note)}</small>` : ""}</dd></div>`).join("")}</dl>
           ${feeNext()}
-          <p class="info-note">${esc(opts.regNote || "사직본원 등록번호 제5621호, 명지본원 등록번호 제3155호")}</p></div>
+          <p class="info-note">${esc(opts.regNote || "사직본원 등록번호 제5621호, 명지분원 등록번호 제3155호")}</p></div>
       </div>
       <ol class="steps">${S.steps.map((s) => `<li class="step reveal"><h3>${esc(s.title)}</h3><p>${esc(s.text)}</p></li>`).join("")}</ol>`;
   }

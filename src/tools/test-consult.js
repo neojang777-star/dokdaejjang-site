@@ -26,7 +26,7 @@ const accepts = (d, label) => { const r = toRow({ ...base, ...d }); assert.ok(r.
 const rejects = (d, field) => { const r = toRow({ ...base, ...d }); assert.ok(!r.row && r.invalid.includes(field), `${field} 오류를 잡지 못함`); count++; };
 
 OPTIONS.grades.forEach((g) => accepts({ grade: g.value, branch: g.only || "sajik" }, `학년 '${g.value}'`));
-rejects({ grade: "초등", branch: "sajik" }, "grade_band");   // 초등은 명지본원만
+rejects({ grade: "초등", branch: "sajik" }, "grade_band");   // 초등은 명지분원만
 assert.strictEqual(toRow({ ...base, grade: "중2", message: "질문" }).row.grade_band, "중1·2"); count++;
 assert.strictEqual(toRow({ ...base, grade: "중2", message: "질문", source: "QR" }).row.question, "질문\n\n[학년] 중2\n[유입] QR"); count++;
 assert.strictEqual(toRow({ ...base, grade: "고1" }).row.question, null); count++;

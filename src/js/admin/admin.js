@@ -272,7 +272,7 @@
       { k: "phone", label: "전화 신청 번호", placeholder: "051-504-3578" },
       { k: "poster", label: "포스터 이미지 경로", placeholder: "/news/이름/poster.webp 또는 assets/img/…" },
       { k: "theme", label: "슬라이드 색 (고르면 첫 화면 슬라이드에 나옴)", type: "select", options: [["", "슬라이드에 안 넣음"], ["orange", "주황"], ["dark", "어두운색"], ["paper", "밝은 종이색"]] },
-      { k: "badge", label: "슬라이드 작은 제목", placeholder: "명지본원 · 모집" },
+      { k: "badge", label: "슬라이드 작은 제목", placeholder: "명지분원 · 모집" },
       { k: "facts", label: "슬라이드 핵심 정보 (한 줄에 '항목 | 내용')", conv: pairs(["k", "v"]), rows: 3 },
       { k: "ctaLabel", label: "슬라이드 버튼 글자", get: (n) => n.cta && n.cta.label, set: (n, v) => { if (v) n.cta = Object.assign({}, n.cta, { label: v }); else delete n.cta; } },
       { k: "ctaHref", label: "슬라이드 버튼 연결", get: (n) => n.cta && n.cta.href, set: (n, v) => { if (n.cta) n.cta.href = v || "#consult"; }, placeholder: "sajik.html#consult" },

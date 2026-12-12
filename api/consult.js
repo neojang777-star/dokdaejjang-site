@@ -10,7 +10,7 @@
 const TABLE_URL = "https://rvccoogxneupvghppayg.supabase.co/rest/v1/web_inquiries";
 
 const OPTIONS = require("../public/js/core/consult-options.js");   // 화면 신청서와 같은 선택지
-const BRANCHES = { sajik: "사직점", myeongji: "명지점" };   // 관리프로그램 DB 값 (화면에는 사직본원 · 명지본원으로 보임)
+const BRANCHES = { sajik: "사직점", myeongji: "명지점" };   // 관리프로그램 DB 값 (화면에는 사직본원 · 명지분원으로 보임)
 const COURSES = OPTIONS.courses.map((c) => c.value);
 const TIMES = Object.fromEntries(OPTIONS.times.map((t) => [t.label, t.value]));   // 화면 글자 → DB 값
 const PHONE = /^01[0-9]-?[0-9]{3,4}-?[0-9]{4}$/;
@@ -42,7 +42,7 @@ function toRow(d) {
   const g = gradeOf(d.grade);
   const row = {
     branch_site: BRANCHES[d.branch],
-    grade_band: g && (!g.only || g.only === d.branch) ? g.band : undefined,   // 초등은 명지본원만
+    grade_band: g && (!g.only || g.only === d.branch) ? g.band : undefined,   // 초등은 명지분원만
     courses: courses.every((c) => COURSES.includes(c)) ? courses : undefined,
     school: orNull(d.school, 40),
     name: name.length >= 1 && name.length <= 30 ? name : undefined,

@@ -1,5 +1,5 @@
 /* =========================================================
-   지점 콘텐츠 — 사직본원 · 명지본원
+   지점 콘텐츠 — 사직본원 · 명지분원
    ---------------------------------------------------------
    지점 홈페이지(sajik.html · myeongji.html)는 모두 이 파일 하나로 그려집니다.
    지점을 새로 열면 같은 모양의 항목을 하나 더 만들고 tools/make-branch-pages.py 를 실행하세요.
@@ -18,7 +18,7 @@ window.BRANCHES = {
     place: "https://naver.me/x52o7zCa",
     phones: [
       { label: "중고등 상담", number: "051-504-3578", for: ["mid", "high"] },
-      { label: "초등 상담", number: "051-505-3578", for: ["elem"], noConsult: true },   /* 초등은 명지본원에서만 상담 → 상담 신청 칸의 전화 카드에서는 뺌 */
+      { label: "초등 상담", number: "051-505-3578", for: ["elem"], noConsult: true },   /* 초등은 명지분원에서만 상담 → 상담 신청 칸의 전화 카드에서는 뺌 */
     ],
     /* 부서(학년) 구분 — 지점 홈페이지의 '초등부 / 중등부 / 고등부' 탭 */
     divisions: [
@@ -80,9 +80,9 @@ window.BRANCHES = {
 
   myeongji: {
     id: "myeongji",
-    name: "명지본원",
+    name: "명지분원",
     area: "명지",
-    full: "장독대국어논술학원 명지본원",
+    full: "장독대국어논술학원 명지분원",
     tagline: "명지국제신도시의 초·중·고 국어 전문 학원",
     lead: "부산 명지의 초·중·고 국어 전문 학원입니다. 초등 독서논술, 중등 국어 전 영역, 고등 수능과 학교별 내신을 자체 교재로 가르칩니다.",
     address: "부산광역시 강서구 명지국제8로 271, 8층",
@@ -126,15 +126,15 @@ window.BRANCHES = {
     hours: "평일 15:00부터, 주말 10:00부터",
     heroImg: "assets/img/photos/myeongji-exterior.webp",   // 지점 첫 화면 사진 (시안용)
     photos: [
-      { caption: "명지본원 건물 외관", img: "assets/img/photos/myeongji-exterior.webp" },
+      { caption: "명지분원 건물 외관", img: "assets/img/photos/myeongji-exterior.webp" },
       { caption: "안내 데스크", img: "assets/img/photos/myeongji-desk.webp" },
       { caption: "강의실 복도와 도서관", img: "assets/img/photos/myeongji-hall-library.webp" },
       { caption: "상담실과 도서관", img: "assets/img/photos/myeongji-counsel-library.webp" },
       { caption: "학부모 설명회", img: "assets/img/photos/myeongji-seminar.webp" },
     ],
     faq: [
-      { q: "명지본원은 어디에 있나요?", a: "부산광역시 강서구 명지국제8로 271, 8층에 있습니다. 초등부터 고등까지 국어와 논술을 가르치며, 상담 전화는 051-207-3578입니다." },
-      { q: "명지본원에는 어느 학교 내신반이 있나요?", a: "고등부는 부산남고, 명호고, 경일고, 중등부는 학장중, 명지중, 경일중, 가락중, 명호중, 하남중 내신반을 시험 기간에 별도 시간표로 운영합니다." },
+      { q: "명지분원은 어디에 있나요?", a: "부산광역시 강서구 명지국제8로 271, 8층에 있습니다. 초등부터 고등까지 국어와 논술을 가르치며, 상담 전화는 051-207-3578입니다." },
+      { q: "명지분원에는 어느 학교 내신반이 있나요?", a: "고등부는 부산남고, 명호고, 경일고, 중등부는 학장중, 명지중, 경일중, 가락중, 명호중, 하남중 내신반을 시험 기간에 별도 시간표로 운영합니다." },
     ],
   },
 };

@@ -63,5 +63,5 @@ html[data-branch] .logo__branch { background: var(--brand-btn); border-color: va
 .branch-card[data-branch="myeongji"] { --accent2: #1f5f8b; }
 .branch-card[data-branch="sajik"] { --accent2: #ef7a2c; }
 
-/* ---------- 명지본원 홍보 슬라이드 ---------- */
+/* ---------- 명지분원 홍보 슬라이드 ---------- */
 html[data-branch="myeongji"] .hero__slide--orange { background: #231815 !important; color: #fff; }

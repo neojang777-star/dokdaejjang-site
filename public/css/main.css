@@ -101,7 +101,7 @@
 
 /* =========================================================
    색 규칙
-   ① 바탕 = 베이지 (본원 · 사직본원 · 명지본원 · 상세 페이지 모두 같음, 블랙 테마는 쓰지 않음)
+   ① 바탕 = 베이지 (본원 · 사직본원 · 명지분원 · 상세 페이지 모두 같음, 블랙 테마는 쓰지 않음)
    ② 주요 포인트 = 장독 주황 --brand (버튼 · 큰 숫자 · 강조 글자 · 로고)
    ③ 두 번째 포인트 = --accent2 (작은 이름표 · 섹션 머리글 · 태그 · '자세히 보기' 링크 · 표 머리)
       값은 js/core/settings.js 의 ACCENT2 20가지 중 하나 (data/site.js review.accent2)
@@ -847,7 +847,7 @@ mark { background: color-mix(in srgb, var(--brand) 25%, transparent); color: inh
 .slot-pick__msg { margin: 0.35rem 0 0; font-size: var(--fs-xs); font-weight: 700; color: #d92d20; }
 .slot-pick__msg:empty { display: none; }
 .form__done-slots { margin-top: 0.6rem; font-weight: 700; color: var(--accent-text); }
-/* 지점 한정 학년 안내 (초등 → 명지본원) */
+/* 지점 한정 학년 안내 (초등 → 명지분원) */
 .field__note { margin: 0.5rem 0 0; padding: 0.55rem 0.75rem; border-radius: var(--radius-sm); background: color-mix(in srgb, var(--brand) 8%, var(--surface)); color: var(--accent-text); font-size: var(--fs-xs); font-weight: 700; line-height: 1.5; }
 .field__note[hidden] { display: none; }
 .field__note .more-link { margin-left: 0.3rem; }
@@ -2215,5 +2215,5 @@ html[data-branch] .logo__branch { background: var(--brand-btn); border-color: va
 .branch-card[data-branch="myeongji"] { --accent2: #1f5f8b; }
 .branch-card[data-branch="sajik"] { --accent2: #ef7a2c; }
 
-/* ---------- 명지본원 홍보 슬라이드 ---------- */
+/* ---------- 명지분원 홍보 슬라이드 ---------- */
 html[data-branch="myeongji"] .hero__slide--orange { background: #231815 !important; color: #fff; }

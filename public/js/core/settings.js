@@ -104,7 +104,7 @@ window.BG30 = [
   /* 색은 확정: 예전에 검토 패널에서 눌러 저장된 바탕색 · 포인트색 · 테마는 쓰지 않음 */
   delete saved.bg; delete saved.accent2; delete saved.theme;
   const s = Object.assign({}, base, saved);
-  /* 두 번째 포인트 색은 사이트마다 따로 (본원 main · 사직본원 sajik · 명지본원 myeongji) */
+  /* 두 번째 포인트 색은 사이트마다 따로 (본원 main · 사직본원 sajik · 명지분원 myeongji) */
   const A2_DEF = { main: "11", sajik: "21", myeongji: "01" };
   const baseA2 = typeof base.accent2 === "object" ? base.accent2 : {};
   s.accent2 = Object.assign({}, A2_DEF, baseA2, typeof saved.accent2 === "object" ? saved.accent2 : {});

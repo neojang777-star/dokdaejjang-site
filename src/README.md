@@ -32,7 +32,7 @@ HTML · CSS · JS로 만든 사이트입니다. 별도 프레임워크나 설치
 | 바꾸고 싶은 것 | 파일 |
 |---|---|
 | 기본 색 · 글꼴 · 글자 크기 · 여백 값 | `css/base/tokens.css` |
-| 포인트 색 · 사직본원 / 명지본원 색 | `css/base/theme.css` |
+| 포인트 색 · 사직본원 / 명지분원 색 | `css/base/theme.css` |
 | 글자 · 섹션 제목 · PC 내용 폭 등 기본 | `css/base/base.css` |
 | 맨 위 메뉴(헤더) | `css/layout/header.css` |
 | 맨 아래 정보(푸터) | `css/layout/footer.css` |
