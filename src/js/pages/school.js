@@ -66,7 +66,7 @@
         <div class="exam-switch__list">${EX.map((e, i) => `<button type="button" role="tab" class="exam-switch__btn" data-ex="${esc(e.k)}" aria-selected="${e.k === curEx}">
           <span class="exam-switch__year">${esc(e.y)}${i === 0 ? ' <em>최신</em>' : ""}</span>
           <strong>${esc(e.t)}</strong>
-          <span class="exam-switch__meta">${esc(e.d)} · ${esc(e.g)}</span></button>`).join("")}</div>
+          <span class="exam-switch__meta">${e.d ? esc(e.d) + " · " : ""}${esc(e.g)}</span></button>`).join("")}</div>
       </div>
       ${EX.map((e) => `<div class="exam-panel" role="tabpanel" data-ex="${esc(e.k)}"${e.k === curEx ? "" : " hidden"}>${groupHtml(d.sec.filter((x) => x.ex === e.k))}</div>`).join("")}
       ${window.UI.docSections(d.sec.filter((x) => !exKeys.includes(x.ex)))}`;
