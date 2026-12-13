@@ -47,7 +47,7 @@ document.addEventListener("DOMContentLoaded", () => setTimeout(function detailPa
         <span class="eyebrow">상담 신청</span><h2 class="section-title">${bid && B[bid] ? esc(B[bid].name) + " <em>상담 신청</em>" : "고민만 들고 <em>오세요</em>"}</h2>
         <p class="section-lead">연락처만 남기시면 ${bid && B[bid] ? "" : "지점에서 "}바로 연락드립니다.</p>
         <div class="consult__calls">${UIx ? list.map((b) => UIx.calls(b.phones, b.name, bid ? b : undefined)).join("") + (bid && B[bid] ? "" : UIx.kakao(null, "call")) + UIx.replyNote() : ""}</div>
-        <p class="consult__note">${bid && B[bid] ? esc(B[bid].address) + " · " : ""}운영 시간 · 평일 15:00부터, 주말 10:00부터</p></div>
+        <p class="consult__note">${bid && B[bid] ? esc(B[bid].address) + " · " : ""}운영 시간 · 수~금 15:00부터, 토 · 일 10:00부터 (월 · 화 휴무)</p></div>
       <div class="consult-form-slot"></div></div>`;
     document.getElementById("main").appendChild(consult);
     if (window.Consult) window.Consult.init(consult.querySelector(".consult-form-slot"), { branch: bid && B[bid] ? bid : null });

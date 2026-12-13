@@ -135,7 +135,9 @@ window.BG30 = [
   /* ---------- 소식: 마감일(없으면 마지막 일정 날짜)이 지나면 자동으로 '마감' — js/core/news-status.js ---------- */
   /* 공개 대기(hold: true) 소식 · 교습비 변경은 화면에 내보내지 않음 */
   if (window.SITE) {
-    window.SITE.news = (window.SITE.news || []).filter((n) => !n.hold);
+    /* show: { from, to } 가 있으면 그 기간(한국 날짜)에만 보임 — 예: 휴무 안내는 첫날 나오고 끝난 다음 날 사라짐 */
+    const kst = new Date(Date.now() + 9 * 3600 * 1000).toISOString().slice(0, 10);
+    window.SITE.news = (window.SITE.news || []).filter((n) => !n.hold && (!n.show || ((!n.show.from || kst >= n.show.from) && (!n.show.to || kst <= n.show.to))));
     if (window.SITE.feesNext && window.SITE.feesNext.hold) window.SITE.feesNext = null;
   }
   if (window.SITE && window.SITE.news && window.NewsStatus) {

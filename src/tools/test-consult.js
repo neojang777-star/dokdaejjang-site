@@ -55,8 +55,8 @@ const slots = (v) => toRow({ ...base, pref_slots: v }).row.pref_slots;
 assert.deepStrictEqual(slots(undefined), []); count++;
 assert.deepStrictEqual(slots([{ date: d1.date, time: t1 }, { date: d1.date, time: t1 }, { date: d2.date, time: t2 }]), [{ date: d1.date, time: t1 }, { date: d2.date, time: t2 }].slice(0, OPTIONS.slots.max)); count++;
 assert.strictEqual(slots(T.timesFor(d1.date).slice(0, 5).map((time) => ({ date: d1.date, time }))).length, OPTIONS.slots.max); count++;
-const sunday = T.dates().find((d) => d.dow === 0).date;
-assert.deepStrictEqual(slots([{ date: sunday, time: "14:00" }, { date: d1.date, time: "23:00" }, "x"]), []); count++;
+const monday = T.dates().find((d) => d.dow === 1).date;   /* 월 · 화 휴무 */
+assert.deepStrictEqual(slots([{ date: monday, time: "16:00" }, { date: d1.date, time: "23:00" }, "x"]), []); count++;
 assert.ok(T.dates().every((d) => d.date > T.todayKST()), "오늘이나 지난 날짜가 나옴"); count++;
 
 /* DB에 pref_slots 칸이 없을 때: 칸을 빼고 문의 내용 끝에 붙여 한 번만 다시 보냄 */

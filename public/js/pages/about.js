@@ -46,7 +46,7 @@
           <h2 class="section-title">고민만 들고 <em>오세요</em></h2>
           <p class="section-lead">연락처만 남기시면 지점에서 바로 연락드립니다.</p>
           <div class="consult__calls" id="consult-calls"></div>
-          <p class="consult__note">운영 시간 · 평일 15:00부터, 주말 10:00부터</p>
+          <p class="consult__note">운영 시간 · 수~금 15:00부터, 토 · 일 10:00부터 (월 · 화 휴무)</p>
         </div>
         <div id="consult-form"></div>
       </div>

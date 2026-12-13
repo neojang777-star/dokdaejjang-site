@@ -65,7 +65,7 @@ window.BRANCHES = {
       },
     },
     kakao: "",               // 지점 카카오톡 채널 주소 (비우면 본원 채널 사용)
-    hours: "평일 15:00부터, 주말 10:00부터",
+    hours: "수~금 15:00부터, 토 · 일 10:00부터 (월 · 화 휴무)",
     heroImg: "assets/img/photos/sajik-exterior.webp",   // 지점 첫 화면 사진 (시안용)
     photos: [
       { caption: "사직본원 건물 외관", img: "assets/img/photos/sajik-exterior.webp" },
@@ -123,7 +123,7 @@ window.BRANCHES = {
       },
     },
     kakao: "",               // 지점 카카오톡 채널 주소 (비우면 본원 채널 사용)
-    hours: "평일 15:00부터, 주말 10:00부터",
+    hours: "수~금 15:00부터, 토 · 일 10:00부터 (월 · 화 휴무)",
     heroImg: "assets/img/photos/myeongji-exterior.webp",   // 지점 첫 화면 사진 (시안용)
     photos: [
       { caption: "명지분원 건물 외관", img: "assets/img/photos/myeongji-exterior.webp" },
