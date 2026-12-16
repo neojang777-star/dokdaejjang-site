@@ -91,7 +91,7 @@
       case "p": return `<p${x.note ? ' class="doc-note"' : ""}>${t(x.x)}</p>`;
       case "quote": return `<blockquote class="doc-quote">${t(x.x)}</blockquote>`;
       case "ul": return `<ul class="doc-ul">${x.x.map((li) => `<li>${t(li)}</li>`).join("")}</ul>`;
-      case "steps": return `<ol class="steps steps--doc">${x.x.map(([h, p]) => `<li class="step"><h3>${t(h)}</h3><p>${t(p)}</p></li>`).join("")}</ol>`;
+      case "steps": return `<ol class="steps steps--doc">${x.x.map(([h, p]) => `<li class="step"><h3>${t(h)}</h3>${p ? `<p>${t(p)}</p>` : ""}</li>`).join("")}</ol>`;
       case "qa": return `<details class="faq-item doc-qa"><summary class="faq-item__q"><span class="faq-item__text">${t(x.q)}</span></summary><p class="faq-item__long">${t(x.a)}</p></details>`;
       case "cards": return `<div class="principles">${x.x.map(([h, p]) => `<div class="principle"><div class="principle__title">${t(h)}</div><p>${t(p)}</p></div>`).join("")}</div>`;
       default: return "";

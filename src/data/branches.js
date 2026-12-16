@@ -31,7 +31,7 @@ window.BRANCHES = {
       high: [
         { name: "진여고", url: "https://dokdaejjang.kr/school/jinyeogo/" },
         { name: "동래고", url: "https://dokdaejjang.kr/school/dongnaego/" },
-        { name: "양정고" },
+        { name: "양정고", url: "https://dokdaejjang.kr/school/yangjeonggo/" },   // 2026-12-16 분석 페이지 추가
         { name: "동인고", url: "https://dokdaejjang.kr/school/dongingo/" },
         { name: "사직고", url: "https://dokdaejjang.kr/school/sajikgo/" },
         { name: "이사벨고", url: "https://dokdaejjang.kr/school/isabel/" },
@@ -99,7 +99,7 @@ window.BRANCHES = {
     schools: {
       high: [
         { name: "부산남고", url: "https://dokdaejjang.kr/school/busannamgo/" },
-        { name: "명호고" },
+        { name: "명호고", url: "https://dokdaejjang.kr/school/myeonghogo/" },   // 2026-12-13 분석 페이지 추가
         { name: "경일고", url: "https://dokdaejjang.kr/school/gyeongilgo/" },
       ],
       mid: [
