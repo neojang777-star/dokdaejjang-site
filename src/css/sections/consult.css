@@ -95,7 +95,7 @@
 .slot-day small { font-size: 0.72rem; font-weight: 700; color: var(--ink-3); }
 .slot-day.is-sat small { color: #2b5fb4; }
 .slot-day:disabled { opacity: 0.35; cursor: not-allowed; }
-.slot-day[aria-pressed="true"] { border-color: var(--brand); background: var(--brand); color: #fff; }
+.slot-day[aria-pressed="true"] { border-color: var(--pick, var(--brand)); background: var(--pick, var(--brand)); color: #fff; }
 .slot-day[aria-pressed="true"] small { color: rgba(255, 255, 255, 0.85); }
 .slot-pick__times { display: grid; grid-template-columns: repeat(auto-fill, minmax(52px, 1fr)); gap: 0.3rem; }
 .slot-pick__empty { grid-column: 1 / -1; margin: 0; font-size: var(--fs-xs); color: var(--ink-3); }
@@ -137,3 +137,11 @@
 .consult-count__note { margin: 0.75rem 0 0; font-size: var(--fs-xs); font-weight: 700; color: var(--ink-3); }
 .consult-count__item.is-bump p { animation: countBump 0.6s ease; transform-origin: left center; }
 @media (prefers-reduced-motion: reduce) { .consult-count::after, .consult-count .live-dot { animation: none; } }
+
+/* 선택 칸(지점 · 학년 · 과정 · 연락 시간): 고른 칸이 한눈에 보이게 (2026-12-16) */
+.option span { position: relative; border-width: 2px; transition: background-color .15s, color .15s, border-color .15s; }
+.option input:checked + span { border-color: var(--pick, var(--brand)); background: var(--pick, var(--brand)); color: #fff; box-shadow: 0 4px 12px color-mix(in srgb, var(--pick, var(--brand)) 35%, transparent); }
+form[data-pick="sajik"] { --pick: #ef7a2c; }      /* 사직본원 주황 (theme.css 지점 색과 같음) */
+form[data-pick="myeongji"] { --pick: #1f5f8b; }   /* 명지분원 파랑 */
+.option input:checked + span small { color: rgba(255,255,255,.85); }
+.option input:checked + span::before { content: "✓"; position: absolute; top: 4px; right: 7px; font-size: 0.8rem; font-weight: 900; line-height: 1; }

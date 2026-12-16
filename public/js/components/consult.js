@@ -25,7 +25,7 @@ window.Consult = { init(root, opts = {}) {
           <div class="option-grid option-grid--wide">${ids.map((id) => `<label class="option"><input type="radio" name="branch" value="${id}"><span>${esc(B[id].name)}<small>${esc(B[id].address.split(" ").slice(1, 3).join(" "))}</small></span></label>`).join("")}</div>
           <p class="field__error" data-err="branch"></p></fieldset>`}
         <fieldset class="field"><legend>학생 학년 *</legend>
-          <div class="option-grid">${O.grades.map((g) => `<label class="option"><input type="radio" name="grade" value="${esc(g.value)}" data-lv="${g.level}"${g.only ? ` data-only="${g.only}"` : ""}><span>${esc(g.label || g.value)}</span></label>`).join("")}</div>
+          <div class="option-grid option-grid--grade">${O.grades.map((g) => `<label class="option"><input type="radio" name="grade" value="${esc(g.value)}" data-lv="${g.level}"${g.only ? ` data-only="${g.only}"` : ""}><span>${esc(g.label || g.value)}</span></label>`).join("")}</div>
           <p class="field__note" data-grade-note hidden></p>
           <p class="field__error" data-err="grade"></p></fieldset>
         <fieldset class="field"><legend>관심 과정 (여러 개 선택 가능)</legend>
@@ -136,6 +136,10 @@ window.Consult = { init(root, opts = {}) {
     gradeNote.innerHTML = `${esc(opt.note)}${fixed && fixed !== only ? ` <a class="more-link" href="${only}.html#consult">${esc(B[only].name)} 상담 신청으로 가기</a>` : fixed ? "" : ` ${esc(B[only].name)}을 선택했습니다.`}`;
   }
   form.addEventListener("change", (e) => { if (e.target.name === "grade" || e.target.name === "branch") { onlyNote(); err("grade"); } });
+  /* 선택 칸 색: 지점 페이지는 그 지점 색, 본원 메인은 고른 지점 색 (2026-12-16) */
+  const pickColor = () => { const br = fixed || form.querySelector('[name="branch"]:checked')?.value; if (br) form.dataset.pick = br; else delete form.dataset.pick; };
+  form.addEventListener("change", (e) => { if (e.target.name === "branch" || e.target.name === "grade") pickColor(); });
+  pickColor();
 
   if (opts.grade) { const g = form.querySelector(`[name="grade"][value="${opts.grade}"]`); if (g) { g.checked = true; onlyNote(); } }
 
