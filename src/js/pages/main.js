@@ -63,7 +63,7 @@
         <p class="branch-card__addr">${esc(b.address)}</p>
         <div class="chips">${b.divisions.map((d) => `<span class="chip chip--brand">${esc(d.name)}</span>`).join("")}<span class="chip">학교별 내신반 ${nSchools}곳</span></div>
         <div class="branch-card__phones">${b.phones.map((p) => `<span class="chip" style="justify-content:space-between;min-height:40px;border-radius:10px"><span>${esc(p.label)}</span>&nbsp;<b>${esc(p.number)}</b></span>`).join("")}</div>
-        <div class="branch-card__foot"><span class="chip">등록번호 ${esc(b.regNo)}</span>${b.regNoElem ? `<span class="chip">초등관 등록번호 ${esc(b.regNoElem)}</span>` : ""}<span class="branch-card__go">${esc(b.name)} 홈페이지 →</span></div>
+        <div class="branch-card__foot"><span class="branch-card__reg">등록번호 ${esc(b.regNo)}${b.regNoElem ? `<i>·</i>초등관 ${esc(b.regNoElem)}` : ""}</span><span class="branch-card__go">${esc(b.name)} 홈페이지 →</span></div>
       </div></a>`;
   }).join("");
 
