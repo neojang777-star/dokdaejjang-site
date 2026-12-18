@@ -272,3 +272,11 @@
 @media (prefers-reduced-motion: reduce) { #hero-logo.hero-brand__logo::before { animation: none; } }
 @media (min-width: 1101px) { #hero-logo.hero-brand__logo.is-aligned { transform: none; } }
 .hero-logo-note { color: var(--hero-ink); font-weight: 600; }   /* 로고 설명 더 진하게 (2026-12-18) */
+/* 창을 줄였을 때(PC 좁은 화면) 깨짐 방지 (2026-12-18) */
+.hero-history time { white-space: nowrap; }
+@media (min-width: 1101px) and (max-width: 1500px) {
+  .hero-history time { font-size: clamp(1rem, 0.55rem + 0.75vw, 1.32rem); }
+  .hero-history li { padding-left: 0.45rem; padding-right: 0.25rem; }
+  .hero-history span { font-size: 0.7rem; }
+  .hero-logo-note { left: 0; right: 0; font-size: 0.8rem; line-height: 1.6; }
+}

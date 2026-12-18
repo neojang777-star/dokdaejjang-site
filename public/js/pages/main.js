@@ -32,7 +32,16 @@
   const alignLogo = () => {
     const logo = $("#hero-logo"), title = $("#hero-title"), slide = logo && logo.offsetParent;
     if (!logo || !title || !slide) return;
+    logo.style.left = ""; logo.style.width = ""; logo.style.padding = "";
     if (innerWidth <= 1100) { logo.style.top = ""; logo.classList.remove("is-aligned"); return; }
+    /* 창이 좁으면: 로고와 설명이 왼쪽 지점 버튼 · 연혁과 겹치지 않게 오른쪽으로 밀고, 모자라면 로고를 줄임 (2026-12-18) */
+    const sr = slide.getBoundingClientRect();
+    const leftEdge = Math.max(0, ...[...document.querySelectorAll(".hero__branches > *, #hero-proof .hero-history")].map((e) => e.getBoundingClientRect().right)) - sr.left + 20 + logo.offsetWidth * 0.15;   // 바깥 점선(원보다 15% 바깥)까지 띄움
+    const rightEdge = sr.width - 110;   // 오른쪽 떠 있는 상담 · 전화 버튼 자리
+    if (logo.offsetLeft < leftEdge) {
+      const w = Math.round(Math.min(logo.offsetWidth, Math.max(220, (rightEdge - leftEdge) / 1.15)));
+      logo.style.width = w + "px"; logo.style.padding = Math.round(w * 0.17) + "px"; logo.style.left = leftEdge + "px";
+    }
     const t = title.getBoundingClientRect().top - slide.getBoundingClientRect().top;
     logo.style.top = Math.round(t + logo.offsetWidth * 0.15) + "px"; logo.classList.add("is-aligned");   // 바깥 점선(원보다 15% 바깥)의 맨 위 = 장쌤이랑 맨 위
   };
