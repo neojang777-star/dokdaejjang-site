@@ -157,3 +157,18 @@ html[data-branch] .section { padding-block: clamp(4.5rem, 3rem + 5vw, 8rem); }
 @media (max-width: 600px) {
   .b-hero__title { font-size: clamp(2.3rem, 10vw, 2.9rem); }
 }
+
+/* 지점 홈 띠: 16년 + 학원 연혁표 (2026-12-18) */
+.b-proof__stats--history { grid-template-columns: 220px minmax(0, 1fr); }
+.b-proof__stats--history > li:first-child { display: flex; flex-direction: column; justify-content: center; }
+.b-proof__stats--history > li.b-proof__history { padding: 0.9rem 1.2rem; }
+.b-proof__history ol { display: grid; grid-template-rows: repeat(4, auto); grid-auto-flow: column; gap: 0.35rem 2rem; margin: 0; padding: 0; list-style: none; }
+.b-proof__stats .b-proof__history ol li { display: grid; grid-template-columns: 5.4rem 1fr; gap: 0.5rem; align-items: baseline; padding: 0; border: 0; border-radius: 0; background: none; }
+.b-proof__stats .b-proof__history time { font-weight: 800; font-size: 0.84rem; color: #fff; opacity: 0.8; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.b-proof__stats .b-proof__history span { margin-top: 0; font-size: 0.86rem; font-weight: 700; color: var(--band-ink); line-height: 1.45; }
+@media (max-width: 900px) { .b-proof__stats--history { grid-template-columns: 1fr; } .b-proof__history ol { grid-template-rows: none; grid-auto-flow: row; } }
+@media (max-width: 640px) {
+  .b-proof__stats--history > li.b-proof__history { display: block; padding: 0.7rem 0.85rem; }
+  .b-proof__stats .b-proof__history ol li { display: grid; grid-template-columns: 4.6rem 1fr; gap: 0.4rem; }
+  .b-proof__stats .b-proof__history time, .b-proof__stats .b-proof__history span { font-size: 0.76rem; }
+}

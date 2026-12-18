@@ -153,12 +153,13 @@
   UI.faq($("#faq-box"), b.faq.concat(S.faq.filter((f) => (f.cat !== "join" || f.q.includes("입학")) && f.q !== "학교별 내신반이 있나요?" /* 지점 질문과 겹쳐 뺌 */)).map((f) => Object.assign({ cat: "all" }, f, { top: false })));
   }
 
-  /* ---------- 실적 띠 (대표원장 지도 이력 기준) ---------- */
+  /* ---------- 실적 띠: 2026-12-18 숫자 삭제 → 장독대국어 16년 + 학원 연혁표 ---------- */
   if (has("#proof-box") && S.results) {   // 검토 패널의 "실적 숨기기"는 CSS(.hide-results)로 함께 숨김
     const R = S.results, P = S.principal;
     $("#proof-box").innerHTML = `<div class="b-proof__head"><p class="b-proof__kicker">${esc(R.eyebrow)}</p><p class="b-proof__who">${esc(P.role)} ${esc(P.name)} · ${P.career.map(esc).join(" · ")}</p></div>
-      <ul class="b-proof__stats">${R.stats.map((s) => `<li><strong>${esc(String(s.value))}${s.plus ? "+" : ""}<small>${esc(s.suffix)}</small></strong><span>${esc(s.label)}</span></li>`).join("")}</ul>
-      <p class="b-proof__note">${R.disclaimer ? esc(R.disclaimer) + " " : ""}<a href="index.html#results">실적 자세히 보기</a></p>`;
+      <ul class="b-proof__stats b-proof__stats--history">${R.stats.map((s) => `<li><strong>${esc(String(s.value))}${s.plus ? "+" : ""}<small>${esc(s.suffix)}</small></strong><span>${esc(s.label)}</span></li>`).join("")}
+        <li class="b-proof__history"><ol>${(R.history || []).map((h) => `<li><time>${esc(h.date)}</time><span>${esc(h.title)}</span></li>`).join("")}</ol></li></ul>
+      ${R.disclaimer ? `<p class="b-proof__note">${esc(R.disclaimer)}</p>` : ""}`;   // 2026-12-18: 메인 실적 섹션을 내려 '실적 자세히 보기' 링크 삭제
   } else if (has("#proof")) $("#proof").hidden = true;
 
   /* ---------- 랜딩 중간 상담 띠 ---------- */

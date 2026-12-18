@@ -22,10 +22,12 @@
   /* 실적 띠 */
   const R = S.results;
   const fmt = (n) => Number(n).toLocaleString("ko-KR");
-  $("#hero-proof").innerHTML = R.stats.filter((s) => s.hero).map((s) => `
-    <li class="hero-proof__item"><div class="hero-proof__num"><span data-count="${s.value}">0</span>${s.plus ? "<em>+</em>" : ""}<small>${esc(s.suffix)}</small></div>
-    <div class="hero-proof__label">${esc(s.label)}</div></li>`).join("");
-
+  /* 첫 화면 상자: 장독대국어 16년 + 학원 연혁표 (2026-12-18 대표원장님 회의: 진학 실적 숫자 대신) */
+  const yr = R.stats.find((s) => s.hero) || R.stats[0];
+  $("#hero-proof").innerHTML = `<div class="hero-proof__head">${yr ? `<b class="hero-proof__years"><span data-count="${yr.value}">0</span>${esc(yr.suffix)}</b>` : ""}<span>${esc(yr ? yr.label : "")} 연혁</span></div>
+    <ol class="hero-history">${(R.history || []).map((h) => `<li><time>${esc(h.date.split(".")[0])}</time><span>${esc(h.title)}</span></li>`).join("")}</ol>`;
+  /* 로고 아래 로고 설명 */
+  if (R.logo) { const note = document.createElement("p"); note.className = "hero-logo-note"; note.textContent = R.logo.text; $("#hero-logo").appendChild(note); }
   /* 슬라이드: 진행 중인 소식만 */
   /* 2번째 장: 대표원장 소개 — 사진 · 이력 · 실적 숫자 · 서명 */
   const P0 = S.principal, R0 = S.results || {};
