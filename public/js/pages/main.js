@@ -28,6 +28,17 @@
     <ol class="hero-history">${(R.history || []).map((h) => `<li><time>${esc(h.date.split(".")[0])}</time><span>${esc(h.title)}</span></li>`).join("")}</ol>`;
   /* 로고 아래 로고 설명 */
   if (R.logo) { const note = document.createElement("p"); note.className = "hero-logo-note"; note.textContent = R.logo.text; $("#hero-logo").appendChild(note); }
+  /* PC: 로고 위쪽을 '장쌤이랑' 첫 줄 높이에 맞춤 (2026-12-18 원장님) */
+  const alignLogo = () => {
+    const logo = $("#hero-logo"), title = $("#hero-title"), slide = logo && logo.offsetParent;
+    if (!logo || !title || !slide) return;
+    if (innerWidth <= 1100) { logo.style.top = ""; logo.classList.remove("is-aligned"); return; }
+    const t = title.getBoundingClientRect().top - slide.getBoundingClientRect().top;
+    logo.style.top = Math.round(t + logo.offsetWidth * 0.15) + "px"; logo.classList.add("is-aligned");   // 바깥 점선(원보다 15% 바깥)의 맨 위 = 장쌤이랑 맨 위
+  };
+  alignLogo(); addEventListener("load", alignLogo);
+  addEventListener("resize", () => { clearTimeout(alignLogo.t); alignLogo.t = setTimeout(alignLogo, 120); });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(alignLogo);
   /* 슬라이드: 진행 중인 소식만 */
   /* 2번째 장: 대표원장 소개 — 사진 · 이력 · 실적 숫자 · 서명 */
   const P0 = S.principal, R0 = S.results || {};
