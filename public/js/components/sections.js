@@ -51,7 +51,7 @@
   }
 
   /* 수업 과정 카드 */
-  function courses(list) {
+  function courses(list, opts = {}) {
     return list.map((c) => `
       <article class="course reveal">
         ${slotImg(c.img, c.level + " 수업 사진", "course__media", "사진 · courses." + c.id)}
@@ -60,7 +60,7 @@
           <h3 class="course__title" data-slot="문구 · courses.${esc(c.id)}">${esc(c.title)}</h3>
           <p class="course__text">${esc(c.text)}</p>
           <ul class="course__points">${c.points.map((p) => `<li>${esc(p)}</li>`).join("")}</ul>
-          <div class="course__fee">${esc(c.fee)}</div>
+          ${opts.hideFee ? "" : `<div class="course__fee">${esc(c.fee)}</div>`}
         </div>
       </article>`).join("");
   }
@@ -70,16 +70,22 @@
     /* 지점별 수업 운영 바꾸기: opts.schedule = { 항목: 새 문구 | null(빼기) } */
     const over = opts.schedule || {};
     const schedule = S.schedule.filter((r) => over[r.k] !== null).map((r) => (over[r.k] ? { k: r.k, v: over[r.k] } : r));
+    const run = `<div class="info-box reveal"><h3>수업 운영</h3>
+          <dl class="kv" data-slot="문구 · site.js schedule">${schedule.map((r) => `<div><dt>${esc(r.k)}</dt><dd>${esc(r.v)}</dd></div>`).join("")}</dl></div>`;
+    const steps = `<ol class="steps">${S.steps.map((s) => `<li class="step reveal"><h3>${esc(s.title)}</h3><p>${esc(s.text)}</p></li>`).join("")}</ol>`;
+    /* 메인: 수업 운영 | 사직본원 교습비 | 명지분원 교습비 (세 칸 나란히, 2026-12-18) */
+    if (opts.branches) return `
+      <div class="info-grid info-grid--3">${run}${opts.branches.map((b) => `<div class="info-box reveal"><h3>${esc(b.name)} 교습비 (월)</h3>
+          ${b.feeTable ? feeTableHtml(b.feeTable) : `<dl class="fee-list fee-list--tight">${(b.fees || S.fees).map((r) => `<div><dt>${esc(r.k)}</dt><dd>${esc(r.v)}</dd></div>`).join("")}</dl>`}
+          <p class="info-note">등록번호 ${esc(b.regNo)}${b.regNoElem ? ` · 초등관 ${esc(b.regNoElem)}` : ""}</p></div>`).join("")}</div>${steps}`;
     return `
-      <div class="info-grid">
-        <div class="info-box reveal"><h3>수업 운영</h3>
-          <dl class="kv" data-slot="문구 · site.js schedule">${schedule.map((r) => `<div><dt>${esc(r.k)}</dt><dd>${esc(r.v)}</dd></div>`).join("")}</dl></div>
+      <div class="info-grid">${run}
         <div class="info-box reveal"><h3>교습비 (월)</h3>
           ${opts.feeTable ? feeTableHtml(opts.feeTable) : `<dl class="fee-list" data-slot="문구 · site.js fees">${(opts.fees || S.fees).map((r) => `<div><dt>${esc(r.k)}</dt><dd>${esc(r.v)}${r.note ? `<small>${esc(r.note)}</small>` : ""}</dd></div>`).join("")}</dl>
           ${opts.fees ? "" : feeNext()}`}
           <p class="info-note">${esc(opts.regNote || "사직본원 등록번호 제5621호, 명지분원 등록번호 제3155호")}</p></div>
       </div>
-      <ol class="steps">${S.steps.map((s) => `<li class="step reveal"><h3>${esc(s.title)}</h3><p>${esc(s.text)}</p></li>`).join("")}</ol>`;
+      ${steps}`;
   }
 
   /* 글 블록 (학교 분석 · 학원 소개 공용): tbl 표 · sub 소제목+문단 · p 문단 · ul 목록 · steps 준비 포인트 · qa 질문 · quote 인용 */

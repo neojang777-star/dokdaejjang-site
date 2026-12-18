@@ -103,8 +103,9 @@
   window.onView([...document.querySelectorAll(".pass-card")], (el) => el.classList.add("is-visible"), 0.2);
 
   /* ---------- 수업 과정 ---------- */
-  $("#course-grid").innerHTML = UI.courses(S.courses);
-  $("#course-info").innerHTML = UI.infoBlock();
+  /* 2026-12-18: 지점과 같게 — 과정 카드 교습비 빼고, 수업 운영 본수업 문구 · 개설 시간 삭제, 교습비는 지점별 */
+  $("#course-grid").innerHTML = UI.courses(S.courses, { hideFee: true });
+  $("#course-info").innerHTML = UI.infoBlock({ schedule: { "본수업": "주중, 토, 일 중 선택", "개설 시간": null }, branches: ids.map((id) => B[id]) });
 
   /* ---------- 학교별 기출 분석 ---------- */
   UI.schools($("#school-box"), ids);
