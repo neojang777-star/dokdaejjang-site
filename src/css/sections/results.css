@@ -271,3 +271,4 @@
 }
 @media (prefers-reduced-motion: reduce) { #hero-logo.hero-brand__logo::before { animation: none; } }
 @media (min-width: 1101px) { #hero-logo.hero-brand__logo.is-aligned { transform: none; } }
+.hero-logo-note { color: var(--hero-ink); font-weight: 600; }   /* 로고 설명 더 진하게 (2026-12-18) */

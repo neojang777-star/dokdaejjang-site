@@ -26,9 +26,11 @@ const accepts = (d, label) => { const r = toRow({ ...base, ...d }); assert.ok(r.
 const rejects = (d, field) => { const r = toRow({ ...base, ...d }); assert.ok(!r.row && r.invalid.includes(field), `${field} 오류를 잡지 못함`); count++; };
 
 OPTIONS.grades.forEach((g) => accepts({ grade: g.value, branch: g.only || "sajik" }, `학년 '${g.value}'`));
-rejects({ grade: "초등", branch: "sajik" }, "grade_band");   // 초등은 명지분원만
-assert.strictEqual(toRow({ ...base, grade: "중2", message: "질문" }).row.grade_band, "중1·2"); count++;
-assert.strictEqual(toRow({ ...base, grade: "중2", message: "질문", source: "QR" }).row.question, "질문\n\n[학년] 중2\n[유입] QR"); count++;
+accepts({ grade: "초등", branch: "sajik" }, "초등 · 사직본원(초등관)");
+// 2026-12-18 관리프로그램 합의: 고른 학년 그대로 저장
+[["초등", "초등", "myeongji"], ["예중1", "예중1"], ["중1", "중1"], ["중2", "중2"], ["중3", "중3"], ["고1", "고1"], ["고2", "고2"], ["예비고3", "예비고3"], ["고3", "고3"]]
+  .forEach(([v, band, br]) => { assert.strictEqual(toRow({ ...base, grade: v, branch: br || "sajik" }).row.grade_band, band, v); count++; });
+assert.strictEqual(toRow({ ...base, grade: "중2", message: "질문", source: "QR" }).row.question, "질문\n\n[유입] QR"); count++;
 assert.strictEqual(toRow({ ...base, grade: "고1" }).row.question, null); count++;
 OPTIONS.courses.forEach((c) => accepts({ course: c.value }, `과정 '${c.value}'`));
 accepts({ course: OPTIONS.courses.map((c) => c.value).join(", ") }, "과정 여러 개");

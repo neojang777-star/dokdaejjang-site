@@ -67,13 +67,16 @@
 
   /* 수업 운영 · 교습비 · 입학 절차 */
   function infoBlock(opts = {}) {
+    /* 지점별 수업 운영 바꾸기: opts.schedule = { 항목: 새 문구 | null(빼기) } */
+    const over = opts.schedule || {};
+    const schedule = S.schedule.filter((r) => over[r.k] !== null).map((r) => (over[r.k] ? { k: r.k, v: over[r.k] } : r));
     return `
       <div class="info-grid">
         <div class="info-box reveal"><h3>수업 운영</h3>
-          <dl class="kv" data-slot="문구 · site.js schedule">${S.schedule.map((r) => `<div><dt>${esc(r.k)}</dt><dd>${esc(r.v)}</dd></div>`).join("")}</dl></div>
+          <dl class="kv" data-slot="문구 · site.js schedule">${schedule.map((r) => `<div><dt>${esc(r.k)}</dt><dd>${esc(r.v)}</dd></div>`).join("")}</dl></div>
         <div class="info-box reveal"><h3>교습비 (월)</h3>
-          <dl class="fee-list" data-slot="문구 · site.js fees">${S.fees.map((r) => `<div><dt>${esc(r.k)}</dt><dd>${esc(r.v)}${r.note ? `<small>${esc(r.note)}</small>` : ""}</dd></div>`).join("")}</dl>
-          ${feeNext()}
+          ${opts.feeTable ? feeTableHtml(opts.feeTable) : `<dl class="fee-list" data-slot="문구 · site.js fees">${(opts.fees || S.fees).map((r) => `<div><dt>${esc(r.k)}</dt><dd>${esc(r.v)}${r.note ? `<small>${esc(r.note)}</small>` : ""}</dd></div>`).join("")}</dl>
+          ${opts.fees ? "" : feeNext()}`}
           <p class="info-note">${esc(opts.regNote || "사직본원 등록번호 제5621호, 명지분원 등록번호 제3155호")}</p></div>
       </div>
       <ol class="steps">${S.steps.map((s) => `<li class="step reveal"><h3>${esc(s.title)}</h3><p>${esc(s.text)}</p></li>`).join("")}</ol>`;
@@ -99,6 +102,19 @@
   }
   const docSections = (sec) => sec.map((s) => `<section class="doc-sec reveal"${s.id ? ` id="${esc(s.id)}"` : ""}${s.gr ? ` data-gr="${esc(s.gr)}"` : ""}><h2>${window.boldMd(esc(s.h))}</h2>${s.b.map(docBlock).join("")}</section>`).join("");
 
+  /* 맨 아래 지점 정보 (주소 · 초등관 · 전화 · 등록번호 · 교습비) — 메인 · 지점 · 하위 페이지 공용 */
+  function footBranch(b, title) {
+    return `<div><h4>${title}</h4><p>${esc(b.address)}</p>${b.elemAddress ? `<p>초등관 ${esc(b.elemAddress)}</p>` : ""}${b.phones.map((p) => `<p>${esc(p.label)} ${esc(p.number)}</p>`).join("")}<p>학원 등록번호 ${esc(b.regNo)}${b.regNoElem ? ` · 초등관 등록번호 ${esc(b.regNoElem)}` : ""}</p><p>교습비(월) ${esc(feeLine(b))}</p><p><a href="${esc(b.place)}" target="_blank" rel="noopener">네이버 플레이스 →</a></p></div>`;
+  }
+
+  /* 지점 교습비 게시표 (교습과목 · 수강반 · 총 교습시간 · 교습비) */
+  function feeTableHtml(T) {
+    const n = (k) => T.rows.filter((r) => r[0] === k).length;
+    return `<div class="tbl-wrap"><table class="tbl fee-tbl"><thead><tr><th scope="col">교습과목</th><th scope="col">수강반</th><th scope="col">총 교습시간<br><small>(분/월)</small></th><th scope="col">교습비<br><small>(월, 원)</small></th></tr></thead>
+      <tbody>${T.rows.map((r, i) => `<tr>${i === 0 || T.rows[i - 1][0] !== r[0] ? `<th scope="rowgroup" rowspan="${n(r[0])}">${esc(r[0])}</th>` : ""}<td>${esc(r[1])}</td><td class="num">${Number(r[2]).toLocaleString("ko-KR")}</td><td class="num"><b>${esc(r[3])}</b></td></tr>`).join("")}</tbody></table></div>
+      ${T.asOf ? `<p class="info-note">${esc(T.asOf)} 교습비등 게시 기준</p>` : ""}`;
+  }
+
   /* 바뀔 교습비 미리 알림 (feesNext 가 있고 아직 그날이 안 됐을 때) */
   function feeNext() {
     const F = S.feesNext;
@@ -113,10 +129,11 @@
 
   /* 지점 교습비 한 줄 (대상 학년만) */
   function feeLine(b) {
+    if (b.feeTable) return b.feeTable.rows.map((r) => `${r[1]} ${r[3]}`).join(" · ");   // 명지분원: 교습비등 게시표 그대로
     const ids = (b.divisions || []).map((d) => d.id);
     const map = { elem: ["초등"], mid: ["중등"], high: ["고등"] };
     const keys = ids.flatMap((id) => map[id] || []);
-    return S.fees.filter((f) => keys.some((k) => f.k.startsWith(k))).map((f) => `${f.k} ${f.v.replace("월 ", "")}`).join(" · ");
+    return (b.fees || S.fees).filter((f) => keys.some((k) => f.k.startsWith(k))).map((f) => `${f.k} ${f.v.replace("월 ", "")}`).join(" · ");
   }
 
   /* 학교 분석 주소: 새 홈페이지로 옮긴 학교(data/schools.js)는 school.html, 아니면 현재 홈페이지 */
@@ -346,7 +363,7 @@
   /* 상담 신청 후 연락 시점 안내 */
   const replyNote = () => (window.PROD && !(S.consult && S.consult.replyTime)) ? "" :  `<p class="consult__reply">${I.check}<span>상담 신청 후 연락: ${S.consult && S.consult.replyTime ? window.exTag(esc(S.consult.replyTime)) : todo("원장님 확인 필요 (예: 다음 영업일까지)", "site.js consult.replyTime")}</span></p>`;
 
-  window.UI = { docBlock, docSections, schoolSlug, schoolHref, feeLine, slotImg, courses, infoBlock, schools, principal, space, newsBlog, faq, teachers, calls, timetable, kakao, kakaoUrl, kakaoIsExample, replyNote, todo };
+  window.UI = { footBranch, docBlock, docSections, schoolSlug, schoolHref, feeLine, slotImg, courses, infoBlock, schools, principal, space, newsBlog, faq, teachers, calls, timetable, kakao, kakaoUrl, kakaoIsExample, replyNote, todo };
 })();
 
 /* 하위 페이지(학교 분석 · 공지 · 소개 · 블로그 · 강사) 공통 푸터: 두 지점 주소 · 전화 · 등록번호 · 교습비 · 네이버 플레이스
@@ -359,6 +376,6 @@
     <div><a class="logo" href="index.html">${window.logoImg("dark")}</a>
       <p style="margin-top:1rem">${esc(S.brand.slogan)}</p>
       <div class="footer__links"><a href="about.html">학원 소개</a><a href="notice.html">공지 · 소식</a><a href="news.html">블로그</a><a class="footer__privacy" href="privacy.html">개인정보처리방침</a></div></div>
-    ${Object.values(B).map((b) => `<div><h4><a href="${b.id}.html">${esc(b.full)}</a></h4><p>${esc(b.address)}</p>${b.phones.map((p) => `<p>${esc(p.label)} ${esc(p.number)}</p>`).join("")}<p>학원 등록번호 ${esc(b.regNo)}</p><p>교습비(월) ${esc(window.UI.feeLine(b))}</p><p><a href="${esc(b.place)}" target="_blank" rel="noopener">네이버 플레이스 →</a></p></div>`).join("")}`;
+    ${Object.values(B).map((b) => window.UI.footBranch(b, `<a href="${b.id}.html">${esc(b.full)}</a>`)).join("")}`;
 })();
 

@@ -84,13 +84,13 @@
         </div>
         <aside class="division__side">
           <dl class="kv">
-            <div><dt>교습비</dt><dd>${esc(c.fee)} (월)</dd></div>
-            <div><dt>본수업</dt><dd>토·일 중 선택, 주 1회 3시간</dd></div>
+            ${b.divisionSide && b.divisionSide.hideFee ? "" : `<div><dt>교습비</dt><dd>${esc(c.fee)} (월)</dd></div>`}
+            <div><dt>본수업</dt><dd>${esc((b.divisionSide && b.divisionSide.lesson && b.divisionSide.lesson[d.id]) || "토·일 중 선택, 주 1회 3시간")}</dd></div>
             <div><dt>클리닉</dt><dd>수~금 오후 3시~10시</dd></div>
             ${sch.length ? `<div><dt>내신반</dt><dd>${sch.map((s) => esc(s.name)).join(", ")}</dd></div>` : ""}
             ${(b.timetable || !window.PROD) ? `<div><dt>반 시간</dt><dd><a class="more-link" href="${has("#fee-box") ? "#timetable" : b.id + "-fees.html#timetable"}">시간표 보기</a></dd></div>` : ""}
           </dl>
-          <a class="call" href="${window.telHref(phone.number)}" style="margin-top:1rem"><span class="call__icon">${I.phone}</span><span><small>${esc(b.name)} ${esc(phone.label)}</small><strong>${esc(phone.number)}</strong></span></a>
+          <a class="call" href="${window.telHref(phone.number)}" style="margin-top:1rem"><span class="call__icon">${I.phone}</span><span><small>${esc(b.name)} ${esc(phone.label)}</small><strong>${esc(phone.number)}</strong>${d.id === "elem" && b.regNoElem ? `<small class="call__reg">초등관 등록번호 ${esc(b.regNoElem)}</small>` : ""}</span></a>
           <a class="btn btn--primary btn--block" href="#consult" data-grade="${grade}" style="margin-top:0.6rem">${esc(d.name)} 상담 신청</a>
         </aside>
       </div>`;
@@ -111,7 +111,7 @@
 
   /* ---------- 시간 · 교습비 ---------- */
   if (has("#fee-box")) {
-  $("#fee-box").innerHTML = UI.timetable(b) + UI.infoBlock({ regNote: `${b.full} 등록번호 ${b.regNo}` });
+  $("#fee-box").innerHTML = UI.timetable(b) + UI.infoBlock({ regNote: `${b.full} 등록번호 ${b.regNo}${b.regNoElem ? ` · 초등관 등록번호 ${b.regNoElem}` : ""}`, schedule: b.schedule, feeTable: b.feeTable, fees: b.fees });
   }
 
   /* ---------- 원장 소개 (짧게) ---------- */
@@ -150,7 +150,7 @@
   /* ---------- 자주 묻는 질문 ---------- */
   if (has("#faq-box")) {
   $("#faq-title").innerHTML = `${esc(b.name)}에 <em>자주 묻는 질문</em>`;
-  UI.faq($("#faq-box"), b.faq.concat(S.faq.filter((f) => (f.cat !== "join" || f.q.includes("입학")) && f.q !== "학교별 내신반이 있나요?" /* 지점 질문과 겹쳐 뺌 */)).map((f) => Object.assign({ cat: "all" }, f, { top: false })));
+  UI.faq($("#faq-box"), b.faq.concat(S.faq.filter((f) => (f.cat !== "join" || f.q.includes("입학")) && f.q !== "학교별 내신반이 있나요?" /* 지점 질문과 겹쳐 뺌 */)).map((f) => Object.assign({ cat: "all" }, f, (b.faqOverride || {})[f.q] || {}, { top: false })));
   }
 
   /* ---------- 실적 띠: 2026-12-18 숫자 삭제 → 장독대국어 16년 + 학원 연혁표 ---------- */
@@ -170,17 +170,24 @@
 
   /* ---------- 상담 ---------- */
   $("#consult-title").innerHTML = `${esc(b.name)} <em>상담 신청</em>`;
-  $("#consult-calls").innerHTML = UI.calls(b.phones, b.name, b) + UI.replyNote();
+  /* 상담 신청 칸 전화: 고른 학년에 맞는 번호만 (초등 → 초등 상담, 중·고 → 중고등 상담) — 2026-12-18 */
+  const drawCalls = () => {
+    const lv = document.querySelector('#consult-form [name="grade"]:checked')?.dataset.lv;
+    const ph = lv ? b.phones.filter((p) => p.for.includes(lv)) : [];
+    $("#consult-calls").innerHTML = UI.calls(ph.length ? ph : b.phones, b.name, b) + UI.replyNote();
+  };
+  drawCalls();
+  document.getElementById("consult-form")?.addEventListener("change", (e) => { if (e.target.name === "grade") drawCalls(); });
   $("#consult-note").textContent = `${b.address} · 운영 시간 ${b.hours}`;
   const form = window.Consult.init($("#consult-form"), { branch: b.id });
-  document.querySelectorAll("[data-grade]").forEach((a) => a.addEventListener("click", () => form.setGrade(a.dataset.grade)));
+  document.querySelectorAll("[data-grade]").forEach((a) => a.addEventListener("click", () => { form.setGrade(a.dataset.grade); drawCalls(); }));
 
   /* ---------- 푸터 ---------- */
   $("#footer-grid").innerHTML = `
     <div><a class="logo" href="index.html">${window.logoImg("dark")}<span class="logo__branch">${esc(b.name)}</span></a>
       <p style="margin-top:1rem">${esc(S.brand.slogan)}</p>
       <div class="footer__links"><a href="index.html">본원 홈</a><a href="${esc(S.brand.blog)}" target="_blank" rel="noopener">네이버 블로그</a><a href="${esc(b.place)}" target="_blank" rel="noopener">네이버 플레이스</a><a class="footer__privacy" href="privacy.html">개인정보처리방침</a></div></div>
-    <div><h4>${esc(b.full)}</h4><p>${esc(b.address)}</p>${b.phones.map((p) => `<p>${esc(p.label)} ${esc(p.number)}</p>`).join("")}<p>학원 등록번호 ${esc(b.regNo)}</p><p>교습비(월) ${esc(UI.feeLine(b))}</p><p><a href="${esc(b.place)}" target="_blank" rel="noopener">네이버 플레이스 →</a></p></div>
+    ${UI.footBranch(b, esc(b.full))}
     ${others.map((k) => `<div><h4><a href="${k}.html">${esc(BR[k].name)} 홈페이지 →</a></h4><p>${esc(BR[k].address)}</p>${BR[k].phones.map((p) => `<p>${esc(p.label)} ${esc(p.number)}</p>`).join("")}</div>`).join("")}`;
 
   /* ---------- 모바일 하단 바 ---------- */

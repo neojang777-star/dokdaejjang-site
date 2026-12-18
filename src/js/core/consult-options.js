@@ -6,19 +6,21 @@
   if (typeof module === "object" && module.exports) module.exports = options;
   else root.CONSULT_OPTIONS = options;
 })(typeof self !== "undefined" ? self : this, {
-  /* 학년: value = 화면에 보이고 신청서가 보내는 값, band = 관리프로그램 DB 학년 칸 값(허용 6가지: 초등 · 중1·2 · 중3 · 고1 · 고2 · 고3·N수).
-     value 와 band 가 다르면 접수 서버가 문의 내용 끝에 '[학년] 중2' 처럼 한 줄로 남깁니다.
-     only: 그 지점에서만 상담 (초등관은 명지분원) */
+  /* 학년: value = 화면에 보이고 신청서가 보내는 값(화면은 그대로), band = 관리프로그램 DB grade_band 값.
+     2026-12-18 관리프로그램과 합의: 고른 학년을 그대로 저장 (중1 · 중2 따로, 예중1 · 예비고3 그대로, 초등은 '초등').
+     예중1 · 예비고3은 관리프로그램 SQL 170 적용 뒤에만 저장됨 — 그 전에 배포하면 신청 실패.
+     value 와 band 가 다르면 접수 서버가 문의 내용 끝에 '[학년] …' 처럼 한 줄로 남깁니다.
+     only: 그 지점에서만 상담 (지금은 없음 · 2026-12-18 사직본원 초등관도 상담) */
   grades: [
-    { value: "초등", band: "초등", level: "elem", only: "myeongji", note: "초등은 명지분원(초등관)에서만 상담·수업합니다." },
-    { value: "예중1", band: "초등", level: "mid" },
-    { value: "중1", band: "중1·2", level: "mid" },
-    { value: "중2", band: "중1·2", level: "mid" },
+    { value: "초등", band: "초등", level: "elem" },   // 2026-12-18 사직본원 초등관(제5508호)도 상담 → 두 지점 모두
+    { value: "예중1", band: "예중1", level: "mid" },
+    { value: "중1", band: "중1", level: "mid" },
+    { value: "중2", band: "중2", level: "mid" },
     { value: "중3", band: "중3", level: "mid" },
     { value: "고1", band: "고1", level: "high" },
     { value: "고2", band: "고2", level: "high" },
-    { value: "예비고3", band: "고2", level: "high" },
-    { value: "고3", band: "고3·N수", level: "high" },
+    { value: "예비고3", band: "예비고3", level: "high" },
+    { value: "고3", band: "고3", level: "high" },
   ],
   courses: [
     { value: "독서논술" },

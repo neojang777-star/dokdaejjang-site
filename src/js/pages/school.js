@@ -39,7 +39,8 @@
   const lvName = { high: "고등부", mid: "중등부", elem: "초등부" }[d.level];
   const forLevel = (br) => br.phones.filter((p) => !p.for || p.for.includes(d.level));
   const phones = b ? forLevel(b) : Object.values(B).flatMap((br) => forLevel(br).map((p) => ({ ...p, label: `${br.name} ${p.label}`, branch: br })));
-  const fee = S.fees.filter((f) => (d.level === "high" ? f.k.startsWith("고등") : f.k === (d.level === "mid" ? "중등" : "초등")));
+  const feeOf = (br) => (br && br.feeTable ? null : ((br && br.fees) || S.fees).filter((f) => (d.level === "high" ? f.k.startsWith("고등") : f.k === (d.level === "mid" ? "중등" : "초등"))));
+  const feeTxt = (br) => { const f = feeOf(br); return f ? f.map((x) => `${esc(x.k)} ${esc(x.v.replace("월 ", ""))}`).join(" · ") : `<a class="more-link" href="${br.id}-fees.html">교습비 게시표 보기</a>`; };   // 2026-12-18 지점별 교습비
   document.title = `${d.title || d.h1 || d.name} | ${S.brand.full}${b ? " " + b.name : ""}`;   // tools/build-site.py 의 제목 규칙과 같게
 
   const others = b
@@ -96,7 +97,7 @@
             <div><dt>지점</dt><dd><a href="${b.id}.html">${esc(b.full)}</a></dd></div>
             <div><dt>주소</dt><dd>${esc(b.address)}</dd></div>
             <div><dt>상담 전화</dt><dd>${phones.map((p) => esc(p.number)).join(" · ")}</dd></div>
-            <div><dt>교습비(월)</dt><dd>${fee.map((f) => `${esc(f.k)} ${esc(f.v.replace("월 ", ""))}`).join(" · ")}</dd></div>
+            <div><dt>교습비(월)</dt><dd>${feeTxt(b)}</dd></div>
             <div><dt>학원 등록번호</dt><dd>${esc(b.regNo)}</dd></div>
           </dl>
           <a class="btn btn--primary" href="${b.id}.html#consult">상담 신청</a>
@@ -105,7 +106,7 @@
           <h3>장독대 ${lvName} 국어</h3>
           <dl>
             ${phones.map((p) => `<div><dt><a href="${p.branch.id}.html">${esc(p.branch.name)}</a></dt><dd>${esc(p.number)}<br>${esc(p.branch.address)}</dd></div>`).join("")}
-            <div><dt>교습비(월)</dt><dd>${fee.map((f) => `${esc(f.k)} ${esc(f.v.replace("월 ", ""))}`).join(" · ")}</dd></div>
+            ${Object.values(B).map((br) => `<div><dt>교습비(월) · ${esc(br.name)}</dt><dd>${feeTxt(br)}</dd></div>`).join("")}
           </dl>
           <a class="btn btn--primary" href="#consult">상담 신청</a>
         </div>`}

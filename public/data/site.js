@@ -16,7 +16,7 @@ window.SITE = {
     accent2: { main: "11", sajik: "21", myeongji: "01" },   // 두 번째 포인트 색 번호 — 본원 11 고동 · 사직본원 21 연주황 (2026-11-29 빨강 대신) · 명지분원 01 먹남색 (01~20, js/core/settings.js 의 ACCENT2)
     introEffect: 1,          // 1 = 3D 비행 + 입자 (2026-11-25 원장님 확정, 2026-11-29 재확인). 12 = 키노트(PPT 스타일) 선택지. 1~12 는 intro-gallery.html 참고
     introIntensity: "soft",  // "off"(인트로 없음) | "soft"(약하게, 약 2초) | "full"(강하게, 약 2.7초)
-    slideSeconds: 3,         // 메인 · 지점 슬라이드 넘김 간격(초). 0 이면 자동 넘김 없음
+    slideSeconds: 5,         // 메인 · 지점 슬라이드 넘김 간격(초). 0 이면 자동 넘김 없음
     motion: "normal",        // 스크롤 등장 효과: "off" | "soft" | "normal"
     showResults: true,       // 입시 실적 섹션 보이기 (2026-11-29 원장님 허락: 대표원장 지도 이력 기준으로 공개)
     panel: true,             // 원장님 검토 패널 표시. 공개할 때 false 로 바꾸세요.

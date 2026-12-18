@@ -97,7 +97,7 @@ window.BG30 = [
 ];
 (function () {
   const KEY = "jdd_review";
-  const base = Object.assign({ theme: "beige", bg: "31", accent2: { main: "11", sajik: "21", myeongji: "01" }, introEffect: 1, introIntensity: "soft", slideSeconds: 3, motion: "normal", showResults: true, showSlots: false, panel: true },
+  const base = Object.assign({ theme: "beige", bg: "31", accent2: { main: "11", sajik: "21", myeongji: "01" }, introEffect: 1, introIntensity: "soft", slideSeconds: 5, motion: "normal", showResults: true, showSlots: false, panel: true },
     (window.SITE && window.SITE.review) || {});
   let saved = {};
   if (base.panel) { try { saved = JSON.parse(localStorage.getItem(KEY) || "{}"); } catch (e) {} }

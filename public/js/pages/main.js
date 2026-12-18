@@ -17,7 +17,7 @@
   $("#hero-lead").textContent = S.hero.lead;
   $("#hero-logo").innerHTML = S.hero.img ? `<img src="${esc(S.hero.img)}" alt="">` : I.logo;
   $("#hero-branches").innerHTML = ids.map((id) => `
-    <a class="hero__branch" href="${id}.html"><b>${esc(B[id].area.slice(0, 1))}</b><span>${esc(B[id].name)} 홈페이지 →<small>${esc(B[id].phones[0].number)}</small></span></a>`).join("");
+    <a class="hero__branch" href="${id}.html"><b>${esc(B[id].area.slice(0, 1))}</b><span>${esc(B[id].name)} 홈페이지 →<small>${B[id].phones.length > 1 ? B[id].phones.map((p) => `${esc(p.label.replace(" 상담", ""))} ${esc(p.number)}`).join(" · ") : esc(B[id].phones[0].number)}</small></span></a>`).join("");
 
   /* 실적 띠 */
   const R = S.results;
@@ -63,7 +63,7 @@
         <p class="branch-card__addr">${esc(b.address)}</p>
         <div class="chips">${b.divisions.map((d) => `<span class="chip chip--brand">${esc(d.name)}</span>`).join("")}<span class="chip">학교별 내신반 ${nSchools}곳</span></div>
         <div class="branch-card__phones">${b.phones.map((p) => `<span class="chip" style="justify-content:space-between;min-height:40px;border-radius:10px"><span>${esc(p.label)}</span>&nbsp;<b>${esc(p.number)}</b></span>`).join("")}</div>
-        <div class="branch-card__foot"><span class="chip">등록번호 ${esc(b.regNo)}</span><span class="branch-card__go">${esc(b.name)} 홈페이지 →</span></div>
+        <div class="branch-card__foot"><span class="chip">등록번호 ${esc(b.regNo)}</span>${b.regNoElem ? `<span class="chip">초등관 등록번호 ${esc(b.regNoElem)}</span>` : ""}<span class="branch-card__go">${esc(b.name)} 홈페이지 →</span></div>
       </div></a>`;
   }).join("");
 
@@ -142,10 +142,10 @@
     <div><a class="logo" href="index.html">${window.logoImg("dark")}</a>
       <p style="margin-top:1rem">${esc(S.brand.slogan)}</p>
       <div class="footer__links"><a href="about.html">학원 소개</a><a href="notice.html">공지 · 소식</a><a href="news.html">블로그</a><a class="footer__privacy" href="privacy.html">개인정보처리방침</a></div></div>
-    ${ids.map((id) => { const b = B[id]; return `<div><h4><a href="${id}.html">${esc(b.name)} →</a></h4><p>${esc(b.address)}</p>${b.phones.map((p) => `<p>${esc(p.label)} ${esc(p.number)}</p>`).join("")}<p>학원 등록번호 ${esc(b.regNo)}</p><p>교습비(월) ${esc(UI.feeLine(b))}</p><p><a href="${esc(b.place)}" target="_blank" rel="noopener">네이버 플레이스 →</a></p></div>`; }).join("")}`;
+    ${ids.map((id) => UI.footBranch(B[id], `<a href="${id}.html">${esc(B[id].name)} →</a>`)).join("")}`;
 
   /* ---------- 모바일 하단 바 ---------- */
-  $("#mobile-bar").innerHTML = ids.map((id) => `<a href="${window.telHref(B[id].phones[0].number)}">${esc(B[id].name)} 전화<small>${esc(B[id].phones[0].number)}</small></a>`).join("")
+  $("#mobile-bar").innerHTML = ids.map((id) => `<a href="${window.telHref(B[id].phones[0].number)}">${esc(B[id].name)} 전화<small>${B[id].phones.length > 1 ? B[id].phones.map((p) => `${esc(p.label.replace(" 상담", ""))} ${esc(p.number)}`).join(" · ") : esc(B[id].phones[0].number)}</small></a>`).join("")
     + (S.brand.kakao ? `<a class="is-kakao" href="${esc(S.brand.kakao)}" target="_blank" rel="noopener">카톡 상담<small>메시지로</small></a>` : "")
     + `<a class="is-primary" href="#consult">상담 신청<small>1분이면 끝</small></a>`;
 

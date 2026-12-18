@@ -54,3 +54,28 @@
 .fee-next__list dt { font-size: var(--fs-xs); font-weight: 800; color: var(--ink-2); }
 .fee-next__list dd { margin: 0.15rem 0 0; font-weight: 900; font-variant-numeric: tabular-nums; }
 .fee-next__list dd small { display: block; font-size: 0.68rem; font-weight: 700; color: var(--ink-3); }
+
+/* 지점 교습비 게시표 (2026-12-18 명지분원) */
+.fee-tbl { width: 100%; font-size: 0.92rem; }
+.fee-tbl th, .fee-tbl td { padding: 0.55rem 0.6rem; text-align: center; vertical-align: middle; }
+.fee-tbl thead th small { font-size: 0.72rem; font-weight: 600; color: var(--ink-3); }
+.fee-tbl tbody th { font-weight: 800; }
+.fee-tbl td.num { font-variant-numeric: tabular-nums; }
+.fee-tbl td.num b { font-weight: 800; }
+.fee-tbl { min-width: 0; }
+.fee-tbl tbody th { width: auto; color: var(--ink); background: var(--surface-2); }
+.fee-tbl tbody td { border-left: 1px solid var(--line); }
+@media (max-width: 560px) {
+  .fee-tbl { font-size: 0.8rem; }
+  .fee-tbl th, .fee-tbl td { padding: 0.45rem 0.3rem; }
+  .fee-tbl thead th { font-size: 0.74rem; line-height: 1.3; }
+  .info-box:has(.fee-tbl) { padding: 1.1rem 0.9rem; }
+}
+.tbl.fee-tbl { table-layout: fixed; min-width: 0; }
+.tbl.fee-tbl th, .tbl.fee-tbl td { text-align: center; vertical-align: middle; }
+.tbl.fee-tbl tbody th { width: auto; }
+@media (max-width: 560px) {
+  .tbl.fee-tbl th, .tbl.fee-tbl td { padding: 0.45rem 0.25rem; font-size: 0.8rem; }
+  .tbl.fee-tbl thead th { font-size: 0.72rem; }
+}
+.call .call__reg { display: block; margin-top: 0.25rem; font-size: 0.74rem; font-weight: 700; color: var(--ink-3); }
