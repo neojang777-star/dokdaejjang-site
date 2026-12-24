@@ -49,12 +49,13 @@
 
   /* 시험별 · 학년별로 나눠 보기
      - d.exams = [{ k, y, t, d, g }] 와 칸(sec)의 ex(시험 k) → 시험 카드. ex 가 없는 칸(자주 묻는 질문)은 맨 아래에 늘 보임
-     - 칸의 gr(학년 "1"·"2"·"3") → 한 시험 안에 학년이 둘 이상이면 학년 탭. gr 이 없는 칸은 모든 학년에 보임 */
+     - 칸의 gr(학년 "1"·"2"·"3") → 한 시험 안에 학년이 둘 이상이면 학년 탭. gr 이 없는 칸은 모든 학년에 보임
+     - 학년 탭 순서 = 칸 순서. 항상 최신 시험이 앞(처음 열면 첫 탭) — 같은 시험이면 1학년부터 */
   const EX = (d.exams || []).length > 1 ? d.exams : [], exKeys = EX.map((e) => e.k);
   const params = new URLSearchParams(location.search);
   let curEx = exKeys.includes(params.get("exam")) ? params.get("exam") : exKeys[0];
   let curGr = params.get("grade") || "";
-  const gradesOf = (secs) => [...new Set(secs.map((x) => x.gr).filter(Boolean))].sort();
+  const gradesOf = (secs) => [...new Set(secs.map((x) => x.gr).filter(Boolean))]; // 칸 순서대로 = 최신 시험 학년이 앞(12-24 최신순)
   const groupHtml = (secs) => {
     const gs = gradesOf(secs);
     const bar = gs.length < 2 ? "" : `<div class="grade-switch" role="tablist" aria-label="학년 선택">${gs.map((g) => `<button type="button" role="tab" class="grade-switch__btn" data-gr="${esc(g)}" aria-selected="false">${esc(g)}학년</button>`).join("")}</div>`;

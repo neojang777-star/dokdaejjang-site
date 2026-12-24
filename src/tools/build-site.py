@@ -328,7 +328,8 @@ def build(args):
     (dist / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
                                       + "".join(f'  <url><loc>{S["seo"]["url"]}{r["out"]}</loc><lastmod>{TODAY}</lastmod></url>\n' for r in R)
                                       + "</urlset>\n", encoding="utf-8")
-    (dist / "robots.txt").write_text(f"User-agent: *\nAllow: /\nDisallow: /jdd-admin/\n\nSitemap: {S['seo']['url']}/sitemap.xml\n", encoding="utf-8")
+    (dist / "robots.txt").write_text(robots_txt(S), encoding="utf-8")
+    (dist / "llms.txt").write_text(llms_txt(S, B, SC), encoding="utf-8")   # 12-24 AI 검색용 요약
     shutil.copy2(ROOT / "assets/img/favicon-32.png", dist / "favicon.png")
     # 2026-11-29 Vercel 배포 설정: 빌드 없이 이 폴더를 그대로 공개
     (dist / "vercel.json").write_text(json.dumps({"framework": None, "buildCommand": "", "installCommand": "", "outputDirectory": ".", "trailingSlash": True}, indent=2), encoding="utf-8")
@@ -339,6 +340,62 @@ def build(args):
         print("\n공개 전 확인할 표시:")
         for w in sorted(set(warnings)):
             print("  -", w)
+
+
+# ---------- AI 검색용 안내 (llms.txt) · robots ----------
+# 12-24: ChatGPT 등 AI 유입이 많아 AI 가 학원 정보를 정확히 읽도록 공개 정보만 요약 (비밀값 · 공개 대기(hold) 소식 없음)
+AI_BOTS = ["GPTBot", "OAI-SearchBot", "ChatGPT-User", "PerplexityBot", "Perplexity-User", "ClaudeBot", "Claude-SearchBot", "Claude-User",
+           "Google-Extended", "Applebot-Extended", "Bingbot", "Yeti", "Daumoa", "meta-externalagent"]
+
+
+def robots_txt(S):
+    url = S["seo"]["url"]
+    out = "User-agent: *\nAllow: /\nDisallow: /jdd-admin/\n\n"
+    out += "".join(f"User-agent: {b}\n" for b in AI_BOTS) + "Allow: /\nDisallow: /jdd-admin/\n\n"
+    return out + f"Sitemap: {url}/sitemap.xml\n"
+
+
+def llms_txt(S, B, SC):
+    url, br = S["seo"]["url"], S["brand"]
+    L = [f"# {br['full']}", "", f"> {S['seo']['home']['desc']} 대표원장 장양우(16년차). 슬로건: {br['slogan']}.", "",
+         "## 지점", ""]
+    for bid, b in B.items():
+        phones = ", ".join(f"{p['label']} {p['number']}" for p in b["phones"])
+        reg = f"학원 등록번호 {b['regNo']}" + (f", 초등관 등록번호 {b['regNoElem']}" if b.get("regNoElem") else "")
+        L.append(f"- [{b['full']}]({url}/{bid}/): {b['address']}. {phones}. {reg}.")
+        if b.get("elemAddress"):
+            L.append(f"  - 초등관: {b['elemAddress']}")
+        if b.get("fees"):
+            L.append("  - 월 교습비: " + " · ".join(f"{f['k']} {f['v'].replace('월 ', '')}" for f in b["fees"]))
+        if b.get("feeTable"):
+            T = b["feeTable"]
+            L.append(f"  - 교습비 게시표({T.get('asOf', '')}): " + " · ".join(f"{r[1]} {r[2]}분 {r[3]} 원" for r in T["rows"]))
+        L.append(f"  - 운영 시간: {b.get('hours', '')}")
+    sched = dict((x["k"], x["v"]) for x in S.get("schedule", []))
+    ov = next(iter(B.values())).get("schedule", {})
+    for k, v in ov.items():
+        if v is None: sched.pop(k, None)
+        else: sched[k] = v
+    L += ["", "## 수업", ""] + [f"- {c['level']} · {c['title']}: {c['text']}" for c in S.get("courses", [])]
+    L += [f"- {k}: {v}" for k, v in sched.items() if k != "운영 시간"]
+    L += ["", "## 학교별 국어 시험 분석", "", "학교별 내신 기출을 장독대가 직접 분석한 페이지입니다.", ""]
+    name = {bid: b["name"] for bid, b in B.items()}
+    for slug, d in SC.items():
+        tag = name.get(d.get("branch"), "")
+        L.append(f"- [{d.get('h1') or d['name']}]({url}/school/{slug}/)" + (f" ({tag})" if tag else "") + f": {d.get('desc') or strip_md(d['lead'])[:160]}")
+    fo = next(iter(B.values())).get("faqOverride", {})
+    L += ["", "## 자주 묻는 질문", ""]
+    for f in S.get("faq", []):
+        if f.get("confirm") or f["q"] == "교습비는 얼마인가요?":
+            continue
+        a = (fo.get(f["q"], {}).get("short") if f["q"] in fo else None) or f.get("long") or f.get("short")
+        L.append(f"- {f['q']} {a}")
+    L += ["", "## 더 보기", "", f"- [학원 소개]({url}/about/)", f"- [블로그]({br['blog']})"]
+    if br.get("instagram", "").startswith("http"):
+        L.append(f"- [인스타그램]({br['instagram']})")
+    L += [f"- [{b['name']} 네이버 플레이스]({b['place']})" for b in B.values() if b.get("place")]
+    L += ["", f"기록 기준일: {TODAY}", ""]
+    return "\n".join(L)
 
 
 def old_rss_blog(old):
