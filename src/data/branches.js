@@ -46,6 +46,7 @@ window.BRANCHES = {
         { name: "진여고", url: "https://dokdaejjang.kr/school/jinyeogo/" },
         { name: "동래고", url: "https://dokdaejjang.kr/school/dongnaego/" },
         { name: "양정고", url: "https://dokdaejjang.kr/school/yangjeonggo/" },   // 2026-12-16 분석 페이지 추가
+        { name: "삼정고", url: "https://dokdaejjang.kr/school/samjeonggo/" },   // 2026-12-26 분석 페이지 추가
         { name: "동인고", url: "https://dokdaejjang.kr/school/dongingo/" },
         { name: "사직고", url: "https://dokdaejjang.kr/school/sajikgo/" },
         { name: "이사벨고", url: "https://dokdaejjang.kr/school/isabel/" },
@@ -88,7 +89,7 @@ window.BRANCHES = {
     ],
     faq: [
       { q: "사직본원은 어디에 있나요?", a: "부산광역시 연제구 종합운동장로 26, 대운빌딩 2층·8층에 있습니다. 중고등 상담 051-504-3578, 초등 상담 051-505-3578입니다." },
-      { q: "사직본원에는 어느 학교 내신반이 있나요?", a: "고등부는 진여고, 동래고, 양정고, 동인고, 사직고, 이사벨고, 중앙여고, 사직여고, 중등부는 연일중 등 16개 학교 내신반을 시험 기간에 별도 시간표로 운영합니다." },
+      { q: "사직본원에는 어느 학교 내신반이 있나요?", a: "고등부는 진여고, 동래고, 양정고, 삼정고, 동인고, 사직고, 이사벨고, 중앙여고, 사직여고, 중등부는 연일중 등 16개 학교 내신반을 시험 기간에 별도 시간표로 운영합니다." },
     ],
   },
 
