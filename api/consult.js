@@ -4,8 +4,11 @@
    - 공개 키(publishable 또는 옛 anon)는 Vercel 환경변수 SUPABASE_ANON_KEY 에만 둠 (코드 · 커밋에 쓰지 않음, secret · service_role 키 금지)
    - 표는 '넣기만' 권한이라 Prefer: return=minimal 필수
    - 학부모 이름 · 번호는 어디에도 기록하지 않음
-   - 상담 희망 일시(pref_slots): 관리프로그램 DB에 칸이 아직 없으면(400 · PGRST204) 그 칸을 빼고
-     문의 내용 끝에 '[상담 희망 일시] …' 한 줄로 붙여 한 번만 다시 보냄
+   - 학생 이름(student_name, 12-27): 앞뒤 공백을 빼고 1~30자면 DB 칸에 넣음. 비어 있으면(예전 화면) null 로 접수, 30자 넘으면 거절
+   - 저장 실패 때 다시 보내기 (최대 2번, 429 는 다시 보내지 않음)
+     · 상담 희망 일시(pref_slots): DB에 칸이 없으면(400 · PGRST204) 그 칸만 빼고 문의 내용 끝에 '[상담 희망 일시] …' 한 줄로
+     · 학생 이름: 400 오류에 student_name 이 적혀 있거나 권한 오류(401 · 403 · 42501)면
+       student_name 과 pref_slots 를 함께 빼고 '[학생 이름] …' · '[상담 희망 일시] …' 줄로
    ========================================================= */
 const TABLE_URL = "https://rvccoogxneupvghppayg.supabase.co/rest/v1/web_inquiries";
 
@@ -31,13 +34,20 @@ function compose(message, source, extra = "", grade = "") {
   if (!tail) return msg;
   return msg ? `${msg.slice(0, QUESTION_MAX - tail.length - 2)}\n\n${tail}` : tail;
 }
-const slotLine = (slots) => (slots.length ? `[상담 희망 일시] ${slots.map(OPTIONS.slotTools.label).join(", ")}` : "");
-/* DB에 pref_slots 칸이 아직 없을 때의 오류인지 */
-const missingSlotsColumn = (status, detail) => status === 400 && /PGRST204|pref_slots|column/i.test(detail);
+const slotLine = (slots) => (slots && slots.length ? `[상담 희망 일시] ${slots.map(OPTIONS.slotTools.label).join(", ")}` : "");
+const studentLine = (v) => (v ? `[학생 이름] ${v}` : "");
+/* 저장 실패 응답을 보고 빼야 할 칸을 고름. 없으면 [] (다시 보내지 않음) */
+function dropFor(status, detail) {
+  if (status === 401 || status === 403 || /42501/.test(detail)) return ["student_name", "pref_slots"];   // 넣기 권한 없음
+  if (status !== 400) return [];
+  if (/student_name/i.test(detail)) return ["student_name", "pref_slots"];
+  if (/PGRST204|pref_slots|column/i.test(detail)) return ["pref_slots"];
+  return [];
+}
 
-/* 신청서 값을 DB 9개 칸으로. 맞지 않는 칸 이름은 invalid 에 (값은 담지 않음) */
+/* 신청서 값을 DB 칸으로. 맞지 않는 칸 이름은 invalid 에 (값은 담지 않음) */
 function toRow(d) {
-  const name = text(d.name), phone = text(d.phone);
+  const name = text(d.name), phone = text(d.phone), student = text(d.student_name);
   const courses = text(d.course).split(", ").filter(Boolean);
   const g = gradeOf(d.grade);
   const row = {
@@ -52,6 +62,8 @@ function toRow(d) {
     agree: d.agree === "동의" || d.agree === true ? true : undefined,
     pref_slots: OPTIONS.slotTools.clean(d.pref_slots),   // 모양이 틀리거나 상담 시간이 아닌 것은 빼고 받음
   };
+  if (student.length > 30) row.student_name = undefined;   // 30자 초과는 거절
+  else if (student) row.student_name = student;            // 비어 있으면 칸을 보내지 않음 → DB 에는 null
   const invalid = Object.keys(row).filter((k) => row[k] === undefined);
   return { row: invalid.length ? null : row, invalid };
 }
@@ -75,11 +87,22 @@ module.exports = async function handler(req, res) {
 
   const send = (data) => fetch(TABLE_URL, { method: "POST", headers, body: JSON.stringify(data), signal: AbortSignal.timeout(8000) });
   try {
-    let r = await send(row);
-    if (!r.ok && missingSlotsColumn(r.status, await r.text().catch(() => ""))) {
-      const { pref_slots: slots, ...rest } = row;
-      console.warn("consult: pref_slots 칸 없음 → 문의 내용에 붙여 다시 보냄");
-      r = await send({ ...rest, question: compose(body.message, body.source, slotLine(slots), body.grade) });
+    const dropped = new Set();
+    const build = () => {
+      const data = { ...row };
+      dropped.forEach((k) => delete data[k]);
+      if (!dropped.size) return data;
+      const extra = [dropped.has("student_name") ? studentLine(row.student_name) : "", dropped.has("pref_slots") ? slotLine(row.pref_slots) : ""].filter(Boolean).join("\n");
+      return { ...data, question: compose(body.message, body.source, extra, body.grade) };
+    };
+    let r = await send(build());
+    for (let retry = 0; !r.ok && retry < 2; retry++) {
+      if (r.status === 429) break;   // 같은 번호 1시간 5건 초과 등: 다시 보내지 않음
+      const add = dropFor(r.status, await r.text().catch(() => "")).filter((k) => !dropped.has(k));
+      if (!add.length) break;
+      add.forEach((k) => dropped.add(k));
+      console.warn("consult: 칸 저장 실패 → 문의 내용에 붙여 다시 보냄", add.join(","));   // 칸 이름만 남김
+      r = await send(build());
     }
     if (r.ok) return res.status(204).end();
     console.error("consult: 관리프로그램 저장 실패", r.status);   // 429 = 같은 번호 1시간 5건 초과 등
@@ -93,3 +116,5 @@ module.exports = async function handler(req, res) {
 module.exports.toRow = toRow;
 module.exports.compose = compose;
 module.exports.slotLine = slotLine;
+module.exports.studentLine = studentLine;
+module.exports.dropFor = dropFor;

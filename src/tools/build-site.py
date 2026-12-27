@@ -161,6 +161,9 @@ def routes(S, B, SC, BP=()):
              ld=[{"@type": "AboutPage", "name": seo["about"]["title"], "url": url + "/about/"}, org, crumbs(url, [("홈", "/"), ("학원 소개", "/about/")])]),
         dict(src="privacy.html", out="/privacy/", title=seo["privacy"]["title"], desc=seo["privacy"]["desc"],
              ld=[crumbs(url, [("홈", "/"), ("개인정보처리방침", "/privacy/")])]),
+        dict(src="privacy-2026-12-03.html", out="/privacy/2026-12-03/", title="이전 개인정보처리방침 (2026년 12월 3일 시행) | " + S["brand"]["full"],
+             desc="장독대국어논술학원의 이전 개인정보처리방침(2026년 12월 3일 시행본)입니다.", noindex=True,   # 12-27 처리방침 변경으로 보관 (검색 제외)
+             ld=[crumbs(url, [("홈", "/"), ("개인정보처리방침", "/privacy/"), ("이전 처리방침", "/privacy/2026-12-03/")])]),
         dict(src="notice.html", out="/notice/", title=seo["notice"]["title"], desc=seo["notice"]["desc"], ld=[{"@type": "CollectionPage", "name": "주요 안내", "url": url + "/notice/"}]),
         dict(src="news.html", out="/news/", title=seo["news"]["title"], desc=seo["news"]["desc"], ld=[{"@type": "CollectionPage", "name": "블로그 최신 글", "url": url + "/news/"}]),
     ]
@@ -326,7 +329,7 @@ def build(args):
         print("만듦: /jdd-admin/ (관리 화면)")
 
     (dist / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
-                                      + "".join(f'  <url><loc>{S["seo"]["url"]}{r["out"]}</loc><lastmod>{TODAY}</lastmod></url>\n' for r in R)
+                                      + "".join(f'  <url><loc>{S["seo"]["url"]}{r["out"]}</loc><lastmod>{TODAY}</lastmod></url>\n' for r in R if not r.get("noindex"))
                                       + "</urlset>\n", encoding="utf-8")
     (dist / "robots.txt").write_text(robots_txt(S), encoding="utf-8")
     (dist / "llms.txt").write_text(llms_txt(S, B, SC), encoding="utf-8")   # 12-24 AI 검색용 요약

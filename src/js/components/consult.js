@@ -4,6 +4,7 @@
    - 지점 홈페이지: 그 지점이 미리 선택되고, 학년에 맞는 상담 번호를 보여 줍니다.
    - 접수 주소: data/site.js 의 consultEndpoint (비우면 실제 전송 안 함) → /api/consult 가 관리프로그램으로 넘김
    - 학년 · 과정 · 연락 시간 선택지, 상담 희망 일시(상담 가능 시간): js/core/consult-options.js (접수 서버와 같은 파일)
+   - 학생 이름(student_name)과 신청하시는 분 성함(name)을 따로 받습니다. (12-27)
    - 유입 경로(js/core/visit-source.js)를 함께 보내면 접수 서버가 문의 내용 끝에 붙여 관리프로그램에 남깁니다.
    사용: Consult.init(상자, { branch: "sajik" | null, grade: "초등" … })
    ========================================================= */
@@ -35,7 +36,8 @@ window.Consult = { init(root, opts = {}) {
       </div>
       <div class="form__step" hidden>
         <h3 class="form__title">2. 연락받을 정보</h3>
-        <div class="field"><label for="f-name-${uid}">신청자 성함 *</label><p class="field__hint" id="f-name-hint-${uid}">만 14세 미만 학생은 보호자 이름으로 신청해 주세요.</p><input type="text" id="f-name-${uid}" name="name" autocomplete="name" aria-describedby="f-name-hint-${uid}"><p class="field__error" data-err="name"></p></div>
+        <div class="field"><label for="f-student-${uid}">학생 이름 *</label><input type="text" id="f-student-${uid}" name="student_name" maxlength="30" autocomplete="off"><p class="field__error" data-err="student_name"></p></div>
+        <div class="field"><label for="f-name-${uid}">신청하시는 분 성함 *</label><p class="field__hint" id="f-name-hint-${uid}">만 14세 미만 학생은 보호자가 신청해 주세요. 학생 본인이면 같은 이름을 적어 주세요.</p><input type="text" id="f-name-${uid}" name="name" autocomplete="name" aria-describedby="f-name-hint-${uid}"><p class="field__error" data-err="name"></p></div>
         <div class="field"><label for="f-phone-${uid}">휴대폰 번호 *</label><input type="tel" id="f-phone-${uid}" name="phone" inputmode="numeric" autocomplete="tel" placeholder="010-0000-0000"><p class="field__error" data-err="phone"></p></div>
         <div class="field"><label for="f-time-${uid}">연락 편한 시간</label><select id="f-time-${uid}" name="time">${O.times.map((t) => `<option>${esc(t.label)}</option>`).join("")}</select></div>
         <fieldset class="field slot-pick">
@@ -50,7 +52,7 @@ window.Consult = { init(root, opts = {}) {
         <div class="field"><label class="consent"><input type="checkbox" name="agree" value="동의"><span>[필수] 개인정보 수집·이용에 동의합니다.</span></label>
           <details class="consent__detail"><summary>동의 내용 보기</summary>
             <dl>
-              <div><dt>수집 항목</dt><dd>필수: 보호자(또는 만 14세 이상 학생) 성함, 휴대폰 번호, 상담 지점, 학생 학년 · 선택: 관심 과정, 학교, 연락 편한 시간, 문의 내용 · 자동: 유입 경로(검색 · 블로그 · QR 등)와 처음 본 페이지</dd></div>
+              <div><dt>수집 항목</dt><dd>필수: 학생 이름, 신청하시는 분(보호자 또는 만 14세 이상 학생) 성함, 휴대폰 번호, 상담 지점, 학생 학년 · 선택: 관심 과정, 학교, 연락 편한 시간, 문의 내용 · 자동: 유입 경로(검색 · 블로그 · QR 등)와 처음 본 페이지</dd></div>
               <div><dt>이용 목적</dt><dd>상담 신청 확인과 상담 안내 연락, 홍보 효과 확인</dd></div>
               <div><dt>보유 기간</dt><dd>상담이 끝나면 지체 없이 파기합니다. 상담이 이루어지지 않은 신청도 신청일로부터 1년이 지나면 파기합니다.</dd></div>
               <div><dt>동의 거부</dt><dd>동의하지 않으실 수 있습니다. 동의하지 않으면 온라인 신청은 할 수 없으며, 전화 상담은 그대로 이용하실 수 있습니다.</dd></div>
@@ -82,6 +84,7 @@ window.Consult = { init(root, opts = {}) {
       else if (gr.dataset.only && br && br !== gr.dataset.only) { err("grade", `${gr.value}은 ${B[gr.dataset.only].name}에서만 상담할 수 있습니다.`); ok = false; }
       else err("grade");
     } else {
+      if (!form.elements.student_name.value.trim()) { err("student_name", "학생 이름을 입력해 주세요."); ok = false; } else err("student_name");
       if (!form.name.value.trim()) { err("name", "성함을 입력해 주세요."); ok = false; } else err("name");
       if (!/^01[016789]\d{7,8}$/.test(form.phone.value.replace(/\D/g, ""))) { err("phone", "휴대폰 번호를 확인해 주세요."); ok = false; } else err("phone");
       if (!form.agree.checked) { err("agree", "개인정보 수집·이용에 동의해 주세요."); ok = false; } else err("agree");

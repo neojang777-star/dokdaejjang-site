@@ -61,16 +61,23 @@ const monday = T.dates().find((d) => d.dow === 1).date;   /* 월 · 화 휴무 *
 assert.deepStrictEqual(slots([{ date: monday, time: "16:00" }, { date: d1.date, time: "23:00" }, "x"]), []); count++;
 assert.ok(T.dates().every((d) => d.date > T.todayKST()), "오늘이나 지난 날짜가 나옴"); count++;
 
+/* 학생 이름(student_name, 12-27): 1~30자면 칸에, 없거나 공백이면 칸 없이(null) 접수, 31자는 거절 */
+assert.strictEqual(toRow({ ...base, student_name: " 김학생 " }).row.student_name, "김학생"); count++;
+assert.ok(toRow({ ...base }).row && !("student_name" in toRow({ ...base }).row), "학생 이름 없음이 접수되지 않음"); count++;
+assert.ok(toRow({ ...base, student_name: "   " }).row && !("student_name" in toRow({ ...base, student_name: "   " }).row), "공백 학생 이름 처리 오류"); count++;
+assert.strictEqual(toRow({ ...base, student_name: "가".repeat(30) }).row.student_name.length, 30); count++;
+rejects({ student_name: "가".repeat(31) }, "student_name");
+
 /* DB에 pref_slots 칸이 없을 때: 칸을 빼고 문의 내용 끝에 붙여 한 번만 다시 보냄 */
 (async () => {
   const handler = require(path.join(repo, "api/consult.js"));
-  const run = async (replies, body) => {
+  const run = async (replies, extra = {}) => {
     const sent = [];
     global.fetch = async (url, o) => { sent.push(JSON.parse(o.body)); const [status, text] = replies[sent.length - 1] || [500, ""]; return { ok: status < 300, status, text: async () => text }; };
     let code; const res = { setHeader() {}, status(c) { code = c; return { end() {}, json() {} }; } };
     process.env.SUPABASE_ANON_KEY = "sb_publishable_test";
     const err = console.error, warn = console.warn; console.error = console.warn = () => {};
-    await handler({ method: "POST", body: { ...base, message: "질문", source: "네이버 검색", pref_slots: [{ date: d1.date, time: t1 }, { date: d2.date, time: t2 }] } }, res);
+    await handler({ method: "POST", body: { ...base, message: "질문", source: "네이버 검색", pref_slots: [{ date: d1.date, time: t1 }, { date: d2.date, time: t2 }], ...extra } }, res);
     console.error = err; console.warn = warn;
     return { code, sent };
   };
@@ -85,5 +92,34 @@ assert.ok(T.dates().every((d) => d.date > T.todayKST()), "오늘이나 지난 �
   assert.strictEqual(other.sent.length, 1); assert.strictEqual(other.code, 429); count++;
   const twice = await run([[400, "PGRST204"], [400, "PGRST204"]]);
   assert.strictEqual(twice.sent.length, 2); assert.strictEqual(twice.code, 400); count++;
+  /* 학생 이름과 함께 보낼 때 (12-27) */
+  const SN = { student_name: "김학생" };
+  const slotTxt = [{ date: d1.date, time: t1 }, { date: d2.date, time: t2 }].slice(0, OPTIONS.slots.max).map(T.label).join(", ");
+  const okSN = await run([[201, ""]], SN);
+  assert.strictEqual(okSN.sent.length, 1); assert.strictEqual(okSN.sent[0].student_name, "김학생"); assert.strictEqual(okSN.code, 204); count++;
+  // pref_slots 만 실패 → student_name 은 남고 희망 일시만 줄로
+  const slotOnly = await run([[400, '{"code":"PGRST204","message":"Could not find the \'pref_slots\' column"}'], [201, ""]], SN);
+  assert.strictEqual(slotOnly.sent.length, 2); assert.strictEqual(slotOnly.sent[1].student_name, "김학생"); assert.ok(!("pref_slots" in slotOnly.sent[1]));
+  assert.strictEqual(slotOnly.sent[1].question, `질문\n\n[유입] 네이버 검색\n[상담 희망 일시] ${slotTxt}`); assert.strictEqual(slotOnly.code, 204); count++;
+  // student_name 실패 (400 · 401 · 403) → 둘 다 빼고 [학생 이름] · [상담 희망 일시] 줄로
+  for (const [status, text] of [[400, '{"code":"PGRST204","message":"Could not find the \'student_name\' column"}'], [401, '{"code":"42501","message":"permission denied"}'], [403, '{"code":"42501","message":"permission denied for table web_inquiries"}']]) {
+    const f = await run([[status, text], [201, ""]], SN);
+    assert.strictEqual(f.sent.length, 2, `${status} 다시 보내기`); assert.ok(!("student_name" in f.sent[1]) && !("pref_slots" in f.sent[1]));
+    assert.strictEqual(f.sent[1].question, `질문\n\n[유입] 네이버 검색\n[학생 이름] 김학생\n[상담 희망 일시] ${slotTxt}`, `${status} 문의 내용`); assert.strictEqual(f.code, 204); count++;
+  }
+  // pref_slots 실패 → 다시 student_name 실패 → 세 번째에 접수 (다시 보내기 최대 2번)
+  const both = await run([[400, "PGRST204 pref_slots"], [400, "PGRST204 student_name"], [201, ""]], SN);
+  assert.strictEqual(both.sent.length, 3); assert.ok(both.sent[2].question.includes("[학생 이름] 김학생") && both.sent[2].question.includes("[상담 희망 일시]")); assert.strictEqual(both.code, 204); count++;
+  const three = await run([[400, "PGRST204 pref_slots"], [400, "PGRST204 student_name"], [400, "PGRST204 student_name"]], SN);
+  assert.strictEqual(three.sent.length, 3); assert.strictEqual(three.code, 400); count++;
+  // 429 는 한 번만 보냄
+  const rate = await run([[429, "rate"]], SN);
+  assert.strictEqual(rate.sent.length, 1); assert.strictEqual(rate.code, 429); count++;
+  // 학생 이름 없이(예전 화면) 보내도 접수
+  const old = await run([[201, ""]], { student_name: "" });
+  assert.strictEqual(old.sent.length, 1); assert.ok(!("student_name" in old.sent[0])); assert.strictEqual(old.code, 204); count++;
+  // 문의 내용은 합쳐서 2000자 이내
+  const long = await run([[403, "42501"], [201, ""]], { ...SN, message: "가".repeat(2000) });
+  assert.ok(long.sent[1].question.length <= 2000 && long.sent[1].question.endsWith(`[상담 희망 일시] ${slotTxt}`)); count++;
   console.log(`상담 신청 점검 통과 (${count}건)`);
 })().catch((e) => { console.error(e.message); process.exit(1); });
