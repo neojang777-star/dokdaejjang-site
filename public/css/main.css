@@ -872,6 +872,7 @@ mark { background: color-mix(in srgb, var(--brand) 25%, transparent); color: inh
 .slot-pick { min-width: 0; }
 .slot-pick legend small { font-weight: 600; color: var(--ink-3); }
 .slot-pick__note { margin: -0.15rem 0 0.55rem; font-size: var(--fs-xs); color: var(--ink-2); line-height: 1.5; }
+.slot-pick__note--test { color: var(--pick, var(--brand)); }   /* 테스트 시간 안내: 지점 테마 색 (메인은 고른 지점 색) — 12-30 */
 .slot-pick__row { display: flex; gap: 0.3rem; overflow-x: auto; padding: 0.1rem 0.1rem 0.45rem; scroll-snap-type: x proximity; scrollbar-width: thin; }
 .slot-day { flex: none; display: grid; place-items: center; gap: 0.05rem; width: 52px; min-height: 52px; padding: 0.3rem 0; border-radius: var(--radius-sm); border: 1px solid var(--line); background: var(--surface); color: var(--ink); font: inherit; line-height: 1.1; cursor: pointer; scroll-snap-align: start; }
 .slot-day b { font-size: var(--fs-sm); font-weight: 800; }

@@ -43,7 +43,7 @@ window.Consult = { init(root, opts = {}) {
         <fieldset class="field slot-pick">
           <legend>상담 희망 일시 <small>(선택 · ${MAX === 1 ? "1개" : `최대 ${MAX}개`})</small></legend>
           <p class="slot-pick__note">고르신 시간은 희망 시간입니다. 학원에서 전화로 확인한 뒤 확정됩니다.</p>
-          <p class="slot-pick__note"><b>상담 신청해 주시면 학원에서 연락드리고 테스트 시간은 학부모님과 조율됩니다.</b></p>
+          <p class="slot-pick__note slot-pick__note--test"><b>상담 신청해 주시면 학원에서 연락드리고 테스트 시간은 학부모님과 조율됩니다.</b></p>
           <div class="slot-pick__row" role="group" aria-label="날짜">${T.dates().map((d) => { const [md, dow] = T.dayLabel(d.date).split("("); return `<button type="button" class="slot-day${d.dow === 6 ? " is-sat" : ""}" data-date="${d.date}" aria-label="${esc(T.dayLabel(d.date))}" aria-pressed="false"${d.open ? "" : " disabled"}><b>${esc(md)}</b><small>${esc(dow.replace(")", ""))}</small></button>`; }).join("")}</div>
           <div class="slot-pick__times" role="group" aria-label="시간" data-times><p class="slot-pick__empty">날짜를 고르면 시간이 나와요.</p></div>
           <div class="slot-pick__picked" data-picked hidden><span class="slot-pick__label">고른 시간</span><span data-picked-list></span></div>
